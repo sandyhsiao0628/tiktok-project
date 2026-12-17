@@ -109,6 +109,7 @@ export type Action =
   | { type: 'sendPact' }
   | { type: 'agreeToRule'; key: RuleKey }
   | { type: 'suggestChange'; key: RuleKey; value: Rules[RuleKey] }
+  | { type: 'undoSuggestion'; key: RuleKey }
   | { type: 'stampPact' }
   | { type: 'restart' }
 
@@ -178,6 +179,17 @@ export function reducer(state: AppState, action: Action): AppState {
           suggestionsUsed: pact.suggestionsUsed + 1,
           agreed: { ...pact.agreed, [key]: true },
         },
+      }
+    }
+    case 'undoSuggestion': {
+      // Undo from the "Suggestion sent" toast: the card reopens and Sam gets the suggestion back.
+      const { key } = action
+      if (pact.status !== 'sent' || !(key in pact.suggestions)) return state
+      const suggestions = { ...pact.suggestions }
+      delete suggestions[key]
+      return {
+        ...state,
+        pact: { ...pact, suggestions, suggestionsUsed: pact.suggestionsUsed - 1, agreed: { ...pact.agreed, [key]: false } },
       }
     }
     case 'stampPact': {

@@ -40,12 +40,6 @@ function Card({ k, copy, status, active }: { k: RuleKey; copy: CardCopy; status:
                 </svg>
               </motion.span>
             )}
-            {status === 'pending' && (
-              <motion.span key="pending" className={s.pending} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 22 }}>
-                Suggestion sent
-              </motion.span>
-            )}
           </AnimatePresence>
         </div>
         <div className={s.copy} style={k === 'messages' ? { gap: 17 } : undefined}>
@@ -64,6 +58,19 @@ export function T2Cards() {
   const { rules, agreed, suggestions, suggestionsUsed } = state.pact
   const [index, setIndex] = useState(0)
   const [suggesting, setSuggesting] = useState(false)
+  // "Suggestion sent" toast with Undo (Sandy, Dec 17). Holds the rule it's about.
+  const [toast, setToast] = useState<RuleKey | null>(null)
+  useEffect(() => {
+    if (!toast) return
+    const t = setTimeout(() => setToast(null), 4000)
+    return () => clearTimeout(t)
+  }, [toast])
+  const undo = () => {
+    if (!toast) return
+    dispatch({ type: 'undoSuggestion', key: toast })
+    setIndex(RULE_KEYS.indexOf(toast))
+    setToast(null)
+  }
   const statusOf = (k: RuleKey): CardState =>
     k in suggestions ? 'pending' : agreed[k] ? 'dealt' : 'open'
   const handled = (k: RuleKey) => agreed[k] || k in suggestions
@@ -98,11 +105,12 @@ export function T2Cards() {
 
   // All four handled (Deal, or a suggestion sent): on to the stamp picker once the pill has shown.
   const allAgreed = RULE_KEYS.every((k) => agreed[k])
+  // Wait for the toast to go, so Sam can still undo the last suggestion.
   useEffect(() => {
-    if (!allAgreed) return
+    if (!allAgreed || toast) return
     const t = setTimeout(() => dispatch({ type: 'navigate', phone: 'teen', screen: 't4' }), reduce ? 0 : 650)
     return () => clearTimeout(t)
-  }, [allAgreed, dispatch, reduce])
+  }, [allAgreed, toast, dispatch, reduce])
 
   const current = RULE_KEYS[index]
   const status = statusOf(current)
@@ -153,7 +161,17 @@ export function T2Cards() {
       <AnimatePresence>
         {suggesting && (
           <SuggestSheet key="suggest" ruleKey={current} onClose={() => setSuggesting(false)}
-            onSent={() => { setSuggesting(false); advance(current) }} />
+            onSent={() => { setSuggesting(false); setToast(current); advance(current) }} />
+        )}
+      </AnimatePresence>
+      <AnimatePresence>
+        {toast && (
+          <motion.div key={toast} className={s.toast} role="status"
+            initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }}
+            transition={{ duration: reduce ? 0 : 0.2 }}>
+            <span>Suggestion sent</span>
+            <button type="button" className={s.undo} onClick={undo}>Undo</button>
+          </motion.div>
         )}
       </AnimatePresence>
     </div>
