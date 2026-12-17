@@ -1,32 +1,27 @@
-# React + TypeScript + Vite
+# Family Pact
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A working prototype of a co-signed setup for TikTok Family Pairing, built for the Y27 TikTok Product Design test (teen and parent experience).
 
-Currently, two official plugins are available:
+**Problem:** Parental controls are set for teens rather than with them, so they feel like surveillance to work around instead of a commitment both sides made and will keep.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+**Idea:** Mom proposes four rules (screen time, direct messages, post visibility, content filters), stamps the pact and sends it. Sam reviews each rule as a plain-language card, agrees, and adds their own stamp. Nothing is sealed until both have stamped. Both phones show side by side so the handover is visible.
 
-## React Compiler
+## Run it
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # local dev server
+npm run build    # production build in dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## How it's built
+
+- React, TypeScript and Vite. Motion for sheets and transitions.
+- One shared reducer (`src/state/pact.ts`) holds the pact. Both phones read it, so they always agree. No backend.
+- Screens come from Figma. P1 to P3 are flat screenshots with tap areas; later screens are rebuilt as components.
+- Copy follows the PRD's section 6.6 where it differs from Figma.
+
+## Status
+
+- Parent path: P1 to P11 built (settings entry, Sam's dashboard, intro, overview, four rule sheets).
+- Next: stamp picker, summary and send (P12 to P14), then the teen path (T1 to T7).
