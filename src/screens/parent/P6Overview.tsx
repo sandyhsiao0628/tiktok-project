@@ -5,6 +5,7 @@ import { RULE_KEYS, type RuleKey } from '../../state/pact'
 import { PhoneHeader } from '../../ui/PhoneHeader'
 import { MainButton, Checkbox } from '../../ui/Buttons'
 import { RuleSheet } from './RuleSheets'
+import { Scrim } from '../../ui/Sheet'
 import ui from '../../ui/ui.module.css'
 import s from './pact.module.css'
 
@@ -52,7 +53,11 @@ export function P6Overview() {
           Continue
         </MainButton>
       </div>
-      <AnimatePresence>{parentSheet && <RuleSheet key={parentSheet} ruleKey={parentSheet} />}</AnimatePresence>
+      <AnimatePresence>
+        {parentSheet && <Scrim key="scrim" onClose={() => dispatch({ type: 'openSheet', key: null })} />}
+      </AnimatePresence>
+      {/* wait: the saved sheet slides down before the next rule's sheet slides up (FR-7) */}
+      <AnimatePresence mode="wait">{parentSheet && <RuleSheet key={parentSheet} ruleKey={parentSheet} />}</AnimatePresence>
     </div>
   )
 }

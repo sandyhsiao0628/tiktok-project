@@ -9,7 +9,9 @@ export function Sheet({ title, subtitle, onClose, children, footer }: {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
   useEffect(() => {
-    ref.current?.focus()
+    // preventScroll: focusing the sheet while it is still below the screen would scroll the
+    // phone's clipped screen instead, so the sheet seemed to jump in rather than slide.
+    ref.current?.focus({ preventScroll: true })
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -17,13 +19,11 @@ export function Sheet({ title, subtitle, onClose, children, footer }: {
 
   return (
     <>
-      <motion.div className={s.scrim} onClick={onClose}
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }} />
       <motion.div ref={ref} className={s.sheet} role="dialog" aria-modal="true" aria-label={title} tabIndex={-1}
         initial={reduce ? { opacity: 0 } : { y: '100%' }}
         animate={reduce ? { opacity: 1 } : { y: 0 }}
-        exit={reduce ? { opacity: 0 } : { y: '100%' }}
-        transition={{ type: 'tween', ease: [0.32, 0.72, 0, 1], duration: 0.32 }}>
+        exit={reduce ? { opacity: 0 } : { y: '100%', transition: { type: 'tween', ease: [0.4, 0, 1, 1], duration: 0.22 } }}
+        transition={reduce ? { duration: 0.2 } : { type: 'spring', stiffness: 380, damping: 40, mass: 0.9 }}>
         <div className={s.handle} aria-hidden="true" />
         <div className={s.sheetBody}>
           <div className={s.sheetHead}>
@@ -35,6 +35,14 @@ export function Sheet({ title, subtitle, onClose, children, footer }: {
         </div>
       </motion.div>
     </>
+  )
+}
+
+/** Dimmed backdrop behind a sheet. Tapping it closes the sheet without saving. */
+export function Scrim({ onClose }: { onClose: () => void }) {
+  return (
+    <motion.div className={s.scrim} onClick={onClose}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }} />
   )
 }
 
