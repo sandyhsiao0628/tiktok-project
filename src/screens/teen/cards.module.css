@@ -15,7 +15,7 @@
   border-radius: 105.95px; font-size: 14.833px; font-weight: 500; line-height: 25.428px; white-space: nowrap;
 }
 .tag { background: #e8e8e8; color: #555; }
-.leftCount { font-size: 16px; line-height: 24px; color: #555; white-space: nowrap; }
+.leftCount { font-size: 14.833px; font-weight: 500; line-height: 25.428px; color: #555; opacity: 0.7; white-space: nowrap; }
 .deal { background: #161616; color: #fff; }
 .copy { display: flex; flex-direction: column; justify-content: center; gap: 16px; height: 200px; align-self: stretch; }
 .headline { margin: 0; font-size: 31.785px; font-weight: 600; line-height: 39.202px; color: #161616; }
