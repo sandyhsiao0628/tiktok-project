@@ -10,9 +10,9 @@ import ui from '../../ui/ui.module.css'
 import s from './pact.module.css'
 
 const POINTS = [
-  { icon: pencil, text: 'Choose the boundaries you want to agree on together.' },
-  { icon: phone, text: 'Suggest limits that work for your family and send your Pact to Sam.' },
-  { icon: handshake, text: 'Sam can review and sign the Pact to make it official.' },
+  { icon: pencil, text: 'Pick the rules you’d like Sam to agree to on TikTok.' },
+  { icon: phone, text: 'Stamp your Pact and send it to Sam.' },
+  { icon: handshake, text: 'Sam can agree to each rule or suggest a change, then stamps it to make it official.' },
 ]
 
 export function P5Intro() {

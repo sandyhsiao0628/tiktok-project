@@ -13,9 +13,9 @@ export function T1Welcome() {
   const { state, dispatch } = usePact()
   const who = state.pact.parent.name.trim() || 'Mom'
   const points = [
-    { icon: pencil, text: `See what ${who} has suggested for your TikTok experience.` },
-    { icon: phone, text: 'Review your screen time, privacy, and content settings.' },
-    { icon: handshake, text: 'If you agree, add your stamp to make it official.' },
+    { icon: pencil, text: `See the rules ${who} picked for your TikTok.` },
+    { icon: phone, text: 'Hold Deal to agree, or suggest a change on up to 2 rules.' },
+    { icon: handshake, text: `Add your stamp to seal the Pact with ${who}.` },
   ]
   return (
     <div className={s.welcome}>
