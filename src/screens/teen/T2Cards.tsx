@@ -7,7 +7,7 @@ import { MESSAGES_CARD, POSTS_CARD, feedCard, screenTimeCard, type CardCopy } fr
 import { PhoneHeader } from '../../ui/PhoneHeader'
 import { Scrim } from '../../ui/Sheet'
 import { SuggestSheet } from './SuggestSheet'
-import { MainButton } from '../../ui/Buttons'
+import { HoldDeal } from './HoldDeal'
 import { FeedArt, MessagesArt, PostsArt, ScreenTimeArt } from './cards/CardArt'
 import ui from '../../ui/ui.module.css'
 import s from './cards.module.css'
@@ -153,7 +153,7 @@ export function T2Cards() {
             {left > 0 && <span className={s.left} aria-hidden="true">{left}</span>}
           </button>
         )}
-        <MainButton disabled={status !== 'open'} onClick={onDeal}>Deal</MainButton>
+        <HoldDeal disabled={status !== 'open'} onDeal={onDeal} />
       </div>
       <AnimatePresence>
         {suggesting && <Scrim key="scrim" onClose={() => setSuggesting(false)} />}
