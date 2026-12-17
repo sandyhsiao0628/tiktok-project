@@ -30,7 +30,7 @@ export function DemoShell() {
     <aside className={styles.guide} aria-label="How to use this demo">
       <h2 className={styles.guideTitle}>How to try it</h2>
       <ol className={styles.steps}>
-        <li><b>Parent:</b> tap <i>Create a Pact with Sam</i>. Set the 4 rules, then stamp and send.</li>
+        <li><b>Parent:</b> tap Sam, then <i>Create a Pact with Sam</i>. Set the 4 rules, then stamp and send.</li>
         <li><b>Teen:</b> tap the TikTok notification. Review each rule card and tap <i>Deal</i>.</li>
         <li><b>Seal it:</b> pick a stamp and tap <i>Agree &amp; stamp</i>.</li>
       </ol>

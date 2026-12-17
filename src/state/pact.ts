@@ -77,8 +77,8 @@ export const initialState: AppState = {
     parent: { name: '', stampId: null, stamped: false },
     teen: { name: '', stampId: null, stamped: false },
   },
-  // A2: the demo opens on Sam's dashboard. P1 to P3 stay reachable with the back arrow.
-  screens: { parent: 'p4', teen: 'rest' },
+  // Sandy (Dec 17): the demo opens on Family Pairing with Sam connected. P1 and P2 stay reachable with the back arrow.
+  screens: { parent: 'p3', teen: 'rest' },
   parentSheet: null,
   stampDrop: null,
   narrowView: 'parent',
