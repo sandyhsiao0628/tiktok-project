@@ -40,9 +40,9 @@ export function P12Stamp() {
         </div>
       </div>
       <div className={`${ui.footer} ${s.footer}`}>
-        {/* FR-22: needs a name and a stamp. 6.6: "Continue", not Figma's "Stamp". */}
+        {/* FR-22: needs a name and a stamp. Sandy chose "Stamp" (Figma) over the PRD's "Continue". */}
         <MainButton disabled={!name.trim() || stampId === null}
-          onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p13' })}>Continue</MainButton>
+          onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p13' })}>Stamp</MainButton>
       </div>
     </div>
   )
