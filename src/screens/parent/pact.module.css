@@ -28,7 +28,7 @@
 .toggleRow { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; }
 .toggleLine { display: flex; align-items: center; gap: 12px; }
 .feedText { width: 298px; display: flex; flex-direction: column; }
-.suggestedLight { font-size: 14px; line-height: 24px; color: var(--red); }
+.suggestedLight { font-size: 14px; font-weight: 500; line-height: 24px; color: var(--red); }
 .wordsBlock { display: flex; flex-direction: column; gap: 12px; padding: 12px; background: #fff; }
 .wordField { display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 4px; background: var(--screen-bg); }
 .wordInput { flex: 1; height: 42px; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--text); padding: 0; }
