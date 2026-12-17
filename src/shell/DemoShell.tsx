@@ -30,8 +30,9 @@ export function DemoShell() {
   const guide = (
     <aside className={styles.guide} aria-label="How to use this demo">
       <GuidePanel state={state} />
-      <div className={styles.block}>
-        <h2 className={styles.blockTitle}>Good to know</h2>
+      {/* Secondary on purpose: no card, smaller and greyer than the live guide (Sandy, Dec 17). */}
+      <div className={styles.aside}>
+        <h2 className={styles.asideTitle}>Good to know</h2>
         <ul className={styles.notes}>
           <li>Sam can suggest changes to up to two settings.</li>
           <li>The active phone is highlighted.</li>
