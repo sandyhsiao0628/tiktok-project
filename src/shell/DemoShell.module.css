@@ -17,15 +17,12 @@
 .switch .switchOn { background: #fff; color: var(--text); }
 .stage { display: flex; align-items: flex-start; gap: 48px; }
 .phones { display: flex; justify-content: center; align-items: flex-start; gap: 48px; }
-.guide {
-  width: 260px; flex-shrink: 0; margin-top: 42px; padding: 20px;
-  background: #fff; border-radius: 16px; font-size: 13px; line-height: 19px; color: var(--text-2);
-}
-.guideTitle { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--text); }
-.steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
-.steps b { color: var(--text); font-weight: 600; }
-.steps i, .tips i { font-style: normal; font-weight: 600; color: var(--text); }
-.tips { margin: 14px 0 0; padding: 12px 0 0 16px; border-top: 1px solid #ececef; display: flex; flex-direction: column; gap: 4px; }
+.guide { width: 260px; flex-shrink: 0; margin-top: 42px; display: flex; flex-direction: column; gap: 12px; }
+.block { padding: 14px 20px; background: #fff; border-radius: 16px; font-size: 13px; line-height: 19px; color: var(--text-2); }
+.kicker { margin: 0 0 2px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); }
+.blockTitle { margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+.steps, .notes { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+.steps b, .notes b { font-weight: 600; color: var(--text); }
 
 /* Not enough room beside the phones: the guide sits above them instead. */
 @media (max-width: 899px) {
@@ -33,7 +30,6 @@
   .header { width: auto; }
   .stage { flex-direction: column-reverse; align-items: center; gap: 24px; }
   .guide { width: 100%; max-width: 640px; margin-top: 0; }
-  .steps { gap: 4px; }
 }
 
 @media (max-width: 899px) {

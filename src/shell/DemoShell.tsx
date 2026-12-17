@@ -28,17 +28,31 @@ export function DemoShell() {
 
   const guide = (
     <aside className={styles.guide} aria-label="How to use this demo">
-      <h2 className={styles.guideTitle}>How to try it</h2>
-      <ol className={styles.steps}>
-        <li><b>Parent:</b> tap Sam, then <i>Create a Pact with Sam</i>. Set the 4 rules, then stamp and send.</li>
-        <li><b>Teen:</b> tap the TikTok notification. Review each rule card and tap <i>Deal</i>.</li>
-        <li><b>Seal it:</b> pick a stamp and tap <i>Agree &amp; stamp</i>.</li>
-      </ol>
-      <ul className={styles.tips}>
-        <li>Swipe the cards, or tap their left and right sides.</li>
-        <li>The phone that’s waiting dims.</li>
-        <li><i>Restart demo</i> starts over anytime.</li>
-      </ul>
+      <div className={styles.block}>
+        <p className={styles.kicker}>Start here</p>
+        <h2 className={styles.blockTitle}>On the parent’s phone</h2>
+        <ol className={styles.steps}>
+          <li>Tap <b>Sam</b>, then <b>Create a Pact with Sam</b>.</li>
+          <li>Set the 4 rules.</li>
+          <li>Pick a stamp, tap <b>Stamp</b>, then <b>Send to Sam</b>.</li>
+        </ol>
+      </div>
+      <div className={styles.block}>
+        <p className={styles.kicker}>Then</p>
+        <h2 className={styles.blockTitle}>On the teen’s phone</h2>
+        <ol className={styles.steps}>
+          <li>Tap the TikTok notification.</li>
+          <li>Swipe or tap through the 4 rule cards, and tap <b>Deal</b> on each.</li>
+          <li>Pick a stamp, then tap <b>Agree &amp; stamp</b> to seal the Pact.</li>
+        </ol>
+      </div>
+      <div className={styles.block}>
+        <h2 className={styles.blockTitle}>Good to know</h2>
+        <ul className={styles.notes}>
+          <li>The phone that’s waiting dims.</li>
+          <li><b>Restart demo</b> starts over anytime.</li>
+        </ul>
+      </div>
     </aside>
   )
 
