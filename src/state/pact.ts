@@ -15,7 +15,7 @@ export interface FeedRule {
 }
 
 export interface Rules {
-  screenTime: number // minutes, 15 to 180
+  screenTime: number // minutes, 15 to 120
   messages: MessagesRule
   posts: PostsRule
   feed: FeedRule

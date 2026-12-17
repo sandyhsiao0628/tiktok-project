@@ -1,9 +1,13 @@
-.slider { position: relative; width: 372px; height: 42px; touch-action: none; cursor: pointer; }
-.track { position: absolute; left: 8px; top: 7px; width: 352px; height: 4px; border-radius: 2px; background: #ededed; }
-.fill { position: absolute; left: 8px; top: 7px; height: 4px; border-radius: 2px; background: var(--text); }
-.tick, .tickMajor { position: absolute; top: 19px; width: 1px; border-radius: 0.5px; }
-.tick { height: 3px; background: #ededed; }
-.tickMajor { height: 5px; background: #666; }
-.label { position: absolute; top: 25px; transform: translateX(-50%); font-size: 11px; line-height: 16.5px; color: #666; }
-.thumb { position: absolute; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: var(--text); }
+.slider { position: relative; width: 372px; height: 54px; touch-action: none; cursor: pointer; }
+.track { position: absolute; left: 12px; top: 10px; width: 348px; height: 8px; border-radius: 4px; background: #e6e6e6; }
+.fill { position: absolute; left: 12px; top: 10px; height: 8px; border-radius: 4px; background: var(--text); }
+.tick, .tickMajor { position: absolute; top: 28px; width: 1.5px; margin-left: -0.75px; border-radius: 1px; }
+.tick { height: 4px; background: #d9d9d9; }
+.tickMajor { height: 6px; background: #8a8a8a; }
+.label { position: absolute; top: 36px; transform: translateX(-50%); font-size: 11px; line-height: 16px; font-weight: 500; color: #666; }
+.thumb {
+  position: absolute; top: 2px; width: 24px; height: 24px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--text); box-sizing: border-box;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
+}
 .thumb:focus-visible { outline-offset: 3px; }
