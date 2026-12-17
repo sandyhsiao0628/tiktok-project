@@ -27,33 +27,9 @@ export function DemoShell() {
     </Phone>
   )
 
-  const controls = (
-  <div className={styles.controls}>
-    {!wide && (
-      <div className={styles.switch} role="tablist" aria-label="Show phone">
-        {(['parent', 'teen'] as const).map((v) => (
-          <button
-            key={v}
-            role="tab"
-            aria-selected={state.narrowView === v}
-            className={state.narrowView === v ? styles.switchOn : ''}
-            onClick={() => dispatch({ type: 'setNarrowView', view: v })}
-          >
-            {v === 'parent' ? 'Parent' : 'Teen'}
-          </button>
-        ))}
-      </div>
-    )}
-    <button className={styles.restart} onClick={() => dispatch({ type: 'restart' })}>
-      Restart demo
-    </button>
-  </div>
-  )
-
   const guide = (
     <aside className={styles.guide} aria-label="How to use this demo">
       <GuidePanel state={state} />
-      {controls}
     </aside>
   )
 
@@ -66,9 +42,28 @@ export function DemoShell() {
           <p className={styles.subtitle}>Turning parental controls into shared commitments.</p>
           <p className={styles.problem}>{PROBLEM}</p>
         </div>
+        <div className={styles.controls}>
+          {!wide && (
+            <div className={styles.switch} role="tablist" aria-label="Show phone">
+              {(['parent', 'teen'] as const).map((v) => (
+                <button
+                  key={v}
+                  role="tab"
+                  aria-selected={state.narrowView === v}
+                  className={state.narrowView === v ? styles.switchOn : ''}
+                  onClick={() => dispatch({ type: 'setNarrowView', view: v })}
+                >
+                  {v === 'parent' ? 'Parent' : 'Teen'}
+                </button>
+              ))}
+            </div>
+          )}
+          <button className={styles.restart} onClick={() => dispatch({ type: 'restart' })}>
+            Restart demo
+          </button>
+        </div>
       </header>
       <main className={styles.stage}>
-        {/* Both phones and their labels share one centred container (Sandy, Dec 17). */}
         <div className={styles.phones}>{wide ? [parent, teen] : state.narrowView === 'parent' ? parent : teen}</div>
         {guide}
       </main>
