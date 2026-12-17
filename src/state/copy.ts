@@ -63,7 +63,7 @@ export function formatHours(min: number): string {
 }
 
 export function screenTimeCard(min: number): CardCopy {
-  return { pre: 'You’ll have ', hi: `${formatHours(min)} a day`, post: ' of Tiktok', body: 'When you reach your limit, it’s time to take a break.' }
+  return { pre: 'You’ll have ', hi: `${formatHours(min)} a day`, post: ' of TikTok', body: 'When you reach your limit, it’s time to take a break.' }
 }
 export const MESSAGES_CARD: Record<MessagesRule, CardCopy> = {
   friends: { pre: 'Only', hi: ' friends', post: ' can send you DMs', body: 'These are people you follow who follow you back.' },

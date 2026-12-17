@@ -7,6 +7,7 @@ import { motion } from 'motion/react'
 import { StampSlam, useImpactShake } from '../../ui/StampSlam'
 import ui from '../../ui/ui.module.css'
 import s from './stamp.module.css'
+import { LockIcon } from '../../ui/LockIcon'
 
 export function P13Summary() {
   const { state, dispatch } = usePact()
@@ -46,7 +47,7 @@ export function P13Summary() {
             <div key={k} className={s.summaryRow}><dt>{k}</dt><dd>{v}</dd></div>
           ))}
         </dl>
-        <p className={s.private}>🔒 Only you and Sam can see your Pact.</p>
+        <p className={s.private}><LockIcon />Only you and Sam can see your Pact.</p>
       </motion.div>
       <div className={`${ui.footer} ${s.footer}`}>
         <MainButton onClick={() => dispatch({ type: 'sendPact' })}>Send to Sam</MainButton>

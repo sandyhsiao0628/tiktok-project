@@ -9,6 +9,7 @@ import { StampImage } from '../../ui/Stamp'
 import { StampSlam, useImpactShake } from '../../ui/StampSlam'
 import ui from '../../ui/ui.module.css'
 import s from '../parent/stamp.module.css'
+import { LockIcon } from '../../ui/LockIcon'
 
 export function T5Review() {
   const { state, dispatch } = usePact()
@@ -53,7 +54,7 @@ export function T5Review() {
             <div key={k} className={s.summaryRow}><dt>{k}</dt><dd>{v}</dd></div>
           ))}
         </dl>
-        <p className={s.private}>🔒 Only you and {mom} can see this.</p>
+        <p className={s.private}><LockIcon />Only you and {mom} can see this.</p>
       </motion.div>
       <div className={`${ui.footer} ${s.footer}`}>
         <MainButton disabled={status === 'sealed'}
