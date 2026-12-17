@@ -5,6 +5,8 @@
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.18);
   transition: opacity 300ms ease, filter 300ms ease;
 }
-.dimmed { opacity: 0.55; filter: saturate(0.6); }
+/* Wait 2s before dimming, so the final screen (e.g. "Waiting for Sam") can be seen first.
+   Undimming has no delay because the base rule has none. */
+.dimmed { opacity: 0.55; filter: saturate(0.6); transition: opacity 400ms ease 2s, filter 400ms ease 2s; }
 .clip { overflow: hidden; position: relative; background: var(--screen-bg); }
 .screen { transform-origin: top left; position: relative; overflow: hidden; background: var(--screen-bg); }
