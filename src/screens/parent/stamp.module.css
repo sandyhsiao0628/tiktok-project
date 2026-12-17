@@ -37,3 +37,4 @@
 .summaryRow dd { margin: 0; font-size: 16px; line-height: 27.6px; color: #888; text-align: right; }
 .private { margin: 0; font-size: 14px; line-height: 27.6px; color: #888; text-align: center; }
 .name:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(22, 22, 22, 0.15); }
+.stampInner { display: block; }

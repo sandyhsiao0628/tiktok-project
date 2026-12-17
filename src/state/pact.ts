@@ -48,6 +48,8 @@ export interface AppState {
   screens: { parent: ParentScreen; teen: TeenScreen }
   /** Rule sheet open over the overview on Mom's phone (P7 to P10). */
   parentSheet: RuleKey | null
+  /** Set when someone taps Stamp, so their summary plays the stamp-down animation once. */
+  stampDrop: PhoneId | null
   /** Which phone shows below 900 px (FR-2). */
   narrowView: PhoneId
 }
@@ -78,6 +80,7 @@ export const initialState: AppState = {
   // A2: the demo opens on Sam's dashboard. P1 to P3 stay reachable with the back arrow.
   screens: { parent: 'p4', teen: 'rest' },
   parentSheet: null,
+  stampDrop: null,
   narrowView: 'parent',
 }
 
@@ -93,6 +96,8 @@ export type Action =
   | { type: 'saveRule'; key: RuleKey; value: Rules[RuleKey] }
   | { type: 'useSuggestions'; on: boolean }
   | { type: 'startPact' }
+  | { type: 'stamp'; who: PhoneId }
+  | { type: 'stampDropDone' }
   | { type: 'setSigner'; who: PhoneId; name: string; stampId: number | null }
   | { type: 'sendPact' }
   | { type: 'agreeToRule'; key: RuleKey }
@@ -155,6 +160,11 @@ export function reducer(state: AppState, action: Action): AppState {
       if (pact.status !== 'sent' || !ready) return state
       return { ...state, pact: { ...pact, status: 'sealed', teen: { ...pact.teen, stamped: true } } }
     }
+    case 'stamp':
+      // Parent: P12 → P13 with the stamp-down animation queued.
+      return { ...state, stampDrop: action.who, screens: { ...state.screens, parent: 'p13' } }
+    case 'stampDropDone':
+      return { ...state, stampDrop: null }
     case 'startPact':
       // "Create a Pact with Sam" always starts a fresh draft, so repeat runs don't keep old values.
       if (pact.status !== 'draft') return state

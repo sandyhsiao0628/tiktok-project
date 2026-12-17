@@ -3,13 +3,16 @@ import { usePact } from '../../state/PactContext'
 import { MESSAGES_SUMMARY, POSTS_SUMMARY_PARENT, feedSummary } from '../../state/copy'
 import { PhoneHeader } from '../../ui/PhoneHeader'
 import { MainButton } from '../../ui/Buttons'
-import { StampImage } from '../../ui/Stamp'
+import { motion } from 'motion/react'
+import { StampSlam, useImpactShake } from '../../ui/StampSlam'
 import ui from '../../ui/ui.module.css'
 import s from './stamp.module.css'
 
 export function P13Summary() {
   const { state, dispatch } = usePact()
   const { rules, parent } = state.pact
+  const play = state.stampDrop === 'parent'
+  const shake = useImpactShake(play)
   const rows = [
     ['Daily screen time', `${rules.screenTime} min/day`],
     ['Direct messages', MESSAGES_SUMMARY[rules.messages]],
@@ -20,14 +23,16 @@ export function P13Summary() {
   return (
     <div className={s.screen}>
       <PhoneHeader variant="pact" onBack={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p12' })} />
-      <div className={s.summaryBody}>
+      <motion.div className={s.summaryBody} {...shake}>
         <div className={s.head}>
           <h3 className={s.title}>Your Family Pact</h3>
           <p className={s.sub}>Review your Pact before sharing it with Sam.</p>
           {/* FR-25: Mom's phone labels the stamps "Mom" and "Sam". */}
           <div className={s.signers}>
             <div className={s.signer}>
-              {parent.stampId !== null && <StampImage id={parent.stampId} />}
+              {parent.stampId !== null && (
+                <StampSlam id={parent.stampId} play={play} onDone={() => dispatch({ type: 'stampDropDone' })} />
+              )}
               <span className={s.signerName}>{parent.name.trim() || 'Mom'}</span>
             </div>
             <div className={s.signer}>
@@ -42,7 +47,7 @@ export function P13Summary() {
           ))}
         </dl>
         <p className={s.private}>🔒 Only you and Sam can see your Pact.</p>
-      </div>
+      </motion.div>
       <div className={`${ui.footer} ${s.footer}`}>
         <MainButton onClick={() => dispatch({ type: 'sendPact' })}>Send to Sam</MainButton>
       </div>

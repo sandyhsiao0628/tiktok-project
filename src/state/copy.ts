@@ -22,13 +22,14 @@ export const POST_OPTIONS: { value: PostsRule; label: string; helper?: string }[
   { value: 'everyone', label: 'Everyone' },
 ]
 
+// ink: each stamp's main colour, taken from its Figma SVG (used for the stamp splash).
 export const STAMPS = [
-  { id: 1, name: 'Happy' },
-  { id: 2, name: 'Giggly' },
-  { id: 3, name: 'Relaxed' },
-  { id: 4, name: 'Kissy' },
-  { id: 5, name: 'Starstruck' },
-  { id: 6, name: 'Unimpressed' },
+  { id: 1, name: 'Happy', ink: '#FF8200' },
+  { id: 2, name: 'Giggly', ink: '#009CE3' },
+  { id: 3, name: 'Relaxed', ink: '#F32CCB' },
+  { id: 4, name: 'Kissy', ink: '#FFD329' },
+  { id: 5, name: 'Starstruck', ink: '#00C76A' },
+  { id: 6, name: 'Unimpressed', ink: '#8054F5' },
 ]
 
 // Summary values on Mom's phone (P13), worded as in Figma's Review-pact frame.

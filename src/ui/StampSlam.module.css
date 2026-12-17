@@ -1,0 +1,6 @@
+.wrap { position: relative; width: 88px; height: 88px; }
+.stamp { position: absolute; inset: 0; z-index: 2; transform-origin: 50% 60%; }
+.stamp img { display: block; }
+.shadow { position: absolute; inset: 6px; border-radius: 50%; background: #000; filter: blur(8px); z-index: 0; }
+.ring { position: absolute; inset: -4px; border-radius: 50%; border: 3px solid; z-index: 1; }
+.splat { position: absolute; left: 50%; top: 50%; margin: -4px 0 0 -4px; border-radius: 50%; z-index: 1; }
