@@ -38,3 +38,6 @@
 .private { margin: 0; font-size: 14px; line-height: 27.6px; color: #888; text-align: center; }
 .name:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(22, 22, 22, 0.15); }
 .stampInner { display: block; }
+/* Teen picker: Mom's stamp can't be picked (GUESS, not in Figma). */
+.stampTaken { opacity: 0.3; filter: grayscale(0.5); cursor: not-allowed; }
+.takenTag { position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); padding: 0 8px; border-radius: 10px; background: #161616; color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; white-space: nowrap; }

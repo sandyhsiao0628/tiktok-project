@@ -40,7 +40,7 @@ export interface Pact {
 // Screen ids. P1 to P14 and T1 to T7 match the PRD flow numbering.
 // P6 and P11 are the same overview screen; P7 to P10 are sheets over it (parentSheet).
 export type ParentScreen = 'p1' | 'p2' | 'p3' | 'p4' | 'p5' | 'p6' | 'p12' | 'p13'
-export type TeenScreen = 'rest' | 't1' | 't2' | 't4' | 't5' | 't7'
+export type TeenScreen = 'rest' | 't1' | 't2' | 't4' | 't5' | 't6'
 export type PhoneId = 'parent' | 'teen'
 
 export interface AppState {
@@ -161,7 +161,8 @@ export function reducer(state: AppState, action: Action): AppState {
       return { ...state, pact: { ...pact, status: 'sealed', teen: { ...pact.teen, stamped: true } } }
     }
     case 'stamp':
-      // Parent: P12 → P13 with the stamp-down animation queued.
+      // Parent: P12 → P13 with the stamp-down animation queued. Teen: the stamp lands on T5 in place.
+      if (action.who === 'teen') return { ...state, stampDrop: 'teen' }
       return { ...state, stampDrop: action.who, screens: { ...state.screens, parent: 'p13' } }
     case 'stampDropDone':
       return { ...state, stampDrop: null }

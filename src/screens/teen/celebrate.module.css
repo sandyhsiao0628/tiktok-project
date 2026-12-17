@@ -1,0 +1,10 @@
+/* T6 (Figma "Celecbrate" 132:18696) */
+.screen { position: absolute; inset: 0; background: #faeee6; overflow: hidden; }
+.header > div, .header > div > div { background: #faeee6 !important; }
+.header img { mix-blend-mode: multiply; }
+.copy { position: absolute; left: 17px; top: 133px; width: 368px; height: 113px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; text-align: center; }
+.title { margin: 0; height: 25px; display: flex; align-items: center; font-size: 24px; font-weight: 600; line-height: 39.202px; color: var(--text); }
+.body { margin: 0; width: 314px; font-size: 15px; line-height: 23.839px; color: #555; }
+.footer { position: absolute; left: 0; top: 760px; width: 402px; padding: 12px 20px 24px; box-sizing: border-box; display: flex; justify-content: center; }
+.restart { width: 350px; height: 52px; border: 0; border-radius: 80px; background: transparent; color: #000; font: inherit; font-size: 16px; font-weight: 700; line-height: 24px; cursor: pointer; }
+.restart:hover { background: rgba(0, 0, 0, 0.04); }

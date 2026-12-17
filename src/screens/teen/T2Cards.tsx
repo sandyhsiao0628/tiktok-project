@@ -74,6 +74,8 @@ export function T2Cards() {
     // Move on to the next card Sam hasn't agreed to yet.
     const next = RULE_KEYS.findIndex((k, i) => i > index && !agreed[k] && k !== key)
     if (next !== -1) setTimeout(() => setIndex(next), reduce ? 0 : 650)
+    // All four agreed: on to Sam's stamp picker once the pill has shown.
+    else if (RULE_KEYS.every((k) => agreed[k] || k === key)) setTimeout(() => dispatch({ type: 'navigate', phone: 'teen', screen: 't4' }), reduce ? 0 : 650)
   }
 
   return (

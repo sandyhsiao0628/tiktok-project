@@ -38,7 +38,7 @@ export const POSTS_SUMMARY_PARENT: Record<PostsRule, string> = {
   onlyTeen: 'Only Sam', friends: 'Friends only', approvedFollowers: 'Followers you approved', everyone: 'Everyone',
 }
 export const POSTS_SUMMARY_TEEN: Record<PostsRule, string> = {
-  onlyTeen: 'Only you', friends: 'Friends only', approvedFollowers: 'Followers you approve', everyone: 'Everyone',
+  onlyTeen: 'Only you', friends: 'Friends only', approvedFollowers: 'Followers you approved', everyone: 'Everyone',
 }
 
 /** GUESS: Figma only shows "Restricted mode"; the other combinations are ours. */
