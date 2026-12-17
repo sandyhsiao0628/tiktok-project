@@ -22,7 +22,7 @@ const META: Record<RuleKey, { tag: string; color: string; Art: (p: { play: boole
 
 type CardState = 'open' | 'dealt' | 'pending'
 
-function Card({ k, copy, status, active, mom }: { k: RuleKey; copy: CardCopy; status: CardState; active: boolean; mom: string }) {
+function Card({ k, copy, status, active }: { k: RuleKey; copy: CardCopy; status: CardState; active: boolean }) {
   const dealt = status === 'dealt'
   const { tag, color, Art } = META[k]
   return (
@@ -43,7 +43,7 @@ function Card({ k, copy, status, active, mom }: { k: RuleKey; copy: CardCopy; st
             {status === 'pending' && (
               <motion.span key="pending" className={s.pending} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 22 }}>
-                Sent to {mom}
+                Suggestion sent
               </motion.span>
             )}
           </AnimatePresence>
@@ -62,7 +62,6 @@ export function T2Cards() {
   const { state, dispatch } = usePact()
   const reduce = useReducedMotion()
   const { rules, agreed, suggestions, suggestionsUsed } = state.pact
-  const mom = state.pact.parent.name.trim() || 'Mom'
   const [index, setIndex] = useState(0)
   const [suggesting, setSuggesting] = useState(false)
   const statusOf = (k: RuleKey): CardState =>
@@ -126,7 +125,7 @@ export function T2Cards() {
             if (!box || !('clientX' in e)) return
             go(e.clientX > box.left + box.width / 2 ? index + 1 : index - 1)
           }}>
-          {RULE_KEYS.map((k, i) => <Card key={k} k={k} copy={copy[k]} status={statusOf(k)} active={i === index} mom={mom} />)}
+          {RULE_KEYS.map((k, i) => <Card key={k} k={k} copy={copy[k]} status={statusOf(k)} active={i === index} />)}
         </motion.div>
       </div>
       <div className={s.dots} role="tablist" aria-label="Choose a rule">
