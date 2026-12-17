@@ -63,3 +63,6 @@
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.16) 0, rgba(0, 0, 0, 0.16) calc(100% - 24px), rgba(0, 0, 0, 0) 100%);
 }
 .holdLabel { position: relative; display: inline-flex; align-items: center; gap: 6px; }
+
+/* The Deal pill in flight, from the button to the card */
+.flight { position: absolute; left: 0; top: 0; z-index: 40; pointer-events: none; }
