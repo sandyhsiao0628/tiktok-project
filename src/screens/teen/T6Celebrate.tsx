@@ -11,7 +11,7 @@ export function T6Celebrate() {
   const mom = state.pact.parent.name.trim() || 'Mom'
   return (
     <div className={s.screen}>
-      <HugArt play={!reduce} />
+      <HugArt play={!reduce} left={state.pact.parent.stampId ?? 1} right={state.pact.teen.stampId ?? 4} />
       <motion.div className={s.copy} initial={reduce ? false : { opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: 'easeOut' }}>
         <h3 className={s.title}>It’s a Pact!</h3>
