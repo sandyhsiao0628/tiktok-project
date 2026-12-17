@@ -22,7 +22,7 @@ const META: Record<RuleKey, { tag: string; color: string; Art: (p: { play: boole
 
 type CardState = 'open' | 'dealt' | 'pending'
 
-function Card({ k, copy, status, active }: { k: RuleKey; copy: CardCopy; status: CardState; active: boolean }) {
+function Card({ k, copy, status, active, left }: { k: RuleKey; copy: CardCopy; status: CardState; active: boolean; left: number }) {
   const dealt = status === 'dealt'
   const { tag, color, Art } = META[k]
   return (
@@ -30,6 +30,8 @@ function Card({ k, copy, status, active }: { k: RuleKey; copy: CardCopy; status:
       <div className={s.cardTop}>
         <div className={s.tags}>
           <span className={s.tag}>{tag}</span>
+          {/* Suggestions left, top right (Sandy, Dec 17). The Deal pill takes its place once dealt. */}
+          {!dealt && <span className={s.leftCount}>{left}/{SUGGESTION_LIMIT} suggestions left</span>}
           <AnimatePresence>
             {dealt && (
               <motion.span className={s.deal} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
@@ -133,7 +135,7 @@ export function T2Cards() {
             if (!box || !('clientX' in e)) return
             go(e.clientX > box.left + box.width / 2 ? index + 1 : index - 1)
           }}>
-          {RULE_KEYS.map((k, i) => <Card key={k} k={k} copy={copy[k]} status={statusOf(k)} active={i === index} />)}
+          {RULE_KEYS.map((k, i) => <Card key={k} k={k} copy={copy[k]} status={statusOf(k)} active={i === index} left={SUGGESTION_LIMIT - suggestionsUsed} />)}
         </motion.div>
       </div>
       <div className={s.dots} role="tablist" aria-label="Choose a rule">
