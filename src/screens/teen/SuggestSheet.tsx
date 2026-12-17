@@ -3,13 +3,21 @@
 import { useState } from 'react'
 import { usePact } from '../../state/PactContext'
 import { SUGGESTION_LIMIT, type FeedRule, type RuleKey, type Rules } from '../../state/pact'
-import { RULE_NAMES, TEEN_MESSAGE_OPTIONS, TEEN_POST_OPTIONS, formatMinutes } from '../../state/copy'
+import { TEEN_MESSAGE_OPTIONS, TEEN_POST_OPTIONS, formatMinutes } from '../../state/copy'
 import { RadioList, Sheet } from '../../ui/Sheet'
 import { SheetButton, Toggle } from '../../ui/Buttons'
 import { DurationSlider } from '../../ui/DurationSlider'
 import ui from '../../ui/ui.module.css'
 import ps from '../parent/pact.module.css'
 import s from './cards.module.css'
+
+// Sheet titles ask Sam the rule as a question (Sandy, Dec 17).
+const SUGGEST_TITLES: Record<RuleKey, string> = {
+  screenTime: 'How much screen time a day?',
+  messages: 'Who can message you?',
+  posts: 'Who can see your posts?',
+  feed: 'What shows up in your feed?',
+}
 
 export function SuggestSheet({ ruleKey, onClose, onSent }: { ruleKey: RuleKey; onClose: () => void; onSent: () => void }) {
   const { state, dispatch } = usePact()
@@ -26,8 +34,8 @@ export function SuggestSheet({ ruleKey, onClose, onSent }: { ruleKey: RuleKey; o
   }
 
   return (
-    <Sheet title={ruleKey === 'messages' ? 'Who can message you?' : `Suggest ${RULE_NAMES[ruleKey].toLowerCase()}`}
-      subtitle={`${mom} will review your suggestion. ${left} of ${SUGGESTION_LIMIT} suggestions left.`}
+    <Sheet title={SUGGEST_TITLES[ruleKey]}
+      subtitle={`${mom} will review your suggestion. ${left}/${SUGGESTION_LIMIT} suggestions left.`}
       onClose={onClose}
       footer={<SheetButton disabled={!changed} onClick={send}>Send suggestion</SheetButton>}>
       {ruleKey === 'screenTime' && (
