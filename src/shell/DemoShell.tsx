@@ -1,6 +1,7 @@
 import { usePact } from '../state/PactContext'
 import { activePhone, type PhoneId } from '../state/pact'
 import { Phone } from './Phone'
+import { GuidePanel } from './GuidePanel'
 import { useFitScale } from './useFitScale'
 import { ParentPhone } from '../screens/parent/ParentPhone'
 import { TeenPhone } from '../screens/teen/TeenPhone'
@@ -28,23 +29,7 @@ export function DemoShell() {
 
   const guide = (
     <aside className={styles.guide} aria-label="How to use this demo">
-      <div className={styles.block}>
-        <p className={styles.kicker}>01 · Create</p>
-        <h2 className={styles.blockTitle}>Create a Pact</h2>
-        <ol className={styles.steps}>
-          <li>Both accounts are already paired.</li>
-          <li>Tap <b>Sam</b> to get started.</li>
-          <li>Set boundaries and send your Pact.</li>
-        </ol>
-      </div>
-      <div className={styles.block}>
-        <p className={styles.kicker}>02 · Review</p>
-        <h2 className={styles.blockTitle}>Review the Pact</h2>
-        <ol className={styles.steps}>
-          <li>Open the <b>TikTok notification</b>.</li>
-          <li>Review, suggest changes, and seal the Pact once both agree.</li>
-        </ol>
-      </div>
+      <GuidePanel state={state} />
       <div className={styles.block}>
         <h2 className={styles.blockTitle}>Good to know</h2>
         <ul className={styles.notes}>

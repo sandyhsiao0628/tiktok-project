@@ -22,6 +22,21 @@
 .block { padding: 14px 20px; background: #fff; border-radius: 16px; font-size: 13px; line-height: 19px; color: var(--text-2); }
 .kicker { margin: 0 0 2px; font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--red); }
 .blockTitle { margin: 0 0 8px; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text); }
+.track { margin: 6px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.trackItem { position: relative; display: flex; gap: 10px; padding-bottom: 12px; }
+.trackItem:last-child { padding-bottom: 0; }
+.trackItem:not(:last-child)::before { content: ''; position: absolute; left: 9.5px; top: 22px; bottom: 2px; width: 1px; background: #e3e3e6; }
+.dot { flex: none; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; box-sizing: border-box; }
+.next .dot { border: 1px solid #d0d0d4; color: #a0a0a6; }
+.now .dot { background: var(--red); color: #fff; }
+.past .dot { background: #fde3e8; color: var(--red); }
+.trackBody { display: flex; flex-direction: column; min-width: 0; padding-top: 1px; }
+.trackTitle { font-size: 14px; line-height: 18px; font-weight: 500; color: #a0a0a6; }
+.now .trackTitle { font-weight: 600; color: var(--text); }
+.past .trackTitle { color: var(--text-2); }
+.trackPhone { font-size: 11px; line-height: 16px; font-weight: 600; letter-spacing: 0.02em; color: var(--text-2); margin-top: 1px; }
+.hint { margin: 6px 0 0; font-size: 13px; line-height: 19px; color: var(--text-2); }
+.hint b { font-weight: 600; color: var(--text); }
 .steps, .notes { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 .steps b, .notes b { font-weight: 600; color: var(--text); }
 
