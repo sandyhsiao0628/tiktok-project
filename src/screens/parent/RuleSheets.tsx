@@ -66,10 +66,11 @@ function ScreenTime({ value, onChange }: { value: number; onChange: (v: number) 
       <div className={s.duration} aria-live="polite">{formatMinutes(value)} / day</div>
       <DurationSlider value={value} onChange={onChange} />
       <div className={s.suggestion}>
-        {/* Solid, rounded glyph in the style of TikTok's TUX icon set. */}
-        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="#737373" fillRule="evenodd" d="M12 2.5a7 7 0 0 0-4.6 12.28c.6.52.97 1.2.97 1.92v.3c0 .55.45 1 1 1h5.26c.55 0 1-.45 1-1v-.3c0-.72.37-1.4.97-1.92A7 7 0 0 0 12 2.5Zm-.1 3.4a.95.95 0 0 1 .1 1.9 1.9 1.9 0 0 0-1.9 1.9.95.95 0 1 1-1.9 0 3.8 3.8 0 0 1 3.7-3.8Z" />
-          <rect x="9.25" y="19.4" width="5.5" height="2.1" rx="1.05" fill="#737373" />
+        {/* Outline bulb with round caps, matching the other small inline icons (lock, clock) in this prototype. */}
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style={{ color: '#737373', flex: 'none' }}>
+          <path d="M5.75 11.25c0-.9-.42-1.55-1-2.2A4.5 4.5 0 1 1 11.25 9.05c-.58.65-1 1.3-1 2.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M6 13.75h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          <path d="M5.9 11.25h4.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
         </svg>
         <span>Suggested for 16-year-olds: <strong>{formatMinutes(SUGGESTED.screenTime)}</strong></span>
       </div>
