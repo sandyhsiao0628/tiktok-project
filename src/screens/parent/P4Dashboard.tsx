@@ -10,7 +10,8 @@ import s from './screens.module.css'
 
 export function P4Dashboard() {
   const { state, dispatch } = usePact()
-  const { status } = state.pact
+  // Mom's side ends at the waiting state: once sent, her card shows "Waiting for Sam" even after Sam seals (Sandy, Dec 17).
+  const status = state.pact.status === 'sealed' ? 'sent' : state.pact.status
 
   return (
     <div className={s.scroll}>

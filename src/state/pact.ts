@@ -233,6 +233,6 @@ export function reducer(state: AppState, action: Action): AppState {
 /** Whose turn it is (FR-3). Null when both phones are active. */
 export function activePhone(pact: Pact): PhoneId | null {
   if (pact.status === 'draft') return 'parent'
-  if (pact.status === 'sent') return 'teen'
-  return null
+  // Mom's side of the prototype ends at "Waiting for Sam", so her phone stays dimmed after sealing too (Sandy, Dec 17).
+  return 'teen'
 }
