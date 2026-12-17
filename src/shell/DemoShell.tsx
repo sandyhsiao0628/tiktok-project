@@ -1,7 +1,6 @@
 import { usePact } from '../state/PactContext'
 import { activePhone, type PhoneId } from '../state/pact'
 import { Phone } from './Phone'
-import { GuidePanel } from './GuidePanel'
 import { useFitScale } from './useFitScale'
 import { ParentPhone } from '../screens/parent/ParentPhone'
 import { TeenPhone } from '../screens/teen/TeenPhone'
@@ -33,13 +32,6 @@ export function DemoShell() {
     </button>
   )
 
-  const guide = (
-    <aside className={styles.guide} aria-label="How to use this demo">
-      <GuidePanel state={state} />
-      {restart}
-    </aside>
-  )
-
   return (
     <div className={styles.page}>
       <div className={styles.content}>
@@ -68,8 +60,9 @@ export function DemoShell() {
         </header>
         <main className={styles.stage}>
           <div className={styles.phones}>{wide ? [parent, teen] : state.narrowView === 'parent' ? parent : teen}</div>
-          {guide}
         </main>
+        {/* Steps card hidden for now (Sandy, Dec 17); GuidePanel.tsx is kept for later. */}
+        <footer className={styles.footer}>{restart}</footer>
       </div>
     </div>
   )
