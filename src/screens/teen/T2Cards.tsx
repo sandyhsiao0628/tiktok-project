@@ -17,9 +17,9 @@ const STEP = 370 // card width 362 + gap 8
 // tagBg = the illustration's background, tagInk = the house mascot's body colour (Sandy, Dec 17).
 const META: Record<RuleKey, { tag: string; color: string; tagBg: string; tagInk: string; Art: (p: { play: boolean }) => React.JSX.Element }> = {
   screenTime: { tag: 'Screen time', color: '#008DDB', tagBg: '#DEF4FF', tagInk: '#0A8BDB', Art: ScreenTimeArt },
-  messages: { tag: 'Messages', color: '#FFB200', tagBg: '#FFEED2', tagInk: '#FFB300', Art: MessagesArt },
-  posts: { tag: 'Posts', color: '#00CD63', tagBg: '#D7FFEE', tagInk: '#00CF65', Art: PostsArt },
-  feed: { tag: 'Your feed', color: '#FF7100', tagBg: '#FFECDB', tagInk: '#FF7300', Art: FeedArt },
+  messages: { tag: 'Messages', color: '#C98500', tagBg: '#FFEED2', tagInk: '#C98500', Art: MessagesArt },
+  posts: { tag: 'Posts', color: '#00A84F', tagBg: '#D7FFEE', tagInk: '#00A84F', Art: PostsArt },
+  feed: { tag: 'Your feed', color: '#EB6500', tagBg: '#FFECDB', tagInk: '#EB6500', Art: FeedArt },
 }
 
 type CardState = 'open' | 'dealt' | 'pending'
@@ -148,7 +148,7 @@ export function T2Cards() {
         {RULE_KEYS.map((k, i) => (
           <button key={k} type="button" role="tab" aria-selected={i === index} aria-label={META[k].tag}
             className={s.dotHit} onClick={() => go(i)}>
-            <motion.span className={s.dot} animate={{ width: i === index ? 14 : 6, backgroundColor: i === index ? '#FE2C55' : '#999999' }}
+            <motion.span className={s.dot} animate={{ width: i === index ? 14 : 6, backgroundColor: i === index ? '#161823' : '#999999' }}
               transition={{ duration: reduce ? 0 : 0.25 }} />
           </button>
         ))}

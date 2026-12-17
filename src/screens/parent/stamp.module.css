@@ -24,11 +24,11 @@
 .stamp { position: relative; width: 88px; height: 88px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; transition: transform 160ms ease, opacity 160ms ease; }
 .stamp img { display: block; }
 .stamp:hover { transform: scale(1.04); }
-.stampOn { box-shadow: 0 0 0 3px var(--screen-bg), 0 0 0 6px var(--red); transform: scale(1.04); }
+.stampOn { box-shadow: 0 0 0 3px var(--screen-bg), 0 0 0 6px #161823; transform: scale(1.04); }
 .stampOff { opacity: 0.55; }
 .check {
   position: absolute; right: -4px; bottom: -2px; width: 24px; height: 24px; border-radius: 50%;
-  display: flex; align-items: center; justify-content: center; background: var(--red); border: 2px solid var(--screen-bg);
+  display: flex; align-items: center; justify-content: center; background: #161823; border: 2px solid var(--screen-bg);
 }
 
 .signers { display: flex; justify-content: center; align-items: center; gap: 17px; }
