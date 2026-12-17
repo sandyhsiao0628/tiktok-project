@@ -47,10 +47,6 @@ export function P4Dashboard() {
                 Create a Pact with Sam
               </button>
             )}
-            {/* GUESS: sealed card has no Figma yet; stamps get added with the stamp screens. */}
-            {status === 'sealed' && (
-              <div className={`${s.pactStatus} ${s.pactSealed}`} role="status">Pact sealed</div>
-            )}
           </div>
         </div>
 

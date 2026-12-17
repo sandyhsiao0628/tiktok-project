@@ -37,11 +37,6 @@
   background: var(--red); color: #fff; font-size: 13px; font-weight: 700; line-height: 24px; cursor: pointer;
 }
 .pactButton:hover { filter: brightness(0.96); }
-.pactStatus {
-  align-self: stretch; height: 38px; display: flex; align-items: center; justify-content: center; gap: 8px;
-  border-radius: 999px; background: var(--chip); color: var(--text-2); font-size: 13px; font-weight: 700;
-}
-.pactSealed { color: #0a7a43; background: var(--scene-posts); }
 
 
 .pactWaiting { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; line-height: 24px; color: var(--text-muted); white-space: nowrap; }
