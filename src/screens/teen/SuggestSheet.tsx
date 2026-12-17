@@ -29,7 +29,7 @@ export function SuggestSheet({ ruleKey, onClose, onSent }: { ruleKey: RuleKey; o
     <Sheet title={ruleKey === 'messages' ? 'Who can message you?' : `Suggest ${RULE_NAMES[ruleKey].toLowerCase()}`}
       subtitle={`${mom} will review your suggestion. ${left} of ${SUGGESTION_LIMIT} suggestions left.`}
       onClose={onClose}
-      footer={<SheetButton disabled={!changed} onClick={send}>Send to {mom}</SheetButton>}>
+      footer={<SheetButton disabled={!changed} onClick={send}>Send suggestion</SheetButton>}>
       {ruleKey === 'screenTime' && (
         <div className={ps.screenTime}>
           <div className={ps.duration} aria-live="polite">{formatMinutes(draft as number)} / day</div>
