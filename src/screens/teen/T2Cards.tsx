@@ -148,19 +148,19 @@ export function T2Cards() {
         ))}
       </div>
       <div className={`${ui.footer} ${s.actions}`}>
-        {status === 'pending' && (
-          <button type="button" className={s.suggest} onClick={() => dispatch({ type: 'undoSuggestion', key: current })}>
+        <HoldDeal disabled={status === 'dealt'} onDeal={onDeal} />
+        {/* Secondary action as a text link under Deal, like TikTok's "Not now" (Sandy, Dec 17). */}
+        {status === 'pending' ? (
+          <button type="button" className={s.link} onClick={() => dispatch({ type: 'undoSuggestion', key: current })}>
             Unsend suggestion
           </button>
-        )}
-        {status === 'open' && (
-          <button type="button" className={s.suggest} disabled={!canSuggest} onClick={() => setSuggesting(true)}
+        ) : (
+          <button type="button" className={s.link} disabled={!canSuggest} onClick={() => setSuggesting(true)}
+            style={status === 'dealt' ? { visibility: 'hidden' } : undefined}
             aria-label={left > 0 ? `Suggest a change, ${left} left` : 'No suggestions left'}>
             Suggest a change
-            {left > 0 && <span className={s.left} aria-hidden="true">{left}</span>}
           </button>
         )}
-        <HoldDeal disabled={status === 'dealt'} onDeal={onDeal} />
       </div>
       <AnimatePresence>
         {suggesting && <Scrim key="scrim" onClose={() => setSuggesting(false)} />}

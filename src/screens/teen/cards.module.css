@@ -1,11 +1,11 @@
 /* T2 rule cards (Figma "Rule-cards" 132:27910) */
 .screen { position: absolute; inset: 0; background: var(--screen-bg); }
-.viewport { position: absolute; left: 0; right: 0; top: 113px; height: 642px; overflow: hidden; outline: none; }
+.viewport { position: absolute; left: 0; right: 0; top: 113px; height: 602px; overflow: hidden; outline: none; }
 .track { position: absolute; left: 20px; top: 0; display: flex; gap: 8px; cursor: grab; touch-action: pan-y; }
 .track:active { cursor: grabbing; }
-.card { position: relative; width: 362px; height: 641px; flex: none; user-select: none; }
+.card { position: relative; width: 362px; height: 601px; flex: none; user-select: none; }
 .cardTop {
-  position: absolute; left: 0; top: 0; width: 361.291px; height: 641px; box-sizing: border-box;
+  position: absolute; left: 0; top: 0; width: 361.291px; height: 601px; box-sizing: border-box;
   display: flex; flex-direction: column; align-items: flex-start; gap: 16.952px; padding: 24px;
   border: 1.06px solid #fff; border-radius: 16.952px; background: #fff;
 }
@@ -20,31 +20,26 @@
 .copy { display: flex; flex-direction: column; justify-content: center; gap: 16px; height: 200px; align-self: stretch; }
 .headline { margin: 0; font-size: 31.785px; font-weight: 600; line-height: 39.202px; color: #161616; }
 .body { margin: 0; font-size: 16px; line-height: 24px; color: #555; }
-.art { position: absolute; left: 0; top: 307px; width: 362px; height: 334px; border-radius: 16.952px; overflow: hidden; pointer-events: none; }
+.art { position: absolute; left: 0; top: 307px; width: 362px; height: 294px; border-radius: 16.952px; overflow: hidden; pointer-events: none; }
 .art > div { box-sizing: border-box; }
-.dots { position: absolute; left: 0; right: 0; bottom: 92px; height: 6px; display: flex; justify-content: center; gap: 8px; }
+.dots { position: absolute; left: 0; right: 0; bottom: 128px; height: 6px; display: flex; justify-content: center; gap: 8px; }
 .dotHit { position: relative; height: 6px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; }
 .dotHit::after { content: ''; position: absolute; inset: -8px -4px; }
 .dot { display: block; height: 6px; border-radius: 3px; }
 
-/* Suggest a change (Sandy, Dec 17) */
-.actions { display: flex; gap: 8px; }
-.actions > button { flex: 1; }
-.suggest {
-  position: relative; height: 52px; border: 0; border-radius: 999px; background: #e8e8e8; color: var(--text);
+.actions { display: flex; flex-direction: column; gap: 4px; padding-bottom: 16px !important; }
+/* Text link, TikTok "Not now" style */
+.link {
+  height: 40px; padding: 0; border: 0; background: none; color: var(--text);
   font: inherit; font-size: 16px; font-weight: 700; line-height: 24px; cursor: pointer;
 }
-.suggest:disabled { color: #a3a3a3; cursor: default; }
-.suggest:not(:disabled):active { filter: brightness(0.95); }
-.left {
-  position: absolute; top: -4px; right: 10px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
-  background: var(--red); color: #fff; font-size: 12px; font-weight: 700; line-height: 20px;
-}
+.link:disabled { color: #a3a3a3; cursor: default; }
+.link:not(:disabled):active { opacity: 0.6; }
 .was { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-muted); }
 
 /* "Suggestion sent" toast, TikTok style (Sandy, Dec 17) */
 .toast {
-  position: absolute; left: 50%; bottom: 128px; z-index: 30; translate: -50% 0;
+  position: absolute; left: 50%; bottom: 176px; z-index: 30; translate: -50% 0;
   display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-radius: 8px;
   background: rgba(37, 37, 37, 0.92); color: #fff; font-size: 15px; font-weight: 500; line-height: 20px; white-space: nowrap;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
