@@ -146,6 +146,11 @@ export function T2Cards() {
         ))}
       </div>
       <div className={`${ui.footer} ${s.actions}`}>
+        {status === 'pending' && (
+          <button type="button" className={s.suggest} onClick={() => dispatch({ type: 'undoSuggestion', key: current })}>
+            Unsend suggestion
+          </button>
+        )}
         {status === 'open' && (
           <button type="button" className={s.suggest} disabled={!canSuggest} onClick={() => setSuggesting(true)}
             aria-label={left > 0 ? `Suggest a change, ${left} left` : 'No suggestions left'}>
@@ -153,7 +158,7 @@ export function T2Cards() {
             {left > 0 && <span className={s.left} aria-hidden="true">{left}</span>}
           </button>
         )}
-        <HoldDeal disabled={status !== 'open'} onDeal={onDeal} />
+        <HoldDeal disabled={status === 'dealt'} onDeal={onDeal} />
       </div>
       <AnimatePresence>
         {suggesting && <Scrim key="scrim" onClose={() => setSuggesting(false)} />}

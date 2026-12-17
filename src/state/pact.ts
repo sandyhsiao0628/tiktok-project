@@ -161,9 +161,22 @@ export function reducer(state: AppState, action: Action): AppState {
         screens: { ...state.screens, parent: 'p4' }, // P14: back to the dashboard, waiting
       }
     }
-    case 'agreeToRule':
+    case 'agreeToRule': {
       if (pact.status !== 'sent') return state
-      return { ...state, pact: { ...pact, agreed: { ...pact.agreed, [action.key]: true } } }
+      // Deal on a card Sam had suggested a change to withdraws the suggestion and gives it back.
+      const had = action.key in pact.suggestions
+      const suggestions = { ...pact.suggestions }
+      delete suggestions[action.key]
+      return {
+        ...state,
+        pact: {
+          ...pact,
+          suggestions,
+          suggestionsUsed: had ? pact.suggestionsUsed - 1 : pact.suggestionsUsed,
+          agreed: { ...pact.agreed, [action.key]: true },
+        },
+      }
+    }
     case 'suggestChange': {
       const { key } = action
       const allowed = pact.status === 'sent' && pact.suggestionsUsed < SUGGESTION_LIMIT && !pact.agreed[key]
