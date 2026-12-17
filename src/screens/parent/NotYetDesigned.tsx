@@ -7,8 +7,8 @@ export function NotYetDesigned() {
   return (
     <div className={s.todo}>
       <button type="button" className={s.todoBack} aria-label="Back"
-        onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p4' })}>‹</button>
-      <h3 className={s.todoTitle}>Family Pact intro</h3>
+        onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p6' })}>‹</button>
+      <h3 className={s.todoTitle}>Stamp your Pact</h3>
       <p className={s.todoNote}>Screen {state.screens.parent.toUpperCase()} is next. It gets built once its Figma export arrives.</p>
     </div>
   )

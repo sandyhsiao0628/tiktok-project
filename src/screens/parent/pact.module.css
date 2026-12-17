@@ -1,0 +1,45 @@
+/* P5 intro (Figma "Welcome-parent") */
+.welcome { position: absolute; inset: 0; background: #fff; }
+.welcomeBody { position: absolute; left: 31px; top: 153px; width: 341px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.house { display: block; width: 341px; height: 190px; margin-bottom: -20px; }
+.welcomeTitle { margin: 0; font-size: 21px; font-weight: 600; line-height: 26px; color: var(--text); text-align: center; }
+.points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; align-self: stretch; }
+.points li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 24px; color: var(--text); }
+.points svg { flex-shrink: 0; margin-top: 2px; }
+
+/* P6 / P11 overview (Figma "Pact-overview") */
+.overview { position: absolute; inset: 0; background: var(--screen-bg); }
+.overviewBody { position: absolute; left: 15px; top: 133px; width: 372px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.overviewTitle { margin: 0; font-size: 21px; font-weight: 600; line-height: 26px; color: var(--text); text-align: center; }
+.overviewSub { margin: 0; width: 314px; font-size: 14px; line-height: 22.5px; color: var(--text-2); text-align: center; }
+.rules { display: flex; flex-direction: column; align-self: stretch; }
+.ruleRow {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px; width: 100%;
+  border: 1px solid #fff; background: #fff; text-align: left; cursor: pointer;
+}
+.ruleRow:active { background: #fafafa; }
+.added {
+  font-size: 12px; font-weight: 600; line-height: 20px; color: var(--text-2);
+  background: var(--chip); border-radius: 999px; padding: 0 8px;
+}
+
+/* Sheets */
+.screenTime { display: flex; flex-direction: column; gap: 24px; }
+.duration { font-size: 24px; font-weight: 600; line-height: 24px; text-align: center; color: var(--text); }
+.suggestion { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 16px; background: #fff; font-size: 14px; font-weight: 600; line-height: 24px; color: var(--text); }
+.learnMore { text-decoration: underline; }
+
+.toggleRow { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; }
+.words { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 12px; background: #fff; }
+.wordForm { display: flex; gap: 8px; }
+.wordInput { flex: 1; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e0e0e0; background: var(--screen-bg); font: inherit; font-size: 14px; color: var(--text); }
+.wordAdd { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--text); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 6px 0 14px; border-radius: 999px; background: var(--chip); font-size: 14px; font-weight: 600; color: var(--text); }
+.chipX { width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; font-size: 18px; line-height: 1; cursor: pointer; color: var(--text-2); }
+.rowHelper { font-size: 14px; line-height: 24px; color: var(--text-row); }
+.checkWrap { align-self: stretch; }
+/* Figma: one white block, rounded only at the ends */
+.rules > .ruleRow { border-radius: 0; }
+.rules > .ruleRow:first-child { border-radius: 16px 16px 0 0; }
+.rules > .ruleRow:last-child { border-radius: 0 0 16px 16px; }

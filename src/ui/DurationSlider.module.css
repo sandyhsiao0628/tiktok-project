@@ -1,0 +1,9 @@
+.slider { position: relative; width: 372px; height: 42px; touch-action: none; cursor: pointer; }
+.track { position: absolute; left: 8px; top: 7px; width: 352px; height: 4px; border-radius: 2px; background: #ededed; }
+.fill { position: absolute; left: 8px; top: 7px; height: 4px; border-radius: 2px; background: var(--text); }
+.tick, .tickMajor { position: absolute; top: 19px; width: 1px; border-radius: 0.5px; }
+.tick { height: 3px; background: #ededed; }
+.tickMajor { height: 5px; background: #666; }
+.label { position: absolute; top: 25px; transform: translateX(-50%); font-size: 11px; line-height: 16.5px; color: #666; }
+.thumb { position: absolute; top: 1px; width: 16px; height: 16px; border-radius: 50%; background: var(--text); }
+.thumb:focus-visible { outline-offset: 3px; }

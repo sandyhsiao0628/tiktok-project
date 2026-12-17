@@ -1,0 +1,63 @@
+/* Shared Figma components (PRD section 7, Components from Figma) */
+.mainButton, .sheetButton {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  border: 0; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; cursor: pointer;
+}
+.mainButton { height: 52px; font-size: 16px; line-height: 24px; }
+.sheetButton { height: 47px; font-size: 14px; line-height: 24px; }
+.mainButton:disabled, .sheetButton:disabled { background: var(--red-disabled); cursor: default; }
+.mainButton:not(:disabled):active, .sheetButton:not(:disabled):active { filter: brightness(0.92); }
+
+.footer { position: absolute; left: 0; bottom: 0; width: 402px; padding: 12px 26px 24px; }
+
+/* Phone header: Figma's header screenshot, with its title covered and redrawn */
+.header { position: absolute; left: 0; top: 0; width: 402px; height: 113px; }
+.header img { position: absolute; top: 0; width: 402px; height: auto; }
+.headerCover { position: absolute; height: 25px; }
+.headerTitle { position: absolute; left: 0; right: 0; top: 67px; text-align: center; font-size: 16px; font-weight: 700; line-height: 24px; color: #000; margin: 0; }
+.back { position: absolute; left: 4px; top: 56px; width: 40px; height: 40px; border: 0; background: transparent; cursor: pointer; border-radius: 8px; }
+
+/* Bottom sheet */
+.scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 10; }
+.sheet {
+  position: absolute; left: 0; bottom: 0; width: 402px; z-index: 11; max-height: 780px; overflow-y: auto;
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  padding: 12px 16px 24px; border-radius: 24px 24px 0 0; background: var(--screen-bg);
+}
+.handle { width: 40px; height: 5px; border-radius: 3px; background: #d0d0d0; flex-shrink: 0; }
+.sheetBody { width: 100%; display: flex; flex-direction: column; gap: 16px; }
+.sheetHead { display: flex; flex-direction: column; gap: 8px; text-align: center; }
+.sheetTitle { margin: 0; font-size: 18px; font-weight: 600; line-height: 26px; color: var(--text); }
+.sheetSub { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-2); }
+
+/* Grouped rows */
+.group { display: flex; flex-direction: column; width: 100%; }
+.group > :first-child { border-top-left-radius: 16px; border-top-right-radius: 16px; }
+.group > :last-child { border-bottom-left-radius: 16px; border-bottom-right-radius: 16px; }
+.divider { height: 1px; background: rgba(136, 136, 136, 0.1); }
+
+.radioRow {
+  display: flex; align-items: center; gap: 12px; padding: 12px; width: 100%;
+  background: #fff; border: 0; text-align: left; cursor: pointer;
+}
+.rowText { flex: 1; display: flex; flex-direction: column; }
+.rowTitleLine { display: flex; gap: 8px; }
+.rowTitle { font-size: 14px; font-weight: 600; line-height: 24px; color: var(--text); }
+.suggested { font-size: 14px; font-weight: 500; line-height: 24px; color: var(--red); }
+.rowHelper { font-size: 14px; line-height: 20px; color: var(--text-row); }
+.radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--chip); flex-shrink: 0; transition: border-width 150ms; }
+.radioOn { border: 6.5px solid var(--red); }
+
+.note { padding: 10px 16px; border-radius: 8px; background: var(--chip); color: var(--link); font-size: 14px; font-weight: 600; line-height: 20px; }
+
+/* Toggle 36 × 21 */
+.toggle { position: relative; width: 36px; height: 21px; border-radius: 999px; border: 0; padding: 0; background: #d6d6d6; cursor: pointer; flex-shrink: 0; transition: background 150ms; }
+.toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: transform 150ms; }
+.toggleOn { background: var(--toggle-on); }
+.toggleOn::after { transform: translateX(15px); }
+
+/* Checkbox 20 px */
+.checkRow { display: flex; align-items: center; gap: 8px; height: 24px; border: 0; background: transparent; padding: 0; cursor: pointer; font-size: 14px; line-height: 24px; color: var(--text-row); }
+.checkRowOn { font-weight: 600; }
+.checkbox { width: 20px; height: 20px; border-radius: 5.5px; border: 1.5px solid #cfcfcf; flex-shrink: 0; }
+.sheet:focus { outline: none; }

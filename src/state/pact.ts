@@ -38,15 +38,16 @@ export interface Pact {
 }
 
 // Screen ids. P1 to P14 and T1 to T7 match the PRD flow numbering.
-export type ParentScreen =
-  | 'p1' | 'p2' | 'p3' | 'p4' | 'p5' | 'p6'
-  | 'p12' | 'p13'
+// P6 and P11 are the same overview screen; P7 to P10 are sheets over it (parentSheet).
+export type ParentScreen = 'p1' | 'p2' | 'p3' | 'p4' | 'p5' | 'p6' | 'p12' | 'p13'
 export type TeenScreen = 'rest' | 't1' | 't2' | 't4' | 't5' | 't7'
 export type PhoneId = 'parent' | 'teen'
 
 export interface AppState {
   pact: Pact
   screens: { parent: ParentScreen; teen: TeenScreen }
+  /** Rule sheet open over the overview on Mom's phone (P7 to P10). */
+  parentSheet: RuleKey | null
   /** Which phone shows below 900 px (FR-2). */
   narrowView: PhoneId
 }
@@ -73,6 +74,7 @@ export const initialState: AppState = {
   },
   // A2: the demo opens on Sam's dashboard. P1 to P3 stay reachable with the back arrow.
   screens: { parent: 'p4', teen: 'rest' },
+  parentSheet: null,
   narrowView: 'parent',
 }
 
@@ -84,6 +86,7 @@ export type Action =
   | { type: 'navigate'; phone: 'parent'; screen: ParentScreen }
   | { type: 'navigate'; phone: 'teen'; screen: TeenScreen }
   | { type: 'setNarrowView'; view: PhoneId }
+  | { type: 'openSheet'; key: RuleKey | null }
   | { type: 'saveRule'; key: RuleKey; value: Rules[RuleKey] }
   | { type: 'useSuggestions'; on: boolean }
   | { type: 'setSigner'; who: PhoneId; name: string; stampId: number | null }
@@ -96,7 +99,9 @@ export function reducer(state: AppState, action: Action): AppState {
   const { pact } = state
   switch (action.type) {
     case 'navigate':
-      return { ...state, screens: { ...state.screens, [action.phone]: action.screen } }
+      return { ...state, parentSheet: null, screens: { ...state.screens, [action.phone]: action.screen } }
+    case 'openSheet':
+      return { ...state, parentSheet: action.key }
     case 'setNarrowView':
       return { ...state, narrowView: action.view }
     case 'saveRule': {
