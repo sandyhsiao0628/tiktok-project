@@ -21,7 +21,7 @@ export function DemoShell() {
     </Phone>
   )
   const teen = (
-    <Phone key="teen" label="Teen’s phone" scale={scale} dimmed={dim('teen')}>
+    <Phone key="teen" label="Teen’s phone" scale={scale} dimmed={dim('teen')} status={state.screens.teen === 'rest' ? 'lock' : 'dark'}>
       <TeenPhone />
     </Phone>
   )

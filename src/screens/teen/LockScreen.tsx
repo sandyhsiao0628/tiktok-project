@@ -4,15 +4,6 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { usePact } from '../../state/PactContext'
 import s from './lock.module.css'
 
-function StatusIcons() {
-  return (
-    <div className={s.statusIcons} aria-hidden>
-      <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1" fill="#fff"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="#fff"/><rect x="10" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="#fff"/></svg>
-      <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 2.6c2.3 0 4.4.9 6 2.4l1.2-1.2A10.2 10.2 0 0 0 8 .9 10.2 10.2 0 0 0 .8 3.8L2 5c1.6-1.5 3.7-2.4 6-2.4Zm0 3.4c1.4 0 2.6.5 3.6 1.4l1.2-1.2A7 7 0 0 0 8 4.3a7 7 0 0 0-4.8 1.9l1.2 1.2C5.4 6.5 6.6 6 8 6Zm0 3.3c.5 0 1 .2 1.3.5L8 11.2 6.7 9.8c.3-.3.8-.5 1.3-.5Z" fill="#fff"/></svg>
-      <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" stroke="#fff" strokeOpacity=".4" fill="none"/><rect x="2" y="2" width="19" height="9" rx="2.5" fill="#fff"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="#fff" fillOpacity=".4"/></svg>
-    </div>
-  )
-}
 
 /** Simple music-note mark on black, standing in for the app icon. */
 function AppIcon() {
@@ -36,7 +27,7 @@ export function LockScreen() {
 
   return (
     <div className={s.lock}>
-      <div className={s.status}><span /><StatusIcons /></div>
+      {/* Status bar icons come from the shared StatusBar in the phone frame. */}
       <svg className={s.padlock} width="14" height="19" viewBox="0 0 14 19" aria-hidden><path d="M3 8V5a4 4 0 0 1 8 0v3" stroke="#fff" strokeWidth="2" fill="none"/><rect x="0" y="8" width="14" height="11" rx="2.5" fill="#fff"/></svg>
       <div className={s.date}>Thursday, December 17</div>
       <div className={s.clock}>3:38</div>

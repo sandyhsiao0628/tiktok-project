@@ -10,3 +10,5 @@
 .dimmed { opacity: 0.55; filter: saturate(0.6); transition: opacity 400ms ease 2s, filter 400ms ease 2s; }
 .clip { overflow: hidden; position: relative; background: var(--screen-bg); }
 .screen { transform-origin: top left; position: relative; overflow: hidden; background: var(--screen-bg); }
+.statusBar { position: absolute; top: 0; left: 0; width: 402px; height: 54px; z-index: 100; pointer-events: none; }
+.statusLock { filter: invert(1); clip-path: inset(0 0 0 200px); }
