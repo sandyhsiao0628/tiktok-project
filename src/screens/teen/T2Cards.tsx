@@ -14,23 +14,24 @@ import ui from '../../ui/ui.module.css'
 import s from './cards.module.css'
 
 const STEP = 370 // card width 362 + gap 8
-const META: Record<RuleKey, { tag: string; color: string; Art: (p: { play: boolean }) => React.JSX.Element }> = {
-  screenTime: { tag: 'Screen time', color: '#008DDB', Art: ScreenTimeArt },
-  messages: { tag: 'Messages', color: '#FFB200', Art: MessagesArt },
-  posts: { tag: 'Posts', color: '#00CD63', Art: PostsArt },
-  feed: { tag: 'Your feed', color: '#FF7100', Art: FeedArt },
+// tagBg = the illustration's background, tagInk = the house mascot's body colour (Sandy, Dec 17).
+const META: Record<RuleKey, { tag: string; color: string; tagBg: string; tagInk: string; Art: (p: { play: boolean }) => React.JSX.Element }> = {
+  screenTime: { tag: 'Screen time', color: '#008DDB', tagBg: '#DEF4FF', tagInk: '#0A8BDB', Art: ScreenTimeArt },
+  messages: { tag: 'Messages', color: '#FFB200', tagBg: '#FFEED2', tagInk: '#FFB300', Art: MessagesArt },
+  posts: { tag: 'Posts', color: '#00CD63', tagBg: '#D7FFEE', tagInk: '#00CF65', Art: PostsArt },
+  feed: { tag: 'Your feed', color: '#FF7100', tagBg: '#FFECDB', tagInk: '#FF7300', Art: FeedArt },
 }
 
 type CardState = 'open' | 'dealt' | 'pending'
 
 function Card({ k, copy, status, active, left }: { k: RuleKey; copy: CardCopy; status: CardState; active: boolean; left: number }) {
   const dealt = status === 'dealt'
-  const { tag, color, Art } = META[k]
+  const { tag, color, tagBg, tagInk, Art } = META[k]
   return (
     <article className={s.card} aria-roledescription="slide" aria-label={tag} aria-hidden={!active}>
       <div className={s.cardTop}>
         <div className={s.tags} data-tags>
-          <span className={s.tag}>{tag}</span>
+          <span className={s.tag} style={{ background: tagBg, color: tagInk }}>{tag}</span>
           {/* Suggestions left, top right (Sandy, Dec 17). The Deal pill takes its place once dealt. */}
           {!dealt && <span className={s.leftCount}>{left}/{SUGGESTION_LIMIT} Changes left</span>}
           <AnimatePresence>
