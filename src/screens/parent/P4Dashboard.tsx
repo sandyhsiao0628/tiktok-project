@@ -27,6 +27,16 @@ export function P4Dashboard() {
             <div className={s.pactHead}>
               <h3 className={s.pactTitle}>Family Pact</h3>
               {status === 'draft' && <span className={s.pactNew}>New</span>}
+              {/* Pending is a passive state, so it sits in the status slot in grey rather than as a dead button (Sandy, Dec 17). */}
+              {status === 'sent' && (
+                <span className={s.pactWaiting} role="status">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <circle cx="8" cy="8" r="6.25" stroke="currentColor" strokeWidth="1.5" />
+                    <path d="M8 4.75V8l2.25 1.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                  Waiting for Sam
+                </span>
+              )}
             </div>
             <p className={s.pactDesc}>
               {status === 'sent' ? 'Your Pact has been sent. Waiting for review.' : 'Build healthier habits by setting boundaries together.'}
@@ -37,8 +47,6 @@ export function P4Dashboard() {
                 Create a Pact with Sam
               </button>
             )}
-            {/* P14 / A5: looks like a disabled button but is a status, so it can't be tapped (FR-27). */}
-            {status === 'sent' && <div className={s.pactWaiting} role="status">Waiting for Sam</div>}
             {/* GUESS: sealed card has no Figma yet; stamps get added with the stamp screens. */}
             {status === 'sealed' && (
               <div className={`${s.pactStatus} ${s.pactSealed}`} role="status">Pact sealed</div>

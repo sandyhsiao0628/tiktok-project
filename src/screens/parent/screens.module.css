@@ -28,7 +28,7 @@
   display: flex; flex-direction: column; align-items: flex-start; gap: 12px;
   padding: 20px; border-radius: 20px; border: 1px solid #fff; background: #fff;
 }
-.pactHead { display: flex; gap: 8px; align-items: flex-start; }
+.pactHead { display: flex; gap: 8px; align-items: center; align-self: stretch; }
 .pactTitle { margin: 0; font-size: 16px; font-weight: 600; line-height: 24px; color: var(--text); }
 .pactNew { font-size: 14px; font-weight: 500; line-height: 24px; color: var(--red); }
 .pactDesc { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-muted); align-self: stretch; }
@@ -44,8 +44,5 @@
 .pactSealed { color: #0a7a43; background: var(--scene-posts); }
 
 
-.pactWaiting {
-  align-self: stretch; height: 38px; display: flex; align-items: center; justify-content: center;
-  border-radius: 999px; background: var(--red-disabled); color: #fff; font-size: 13px; font-weight: 700; line-height: 24px;
-}
+.pactWaiting { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 14px; font-weight: 500; line-height: 24px; color: var(--text-muted); white-space: nowrap; }
 
