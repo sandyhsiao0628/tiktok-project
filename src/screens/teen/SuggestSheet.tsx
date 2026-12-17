@@ -27,7 +27,7 @@ export function SuggestSheet({ ruleKey, onClose, onSent }: { ruleKey: RuleKey; o
 
   return (
     <Sheet title={`Suggest ${RULE_NAMES[ruleKey].toLowerCase()}`}
-      subtitle={`${mom} will see your idea and decide. You have ${left} of ${SUGGESTION_LIMIT} suggestions left.`}
+      subtitle={`${mom} will review your suggestion. ${left} ${left === 1 ? 'suggestion' : 'suggestions'} left.`}
       onClose={onClose}
       footer={<SheetButton disabled={!changed} onClick={send}>Send to {mom}</SheetButton>}>
       {ruleKey === 'screenTime' && (
