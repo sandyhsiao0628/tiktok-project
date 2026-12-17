@@ -12,7 +12,24 @@
 .switch { display: flex; background: #dcdce0; border-radius: 999px; padding: 3px; }
 .switch button { border: 0; background: transparent; height: 34px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--text-2); }
 .switch .switchOn { background: #fff; color: var(--text); }
-.phones { display: flex; justify-content: center; align-items: flex-start; gap: 48px; flex: 1; }
+.stage { flex: 1; display: grid; grid-template-columns: minmax(200px, 1fr) auto minmax(0, 1fr); align-items: start; gap: 40px; }
+.phones { display: flex; justify-content: center; align-items: flex-start; gap: 48px; }
+.guide {
+  justify-self: start; max-width: 260px; margin-top: 44px; padding: 20px;
+  background: #fff; border-radius: 16px; font-size: 13px; line-height: 19px; color: var(--text-2);
+}
+.guideTitle { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--text); }
+.steps { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+.steps b { color: var(--text); font-weight: 600; }
+.steps i, .tips i { font-style: normal; font-weight: 600; color: var(--text); }
+.tips { margin: 14px 0 0; padding: 12px 0 0 16px; border-top: 1px solid #ececef; display: flex; flex-direction: column; gap: 4px; }
+
+/* Not enough room beside the phones: the guide sits above them instead. */
+@media (max-width: 899px) {
+  .stage { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+  .guide { justify-self: auto; max-width: 640px; width: 100%; margin-top: 0; }
+  .steps { gap: 4px; }
+}
 
 @media (max-width: 899px) {
   .page { padding: 12px 16px 16px; }

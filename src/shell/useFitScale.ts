@@ -6,7 +6,7 @@ const WIDE = 900 // FR-1 / FR-2 breakpoint
 function measure() {
   const wide = window.innerWidth >= WIDE
   // Room taken by the page header, phone label and padding.
-  const reserved = wide ? 218 : 256
+  const reserved = wide ? 218 : 500
   const byHeight = (window.innerHeight - reserved) / (PHONE_H + 20)
   const byWidth = (window.innerWidth - 32) / (PHONE_W + 20)
   return { wide, scale: Math.min(1, Math.max(0.4, Math.min(byHeight, byWidth))) }

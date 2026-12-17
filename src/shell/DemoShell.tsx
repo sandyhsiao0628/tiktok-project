@@ -26,6 +26,22 @@ export function DemoShell() {
     </Phone>
   )
 
+  const guide = (
+    <aside className={styles.guide} aria-label="How to use this demo">
+      <h2 className={styles.guideTitle}>How to try it</h2>
+      <ol className={styles.steps}>
+        <li><b>Parent:</b> tap <i>Create a Pact with Sam</i>. Set the 4 rules, then stamp and send.</li>
+        <li><b>Teen:</b> tap the TikTok notification. Review each rule card and tap <i>Deal</i>.</li>
+        <li><b>Seal it:</b> pick a stamp and tap <i>Agree &amp; stamp</i>.</li>
+      </ol>
+      <ul className={styles.tips}>
+        <li>Swipe the cards, or tap their left and right sides.</li>
+        <li>The phone that’s waiting dims.</li>
+        <li><i>Restart demo</i> starts over anytime.</li>
+      </ul>
+    </aside>
+  )
+
   return (
     <div className={styles.page}>
       <header className={styles.header}>
@@ -54,7 +70,10 @@ export function DemoShell() {
           </button>
         </div>
       </header>
-      <main className={styles.phones}>{wide ? [parent, teen] : state.narrowView === 'parent' ? parent : teen}</main>
+      <main className={styles.stage}>
+        {guide}
+        <div className={styles.phones}>{wide ? [parent, teen] : state.narrowView === 'parent' ? parent : teen}</div>
+      </main>
     </div>
   )
 }
