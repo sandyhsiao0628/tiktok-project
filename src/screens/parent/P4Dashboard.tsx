@@ -19,7 +19,7 @@ export function P4Dashboard() {
   return (
     <div className={s.scroll}>
       <div className={s.dash}>
-        <img className={s.band} src={top} alt="" />
+        <img className={s.band} src={top} width={402} height={281} decoding="sync" alt="" />
         <img className={s.dashAvatar} src={samLarge} alt="Sam" />
         <div className={s.dashNameCover} aria-hidden="true" />
         <div className={s.dashName}>Sam</div>
@@ -70,9 +70,9 @@ export function P4Dashboard() {
           </div>
         </div>
 
-        <img className={s.band} src={screenTime} alt="" />
-        <img className={s.band} src={interests} alt="" />
-        <img className={s.band} src={posts} alt="" />
+        <img className={s.band} src={screenTime} width={402} height={528} decoding="sync" alt="" />
+        <img className={s.band} src={interests} width={402} height={285} decoding="sync" alt="" />
+        <img className={s.band} src={posts} width={402} height={320} decoding="sync" alt="" />
       </div>
     </div>
   )
