@@ -33,7 +33,7 @@ function Card({ k, copy, status, active, left }: { k: RuleKey; copy: CardCopy; s
         <div className={s.tags} data-tags>
           <span className={s.tag} style={{ background: tagBg, color: tagInk }}>{tag}</span>
           {/* Suggestions left, top right (Sandy, Dec 17). The Deal pill takes its place once dealt. */}
-          {!dealt && <span className={s.leftCount}>{left}/{SUGGESTION_LIMIT} Changes left</span>}
+          {!dealt && <span className={s.leftCount}>{left}/{SUGGESTION_LIMIT} changes left</span>}
           <AnimatePresence>
             {dealt && (
               <motion.span className={s.deal} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}

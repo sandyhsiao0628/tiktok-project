@@ -29,28 +29,28 @@ export function DemoShell() {
   const guide = (
     <aside className={styles.guide} aria-label="How to use this demo">
       <div className={styles.block}>
-        <p className={styles.kicker}>Start here</p>
-        <h2 className={styles.blockTitle}>On the parent’s phone</h2>
+        <p className={styles.kicker}>01 · Create</p>
+        <h2 className={styles.blockTitle}>Create a Pact</h2>
         <ol className={styles.steps}>
-          <li>The parent’s phone is already paired with Sam’s.</li>
-          <li>Tap <b>Sam</b>.</li>
-          <li>Tap <b>Create a Pact with Sam</b> and follow the flow.</li>
+          <li>Both accounts are already paired.</li>
+          <li>Tap <b>Sam</b> to get started.</li>
+          <li>Set boundaries and send your Pact.</li>
         </ol>
       </div>
       <div className={styles.block}>
-        <p className={styles.kicker}>Then</p>
-        <h2 className={styles.blockTitle}>On the teen’s phone</h2>
+        <p className={styles.kicker}>02 · Review</p>
+        <h2 className={styles.blockTitle}>Review the Pact</h2>
         <ol className={styles.steps}>
-          <li>Tap the <b>TikTok notification</b>.</li>
-          <li>Follow the flow to review and seal the Pact.</li>
+          <li>Open the <b>TikTok notification</b>.</li>
+          <li>Review, suggest changes, and seal the Pact once both agree.</li>
         </ol>
       </div>
       <div className={styles.block}>
         <h2 className={styles.blockTitle}>Good to know</h2>
         <ul className={styles.notes}>
-          <li>Sam can <b>Suggest a change</b> on up to 2 rules.</li>
-          <li>The phone that’s waiting dims.</li>
-          <li><b>Restart demo</b> starts over anytime.</li>
+          <li>Sam can suggest changes to up to two settings.</li>
+          <li>The active phone is highlighted.</li>
+          <li>Restart the demo anytime.</li>
         </ul>
       </div>
     </aside>
