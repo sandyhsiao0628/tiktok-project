@@ -36,7 +36,7 @@ export function P12Stamp() {
             <span className={s.count} aria-hidden="true">{name.length}/24</span>
           </label>
         </div>
-        {/* Selected state isn't in Figma yet. GUESS: red ring and check badge. */}
+        {/* Selected state isn't in Figma: TikTok-red 2px ring plus red check badge, like the album picker (Sandy, Dec 17). */}
         <div className={s.grid} role="radiogroup" aria-label="Stamp">
           {STAMPS.map((st) => (
             <button key={st.id} type="button" role="radio" aria-checked={stampId === st.id} aria-label={st.name}
