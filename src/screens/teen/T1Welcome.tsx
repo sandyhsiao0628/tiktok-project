@@ -33,7 +33,7 @@ export function T1Welcome() {
         </ul>
       </div>
       <div className={ui.footer}>
-        <MainButton onClick={() => dispatch({ type: 'navigate', phone: 'teen', screen: 't2' })}>Review pact</MainButton>
+        <MainButton onClick={() => dispatch({ type: 'navigate', phone: 'teen', screen: 't2' })}>Review Pact</MainButton>
       </div>
     </div>
   )

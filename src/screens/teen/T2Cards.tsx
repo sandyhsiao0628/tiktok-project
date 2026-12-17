@@ -166,7 +166,7 @@ export function T2Cards() {
         ) : (
           <button type="button" className={s.link} disabled={!canSuggest} onClick={() => setSuggesting(true)}
             style={status === 'dealt' ? { visibility: 'hidden' } : undefined}
-            aria-label={left > 0 ? `Suggest a change, ${left} left` : 'No suggestions left'}>
+            aria-label={left > 0 ? `Suggest a change, ${left} left` : 'No changes left'}>
             Suggest a change
           </button>
         )}
