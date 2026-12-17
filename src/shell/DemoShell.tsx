@@ -32,9 +32,9 @@ export function DemoShell() {
         <p className={styles.kicker}>Start here</p>
         <h2 className={styles.blockTitle}>On the parent’s phone</h2>
         <ol className={styles.steps}>
-          <li>Tap <b>Sam</b>, then <b>Create a Pact with Sam</b>.</li>
-          <li>Set the 4 rules.</li>
-          <li>Pick a stamp, tap <b>Stamp</b>, then <b>Send to Sam</b>.</li>
+          <li>The parent’s phone is already paired with Sam’s.</li>
+          <li>Tap <b>Sam</b>.</li>
+          <li>Tap <b>Create a Pact with Sam</b> and follow the flow.</li>
         </ol>
       </div>
       <div className={styles.block}>
