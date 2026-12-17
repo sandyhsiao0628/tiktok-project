@@ -25,8 +25,8 @@ export function P6Overview() {
     <div className={s.overview}>
       <PhoneHeader variant="pact" onBack={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p5' })} />
       <div className={s.overviewBody} aria-hidden={parentSheet ? true : undefined}>
-        {/* Figma: "Build your Pact" on the empty overview, "Family pact" once setup has begun */}
-        <h3 className={s.overviewTitle}>{parentSheet || RULE_KEYS.some((k) => pact.added[k]) ? 'Family pact' : 'Build your Pact'}</h3>
+        {/* Sandy: the title stays "Build your Pact" throughout, including behind an open sheet. */}
+        <h3 className={s.overviewTitle}>Build your Pact</h3>
         <p className={s.overviewSub}>Set boundaries, agree together. Age-based safety protections always stay on.</p>
         <div className={`${ui.group} ${s.rules}`}>
           {RULE_KEYS.map((k) => (
