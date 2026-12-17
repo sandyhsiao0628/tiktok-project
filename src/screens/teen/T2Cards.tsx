@@ -1,13 +1,14 @@
 // T2, Sam reviews Mom's four rules as swipeable cards (Figma "Rule-cards", deal state "Frame 90").
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { AnimatePresence, motion, useAnimate, useReducedMotion, type PanInfo } from 'motion/react'
+import { useEffect, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
 import { usePact } from '../../state/PactContext'
 import { RULE_KEYS, SUGGESTION_LIMIT, type RuleKey } from '../../state/pact'
 import { MESSAGES_CARD, POSTS_CARD, feedCard, screenTimeCard, type CardCopy } from '../../state/copy'
 import { PhoneHeader } from '../../ui/PhoneHeader'
 import { Scrim } from '../../ui/Sheet'
 import { SuggestSheet } from './SuggestSheet'
-import { Check, HoldDeal } from './HoldDeal'
+import { HoldDeal } from './HoldDeal'
+import { MainButton } from '../../ui/Buttons'
 import { FeedArt, MessagesArt, PostsArt, ScreenTimeArt } from './cards/CardArt'
 import ui from '../../ui/ui.module.css'
 import s from './cards.module.css'
@@ -22,7 +23,7 @@ const META: Record<RuleKey, { tag: string; color: string; Art: (p: { play: boole
 
 type CardState = 'open' | 'dealt' | 'pending'
 
-function Card({ k, copy, status, active, left, landed }: { k: RuleKey; copy: CardCopy; status: CardState; active: boolean; left: number; landed: boolean }) {
+function Card({ k, copy, status, active, left }: { k: RuleKey; copy: CardCopy; status: CardState; active: boolean; left: number }) {
   const dealt = status === 'dealt'
   const { tag, color, Art } = META[k]
   return (
@@ -34,7 +35,7 @@ function Card({ k, copy, status, active, left, landed }: { k: RuleKey; copy: Car
           {!dealt && <span className={s.leftCount}>{left}/{SUGGESTION_LIMIT} Changes left</span>}
           <AnimatePresence>
             {dealt && (
-              <motion.span className={s.deal} initial={landed ? false : { opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
+              <motion.span className={s.deal} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 22 }}>
                 Deal
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
@@ -77,10 +78,6 @@ export function T2Cards() {
     k in suggestions ? 'pending' : agreed[k] ? 'dealt' : 'open'
   const handled = (k: RuleKey) => agreed[k] || k in suggestions
   const viewport = useRef<HTMLDivElement>(null)
-  const screen = useRef<HTMLDivElement>(null)
-  // Deal commit: a "Deal ✓" pill flies from the button to the card's tag row, then the card takes it.
-  const [flight, setFlight] = useState<{ key: RuleKey; from: Pt; to: Pt } | null>(null)
-  const [landedKey, setLandedKey] = useState<RuleKey | null>(null)
 
   const copy: Record<RuleKey, CardCopy> = {
     screenTime: screenTimeCard(rules.screenTime),
@@ -107,36 +104,18 @@ export function T2Cards() {
     dispatch({ type: 'agreeToRule', key })
     advance(key)
   }
-  const onCommit = (button: HTMLButtonElement) => {
-    const key = RULE_KEYS[index]
-    const root = screen.current
-    const tags = root?.querySelectorAll('article')[index]?.querySelector('[data-tags]')
-    if (reduce || !root || !tags) return deal(key)
-    // Work in the phone's own 402px coordinates (the phone is scaled to fit the page).
-    const box = root.getBoundingClientRect()
-    const k = box.width / root.offsetWidth
-    const b = button.getBoundingClientRect(), t = tags.getBoundingClientRect()
-    setFlight({
-      key,
-      from: { x: (b.left + b.width / 2 - box.left) / k, y: (b.top + b.height / 2 - box.top) / k },
-      to: { x: (t.right - box.left) / k, y: (t.top + t.height / 2 - box.top) / k },
-    })
-  }
-  const land = () => {
-    if (!flight) return
-    setLandedKey(flight.key)
-    setFlight(null)
-    deal(flight.key)
-  }
+  const onCommit = () => deal(RULE_KEYS[index])
 
   // All four handled (Deal, or a suggestion sent): on to the stamp picker once the pill has shown.
   const allAgreed = RULE_KEYS.every((k) => agreed[k])
+  // Came back from the stamp screen with everything answered: stay here, with Continue (Sandy, Dec 17).
+  const doneOnArrival = useRef(allAgreed).current
   // Wait for the toast to go, so Sam can still undo the last suggestion.
   useEffect(() => {
-    if (!allAgreed || toast) return
+    if (!allAgreed || toast || doneOnArrival) return
     const t = setTimeout(() => dispatch({ type: 'navigate', phone: 'teen', screen: 't4' }), reduce ? 0 : 650)
     return () => clearTimeout(t)
-  }, [allAgreed, toast, dispatch, reduce])
+  }, [allAgreed, toast, doneOnArrival, dispatch, reduce])
 
   const current = RULE_KEYS[index]
   const status = statusOf(current)
@@ -144,7 +123,7 @@ export function T2Cards() {
   const canSuggest = status === 'open' && left > 0
 
   return (
-    <div ref={screen} className={s.screen}>
+    <div className={s.screen}>
       <PhoneHeader variant="pactTeen" title="Family Pact"
         onBack={() => dispatch({ type: 'navigate', phone: 'teen', screen: 't1' })} />
       <div ref={viewport} className={s.viewport} aria-roledescription="carousel" aria-label="Pact rules"
@@ -159,7 +138,7 @@ export function T2Cards() {
             if (!box || !('clientX' in e)) return
             go(e.clientX > box.left + box.width / 2 ? index + 1 : index - 1)
           }}>
-          {RULE_KEYS.map((k, i) => <Card key={k} k={k} copy={copy[k]} status={statusOf(k)} active={i === index} left={SUGGESTION_LIMIT - suggestionsUsed} landed={landedKey === k} />)}
+          {RULE_KEYS.map((k, i) => <Card key={k} k={k} copy={copy[k]} status={statusOf(k)} active={i === index} left={SUGGESTION_LIMIT - suggestionsUsed} />)}
         </motion.div>
       </div>
       <div className={s.dots} role="tablist" aria-label="Choose a rule">
@@ -172,7 +151,11 @@ export function T2Cards() {
         ))}
       </div>
       <div className={`${ui.footer} ${s.actions}`}>
-        <HoldDeal disabled={status !== 'open' || flight !== null} teach={!RULE_KEYS.some((k) => agreed[k])} onCommit={onCommit} />
+        {doneOnArrival && allAgreed ? (
+          <MainButton onClick={() => dispatch({ type: 'navigate', phone: 'teen', screen: 't4' })}>Continue</MainButton>
+        ) : (
+          <HoldDeal disabled={status !== 'open'} teach={!RULE_KEYS.some((k) => agreed[k])} onCommit={onCommit} />
+        )}
         {/* Secondary action as a text link under Deal, like TikTok's "Not now" (Sandy, Dec 17). */}
         {status === 'pending' ? (
           // Sent is final: no unsending (Sandy, Dec 17). The quiet grey label shows why the card is locked.
@@ -194,7 +177,6 @@ export function T2Cards() {
             onSent={() => { setSuggesting(false); setToast(current); advance(current) }} />
         )}
       </AnimatePresence>
-      {flight && <DealFlight from={flight.from} to={flight.to} onLand={land} />}
       <AnimatePresence>
         {toast && (
           <motion.div key={toast} className={s.toast} role="status"
@@ -209,27 +191,3 @@ export function T2Cards() {
   )
 }
 
-type Pt = { x: number; y: number }
-
-/** The "Deal ✓" pill flying from the Deal button up to the card (right edge lands on the tag row's end). */
-function DealFlight({ from, to, onLand }: { from: Pt; to: Pt; onLand: () => void }) {
-  const [scope, animate] = useAnimate<HTMLSpanElement>()
-  const landed = useRef(onLand)
-  landed.current = onLand
-  useLayoutEffect(() => {
-    const el = scope.current
-    const w = el.offsetWidth, h = el.offsetHeight
-    const x0 = from.x - w / 2, y0 = from.y - h / 2
-    const x1 = to.x - w, y1 = to.y - h / 2
-    // x eases in-out while y rises fast then settles: the pill travels on a gentle arc.
-    animate(el, { opacity: [0, 1], scale: [0.7, 1] }, { duration: 0.12 })
-    animate(el, { x: [x0, x1] }, { duration: 0.42, ease: [0.45, 0, 0.25, 1] })
-    animate(el, { y: [y0, y1] }, { duration: 0.42, ease: [0.15, 0.6, 0.3, 1] }).then(() => landed.current())
-  }, [animate, from, to, scope])
-  return (
-    <span ref={scope} className={`${s.deal} ${s.flight}`} aria-hidden="true">
-      Deal
-      <Check />
-    </span>
-  )
-}

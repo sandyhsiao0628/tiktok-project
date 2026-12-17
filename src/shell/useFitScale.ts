@@ -10,7 +10,9 @@ function measure() {
   const byHeight = (window.innerHeight - reserved) / (PHONE_H + 20)
   // Wide: two phones, the 260px guide, two 48px gaps and 80px side padding share the width.
   const byWidth = wide ? (window.innerWidth - 160 - 260 - 96) / 2 / (PHONE_W + 20) : (window.innerWidth - 32) / (PHONE_W + 20)
-  return { wide, scale: Math.min(1, Math.max(0.4, Math.min(byHeight, byWidth))) }
+  // Phones sit a touch smaller than the space allows, so the page breathes (Sandy, Dec 17).
+  const SIZE = 0.88
+  return { wide, scale: Math.max(0.4, Math.min(1, byHeight, byWidth) * SIZE) }
 }
 
 /** Scale so the phones fit the window (nothing cut off at 1280 × 720). */
