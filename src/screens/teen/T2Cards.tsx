@@ -37,10 +37,11 @@ function Card({ k, copy, status, active, left }: { k: RuleKey; copy: CardCopy; s
             {dealt && (
               <motion.span className={s.deal} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 22 }}>
-                Deal
-                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
-                  <path d="M15.1875 5.06274L7.3125 12.9374L3.375 9.00024" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
+                {/* TikTok-style confirmed state: brand red, check leading, like "✓ Following" (Sandy, Dec 17). */}
+                <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden>
+                  <path d="M15.1875 5.06274L7.3125 12.9374L3.375 9.00024" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
                 </svg>
+                Deal
               </motion.span>
             )}
           </AnimatePresence>
@@ -59,7 +60,8 @@ export function T2Cards() {
   const { state, dispatch } = usePact()
   const reduce = useReducedMotion()
   const { rules, agreed, suggestions, suggestionsUsed } = state.pact
-  const [index, setIndex] = useState(0)
+  // Back from the stamp screen: open on the last card, the one Sam saw before leaving (Sandy, Dec 17).
+  const [index, setIndex] = useState(() => (RULE_KEYS.every((k) => agreed[k]) ? RULE_KEYS.length - 1 : 0))
   const [suggesting, setSuggesting] = useState(false)
   // "Suggestion sent" toast with Undo (Sandy, Dec 17). Holds the rule it's about.
   const [toast, setToast] = useState<RuleKey | null>(null)
