@@ -1,0 +1,45 @@
+@import '@fontsource-variable/tiktok-sans';
+
+/* Figma colors (PRD section 7, Visual style) */
+:root {
+  --red: #fe2c55;
+  --red-disabled: #feaabb;
+  --text: #161616;
+  --text-2: #555555;
+  --text-row: #818181;
+  --text-muted: #858585;
+  --surface: #ffffff;
+  --screen-bg: #f5f5f5;
+  --chip: #e8e8e8;
+  --toggle-on: #1dcfe5;
+  --link: #2b5db9;
+  --accent-time: #008ddb;
+  --accent-messages: #ffb200;
+  --accent-posts: #00cd63;
+  --accent-feed: #ff7100;
+  --scene-time: #def4ff;
+  --scene-messages: #ffeed2;
+  --scene-posts: #d7ffee;
+  --scene-feed: #ffecdb;
+
+  --font: 'TikTok Sans Variable', 'TikTok Sans', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, sans-serif;
+  --page-bg: #ececef;
+
+  font-family: var(--font);
+  color: var(--text);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+button { font: inherit; color: inherit; }
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}

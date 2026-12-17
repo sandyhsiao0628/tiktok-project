@@ -1,0 +1,55 @@
+// P4, Sam's dashboard on Mom's phone (Figma "Teen-dashboard"). Also P14 (waiting) and the sealed state.
+import { usePact } from '../../state/PactContext'
+import { Hotspot } from '../../ui/Hotspot'
+import top from '../../assets/figma/p4-top.png'
+import screenTime from '../../assets/figma/p4-mid1.png'
+import interests from '../../assets/figma/p4-mid2.png'
+import posts from '../../assets/figma/p4-mid3.png'
+import samLarge from '../../assets/figma/avatar-sam-large.png'
+import s from './screens.module.css'
+
+export function P4Dashboard() {
+  const { state, dispatch } = usePact()
+  const { status } = state.pact
+
+  return (
+    <div className={s.scroll}>
+      <div className={s.dash}>
+        <img className={s.band} src={top} alt="" />
+        <img className={s.dashAvatar} src={samLarge} alt="Sam" />
+        <div className={s.dashNameCover} aria-hidden="true" />
+        <div className={s.dashName}>Sam</div>
+        <Hotspot label="Back" x={4} y={54} w={40} h={40}
+          onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p3' })} />
+
+        <div className={s.pactWrap}>
+          <div className={s.pactCard}>
+            <div className={s.pactHead}>
+              <h3 className={s.pactTitle}>Family Pact</h3>
+              {status === 'draft' && <span className={s.pactNew}>New</span>}
+            </div>
+            <p className={s.pactDesc}>Build healthier habits by setting boundaries together.</p>
+            {status === 'draft' && (
+              <button type="button" className={s.pactButton}
+                onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p5' })}>
+                Create a Pact with Sam
+              </button>
+            )}
+            {/* A5: a status, not a button. GUESS: no Figma for this state yet. */}
+            {status === 'sent' && (
+              <div className={s.pactStatus} role="status"><span className={s.pulse} aria-hidden="true" />Waiting for Sam</div>
+            )}
+            {/* GUESS: sealed card has no Figma yet; stamps get added with the stamp screens. */}
+            {status === 'sealed' && (
+              <div className={`${s.pactStatus} ${s.pactSealed}`} role="status">Pact sealed</div>
+            )}
+          </div>
+        </div>
+
+        <img className={s.band} src={screenTime} alt="" />
+        <img className={s.band} src={interests} alt="" />
+        <img className={s.band} src={posts} alt="" />
+      </div>
+    </div>
+  )
+}

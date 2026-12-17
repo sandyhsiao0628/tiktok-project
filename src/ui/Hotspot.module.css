@@ -1,0 +1,2 @@
+.hotspot { position: absolute; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.hotspot:active { background: rgba(0, 0, 0, 0.06); }
