@@ -48,7 +48,7 @@ export function DemoShell() {
       <div className={styles.block}>
         <h2 className={styles.blockTitle}>Good to know</h2>
         <ul className={styles.notes}>
-          <li>Sam can <b>Suggest a change</b> up to 2 times. Mom accepts it or keeps her rule.</li>
+          <li>Sam can <b>Suggest a change</b> on up to 2 rules.</li>
           <li>The phone that’s waiting dims.</li>
           <li><b>Restart demo</b> starts over anytime.</li>
         </ul>

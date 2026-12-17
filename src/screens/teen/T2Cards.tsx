@@ -20,7 +20,7 @@ const META: Record<RuleKey, { tag: string; color: string; Art: (p: { play: boole
   feed: { tag: 'Your feed', color: '#FF7100', Art: FeedArt },
 }
 
-type CardState = 'open' | 'dealt' | 'pending' | 'kept'
+type CardState = 'open' | 'dealt' | 'pending'
 
 function Card({ k, copy, status, active, mom }: { k: RuleKey; copy: CardCopy; status: CardState; active: boolean; mom: string }) {
   const dealt = status === 'dealt'
@@ -46,12 +46,6 @@ function Card({ k, copy, status, active, mom }: { k: RuleKey; copy: CardCopy; st
                 Sent to {mom}
               </motion.span>
             )}
-            {status === 'kept' && (
-              <motion.span key="kept" className={s.pending} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 22 }}>
-                {mom} kept this
-              </motion.span>
-            )}
           </AnimatePresence>
         </div>
         <div className={s.copy} style={k === 'messages' ? { gap: 17 } : undefined}>
@@ -67,12 +61,12 @@ function Card({ k, copy, status, active, mom }: { k: RuleKey; copy: CardCopy; st
 export function T2Cards() {
   const { state, dispatch } = usePact()
   const reduce = useReducedMotion()
-  const { rules, agreed, suggestions, replies, suggestionsUsed } = state.pact
+  const { rules, agreed, suggestions, suggestionsUsed } = state.pact
   const mom = state.pact.parent.name.trim() || 'Mom'
   const [index, setIndex] = useState(0)
   const [suggesting, setSuggesting] = useState(false)
   const statusOf = (k: RuleKey): CardState =>
-    agreed[k] ? 'dealt' : k in suggestions ? 'pending' : replies[k] === 'kept' ? 'kept' : 'open'
+    k in suggestions ? 'pending' : agreed[k] ? 'dealt' : 'open'
   const handled = (k: RuleKey) => agreed[k] || k in suggestions
   const viewport = useRef<HTMLDivElement>(null)
 
@@ -103,19 +97,13 @@ export function T2Cards() {
     advance(key)
   }
 
-  // All four agreed (by Sam, or by Mom accepting a suggestion): on to the stamp picker once the pill has shown.
+  // All four handled (Deal, or a suggestion sent): on to the stamp picker once the pill has shown.
   const allAgreed = RULE_KEYS.every((k) => agreed[k])
   useEffect(() => {
     if (!allAgreed) return
     const t = setTimeout(() => dispatch({ type: 'navigate', phone: 'teen', screen: 't4' }), reduce ? 0 : 650)
     return () => clearTimeout(t)
   }, [allAgreed, dispatch, reduce])
-
-  // When Mom keeps a rule, bring that card back so Sam can see her answer.
-  const keptKey = RULE_KEYS.find((k) => replies[k] === 'kept' && !agreed[k])
-  useEffect(() => {
-    if (keptKey) setIndex(RULE_KEYS.indexOf(keptKey))
-  }, [keptKey])
 
   const current = RULE_KEYS[index]
   const status = statusOf(current)
@@ -151,20 +139,14 @@ export function T2Cards() {
         ))}
       </div>
       <div className={`${ui.footer} ${s.actions}`}>
-        {status === 'pending' ? (
-          <div className={s.waiting} role="status">Waiting for {mom}…</div>
-        ) : (
-          <>
-            {status === 'open' && (
-              <button type="button" className={s.suggest} disabled={!canSuggest} onClick={() => setSuggesting(true)}
-                aria-label={left > 0 ? `Suggest a change, ${left} left` : 'No suggestions left'}>
-                Suggest a change
-                {left > 0 && <span className={s.left} aria-hidden="true">{left}</span>}
-              </button>
-            )}
-            <MainButton disabled={status === 'dealt'} onClick={onDeal}>Deal</MainButton>
-          </>
+        {status === 'open' && (
+          <button type="button" className={s.suggest} disabled={!canSuggest} onClick={() => setSuggesting(true)}
+            aria-label={left > 0 ? `Suggest a change, ${left} left` : 'No suggestions left'}>
+            Suggest a change
+            {left > 0 && <span className={s.left} aria-hidden="true">{left}</span>}
+          </button>
         )}
+        <MainButton disabled={status !== 'open'} onClick={onDeal}>Deal</MainButton>
       </div>
       <AnimatePresence>
         {suggesting && <Scrim key="scrim" onClose={() => setSuggesting(false)} />}
