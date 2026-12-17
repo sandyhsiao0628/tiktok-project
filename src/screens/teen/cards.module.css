@@ -18,7 +18,7 @@
 .deal { background: #161616; color: #fff; }
 .copy { display: flex; flex-direction: column; justify-content: center; gap: 16px; height: 200px; align-self: stretch; }
 .headline { margin: 0; font-size: 31.785px; font-weight: 600; line-height: 39.202px; color: #161616; }
-.body { margin: 0; font-size: 14px; line-height: 23.839px; color: #555; }
+.body { margin: 0; font-size: 16px; line-height: 24px; color: #555; }
 .art { position: absolute; left: 0; top: 307px; width: 362px; height: 334px; border-radius: 16.952px; overflow: hidden; pointer-events: none; }
 .art > div { box-sizing: border-box; }
 .dots { position: absolute; left: 0; right: 0; bottom: 92px; height: 6px; display: flex; justify-content: center; gap: 8px; }
