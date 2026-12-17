@@ -22,7 +22,7 @@ export function Checkbox({ on, label, onChange }: { on: boolean; label: string; 
       className={`${s.checkRow} ${on ? s.checkRowOn : ''}`} onClick={() => onChange(!on)}>
       {on ? (
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <rect width="20" height="20" rx="5.5" fill="#161823" />
+          <rect width="20" height="20" rx="5.5" fill="#FE2C55" />
           <path d="M6 10.6L9.2 14L14 6.5" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
         </svg>
       ) : (
