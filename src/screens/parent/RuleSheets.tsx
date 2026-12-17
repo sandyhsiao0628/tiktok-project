@@ -12,7 +12,7 @@ import s from './pact.module.css'
 
 const SHEET_COPY: Record<RuleKey, { title: string; subtitle: string }> = {
   screenTime: { title: 'Daily screen time', subtitle: 'How much time feels right for Sam?' },
-  messages: { title: 'Direct messages', subtitle: 'Who can message Sam?' }, // 6.6: plural
+  messages: { title: 'Direct message', subtitle: 'Who can message Sam?' },
   posts: { title: 'Post visibility', subtitle: 'Who can see Sam’s posts?' },
   feed: { title: 'Content filters', subtitle: 'What content feels right for Sam?' },
 }
@@ -33,7 +33,7 @@ export function RuleSheet({ ruleKey }: { ruleKey: RuleKey }) {
 
   const { title, subtitle } = SHEET_COPY[ruleKey]
   return (
-    <Sheet title={title} subtitle={subtitle} onClose={close}
+    <Sheet title={title} subtitle={subtitle} onClose={close} roomySubtitle={ruleKey === 'screenTime'}
       footer={<SheetButton onClick={save}>Save &amp; continue</SheetButton>}>
       {ruleKey === 'screenTime' && <ScreenTime value={draft as number} onChange={setDraft} />}
       {ruleKey === 'messages' && (
@@ -70,8 +70,7 @@ function ScreenTime({ value, onChange }: { value: number; onChange: (v: number) 
           <path d="M7 12.5C7 10.6 4.5 9.6 4.5 6.5C4.5 5.30653 4.97411 4.16193 5.81802 3.31802C6.66193 2.47411 7.80653 2 9 2C10.1935 2 11.3381 2.47411 12.182 3.31802C13.0259 4.16193 13.5 5.30653 13.5 6.5C13.5 9.6 11 10.6 11 12.5V14.5C11 15.33 10.33 16 9.5 16H8.5C7.67 16 7 15.33 7 14.5V12.5Z" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="#737373" />
           <path d="M7 12.5H11" strokeWidth="1.5" strokeLinecap="round" stroke="#737373" />
         </svg>
-        {/* 6.6: suggestion is 1h, not Figma's 45 min */}
-        <span>Suggested for 16-year-olds: {formatMinutes(SUGGESTED.screenTime)}</span>
+        <span>Suggested for 16-year-olds: <strong>{formatMinutes(SUGGESTED.screenTime)}</strong></span>
       </div>
     </div>
   )

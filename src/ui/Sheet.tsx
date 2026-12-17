@@ -3,8 +3,8 @@ import { motion, useReducedMotion } from 'motion/react'
 import s from './ui.module.css'
 
 /** Bottom sheet: 24 px top corners, 40 × 5 handle. Escape or the scrim closes it without saving (FR-16). */
-export function Sheet({ title, subtitle, onClose, children, footer }: {
-  title: string; subtitle: string; onClose: () => void; children: ReactNode; footer: ReactNode
+export function Sheet({ title, subtitle, onClose, children, footer, roomySubtitle }: {
+  title: string; subtitle: string; onClose: () => void; children: ReactNode; footer: ReactNode; roomySubtitle?: boolean
 }) {
   const reduce = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
@@ -28,7 +28,7 @@ export function Sheet({ title, subtitle, onClose, children, footer }: {
         <div className={s.sheetBody}>
           <div className={s.sheetHead}>
             <h3 className={s.sheetTitle}>{title}</h3>
-            <p className={s.sheetSub}>{subtitle}</p>
+            <p className={s.sheetSub} style={roomySubtitle ? { lineHeight: '22.5px' } : undefined}>{subtitle}</p>
           </div>
           {children}
           {footer}

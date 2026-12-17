@@ -14,12 +14,12 @@ export const MESSAGE_OPTIONS: { value: MessagesRule; label: string; helper?: str
   { value: 'everyone', label: 'Everyone' },
 ]
 
-// FR-13 order. Helper text from the post visibility table in 6.6.
-export const POST_OPTIONS: { value: PostsRule; label: string; helper: string }[] = [
-  { value: 'onlyTeen', label: 'Only Sam', helper: 'Nobody else can see them' },
+// Figma order and copy (Figma wins over the PRD).
+export const POST_OPTIONS: { value: PostsRule; label: string; helper?: string }[] = [
+  { value: 'approvedFollowers', label: 'Followers Sam approves' },
   { value: 'friends', label: 'Friends', helper: 'Followers Sam follows back' },
-  { value: 'approvedFollowers', label: 'Followers Sam approves', helper: 'Sam accepts or declines each request' },
-  { value: 'everyone', label: 'Everyone', helper: 'Anyone on TikTok' },
+  { value: 'onlyTeen', label: 'Only Sam' },
+  { value: 'everyone', label: 'Everyone' },
 ]
 
 export const STAMPS = [
@@ -31,10 +31,10 @@ export const STAMPS = [
   { id: 6, name: 'Unimpressed' },
 ]
 
-// Summary values on Mom's phone (P13). Post wording follows the 6.6 "Summary on Mom's phone" column.
+// Summary values on Mom's phone (P13), worded as in Figma's Review-pact frame.
 export const MESSAGES_SUMMARY: Record<MessagesRule, string> = { noOne: 'No one', friends: 'Friends only', everyone: 'Everyone' }
 export const POSTS_SUMMARY_PARENT: Record<PostsRule, string> = {
-  onlyTeen: 'Only Sam', friends: 'Friends only', approvedFollowers: 'Followers Sam approves', everyone: 'Everyone',
+  onlyTeen: 'Only Sam', friends: 'Friends only', approvedFollowers: 'Followers you approved', everyone: 'Everyone',
 }
 export const POSTS_SUMMARY_TEEN: Record<PostsRule, string> = {
   onlyTeen: 'Only you', friends: 'Friends only', approvedFollowers: 'Followers you approve', everyone: 'Everyone',

@@ -52,20 +52,23 @@ export interface AppState {
   narrowView: PhoneId
 }
 
-// Suggested values (FR-11 to FR-14, A4).
+// Suggested values. Figma wins over the PRD: 45 min suggestion, Friends for posts, topics off.
 export const SUGGESTED: Rules = {
-  screenTime: 60,
+  screenTime: 45,
   messages: 'friends',
-  posts: 'approvedFollowers',
-  feed: { restricted: true, filterWordsOn: false, words: [], teenPicksTopics: true },
+  posts: 'friends',
+  feed: { restricted: true, filterWordsOn: false, words: [], teenPicksTopics: false },
 }
+
+// Where a fresh draft starts. Figma's screen time sheet opens at 1h.
+export const DEFAULT_RULES: Rules = { ...structuredClone(SUGGESTED), screenTime: 60 }
 
 const none = (): Record<RuleKey, boolean> => ({ screenTime: false, messages: false, posts: false, feed: false })
 
 export const initialState: AppState = {
   pact: {
     status: 'draft',
-    rules: structuredClone(SUGGESTED),
+    rules: structuredClone(DEFAULT_RULES),
     added: none(),
     agreed: none(),
     useRecommended: false,
@@ -116,7 +119,7 @@ export function reducer(state: AppState, action: Action): AppState {
       if (pact.status !== 'draft') return state
       // Unticking means nothing is set yet: back to defaults, no Added tags.
       if (!action.on) {
-        return { ...state, pact: { ...pact, useRecommended: false, rules: structuredClone(SUGGESTED), added: none() } }
+        return { ...state, pact: { ...pact, useRecommended: false, rules: structuredClone(DEFAULT_RULES), added: none() } }
       }
       // FR-9: fills all four rules and marks them Added.
       return {

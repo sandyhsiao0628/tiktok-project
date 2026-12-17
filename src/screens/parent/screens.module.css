@@ -21,7 +21,7 @@
 .dash > img.band { display: block; width: 402px; height: auto; }
 .dashAvatar { position: absolute; left: 157px; top: 96px; width: 88px; height: 88px; border-radius: 50%; }
 .dashNameCover { position: absolute; left: 142px; top: 196px; width: 87px; height: 28px; background: var(--screen-bg); }
-.dashName { position: absolute; left: 177px; top: 196px; font-size: 22px; font-weight: 700; line-height: 24px; color: var(--text); }
+.dashName { position: absolute; left: 182px; top: 196px; font-size: 22px; font-weight: 700; line-height: 24px; color: var(--text); }
 
 .pactWrap { padding: 11px; background: var(--screen-bg); }
 .pactCard {

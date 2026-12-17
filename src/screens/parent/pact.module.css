@@ -1,8 +1,9 @@
 /* P5 intro (Figma "Welcome-parent") */
 .welcome { position: absolute; inset: 0; background: #fff; }
 .welcomeBody { position: absolute; left: 31px; top: 153px; width: 341px; display: flex; flex-direction: column; align-items: center; gap: 24px; }
-.house { display: block; width: 341px; height: 190px; margin-bottom: -20px; }
-.welcomeTitle { margin: 0; font-size: 21px; font-weight: 600; line-height: 26px; color: var(--text); text-align: center; }
+.hero { position: relative; width: 341px; height: 224px; }
+.house { display: block; width: 341px; height: 190px; }
+.welcomeTitle { position: absolute; left: 0; right: 0; top: 191px; margin: 0; font-size: 21px; font-weight: 600; line-height: 26px; letter-spacing: -0.5px; color: var(--text); text-align: center; white-space: nowrap; }
 .points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; align-self: stretch; }
 .points li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; line-height: 24px; color: var(--text); }
 .points svg { flex-shrink: 0; margin-top: 2px; }
@@ -21,15 +22,16 @@
 .added { display: flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 12px; background: var(--screen-bg); font-size: 11px; line-height: 10px; color: var(--text-row); }
 
 /* Sheets */
-.screenTime { display: flex; flex-direction: column; gap: 24px; }
+.screenTime { display: flex; flex-direction: column; gap: 24px; margin-top: 8px; }
 .duration { font-size: 24px; font-weight: 600; line-height: 24px; text-align: center; color: var(--text); }
-.suggestion { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 16px; background: #fff; font-size: 14px; font-weight: 600; line-height: 24px; color: var(--text); }
+.suggestion { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 16px; border: 1px solid #fff; background: #fff; font-size: 14px; line-height: 24px; color: var(--text-row); }
+.suggestion strong { font-weight: 600; color: var(--text); }
 
-.toggleRow { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; }
+.toggleRow { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; border: 1px solid #fff; }
 .toggleLine { display: flex; align-items: center; gap: 12px; }
 .feedText { width: 298px; display: flex; flex-direction: column; }
 .suggestedLight { font-size: 14px; font-weight: 500; line-height: 24px; color: var(--red); }
-.wordsBlock { display: flex; flex-direction: column; gap: 12px; padding: 12px; background: #fff; }
+.wordsBlock { display: flex; flex-direction: column; gap: 12px; padding: 12px; background: #fff; border: 1px solid #fff; }
 .wordField { display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 4px; background: var(--screen-bg); }
 .wordInput { flex: 1; height: 42px; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--text); padding: 0; }
 .wordInput::placeholder { color: #999; }

@@ -19,7 +19,7 @@ npm run build    # production build in dist/
 - React, TypeScript and Vite. Motion for sheets and transitions.
 - One shared reducer (`src/state/pact.ts`) holds the pact. Both phones read it, so they always agree. No backend.
 - Screens come from Figma. P1 to P3 are flat screenshots with tap areas; later screens are rebuilt as components.
-- Copy follows the PRD's section 6.6 where it differs from Figma.
+- The Figma file is the source of truth for copy and design; it overrides the PRD.
 
 ## Status
 

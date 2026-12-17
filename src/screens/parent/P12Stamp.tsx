@@ -23,7 +23,7 @@ export function P12Stamp() {
           <input className={s.name} value={name} maxLength={24} placeholder="What does Sam call you?"
             aria-label="What does Sam call you?" onChange={(e) => set({ name: e.target.value })} />
         </div>
-        {/* FR-23: selected state isn't in Figma yet. GUESS: red ring and check badge. */}
+        {/* Selected state isn't in Figma yet. GUESS: red ring and check badge. */}
         <div className={s.grid} role="radiogroup" aria-label="Stamp">
           {STAMPS.map((st) => (
             <button key={st.id} type="button" role="radio" aria-checked={stampId === st.id} aria-label={st.name}

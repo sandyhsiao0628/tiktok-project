@@ -38,7 +38,7 @@
 
 .radioRow {
   display: flex; align-items: center; gap: 12px; padding: 12px; width: 100%;
-  background: #fff; border: 0; text-align: left; cursor: pointer;
+  background: #fff; border: 1px solid #fff; text-align: left; cursor: pointer;
 }
 .rowText { flex: 1; display: flex; flex-direction: column; }
 .rowTitleLine { display: flex; gap: 8px; }
@@ -48,8 +48,8 @@
 .radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--chip); flex-shrink: 0; transition: border-width 150ms; }
 .radioOn { border: 6.5px solid var(--red); }
 
-.note { padding: 10px 16px; border-radius: 8px; background: var(--chip); color: var(--text-2); font-size: 14px; font-weight: 600; line-height: 20px; }
-.note a, .noteLink { color: var(--link); }
+.note { padding: 10px 16px; border-radius: 8px; background: var(--chip); color: var(--text-2); font-size: 14px; font-weight: 400; line-height: 20px; }
+.note a, .noteLink { color: var(--link); font-weight: 600; }
 
 /* Toggle 36 × 21 */
 .toggle { position: relative; width: 36px; height: 21px; border-radius: 999px; border: 0; padding: 0; background: radial-gradient(52.48% 30.49% at 29.28% 52.22%, #c4c5c5 0%, #c6c7c7 73%, #d5d5d5 86%, #e3e3e3 100%); cursor: pointer; flex-shrink: 0; }

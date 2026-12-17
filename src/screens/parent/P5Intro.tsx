@@ -22,8 +22,10 @@ export function P5Intro() {
       <PhoneHeader variant="welcome" title="Family Pact"
         onBack={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p4' })} />
       <div className={s.welcomeBody}>
-        <img className={s.house} src={house} alt="" />
-        <h3 className={s.welcomeTitle}>Create a Family Pact with Sam</h3>
+        <div className={s.hero}>
+          <img className={s.house} src={house} alt="" />
+          <h3 className={s.welcomeTitle}>Create a Family Pact with Sam</h3>
+        </div>
         <ul className={s.points}>
           {POINTS.map((p) => (
             <li key={p.text}><img src={p.icon} width={20} height={20} alt="" />{p.text}</li>
@@ -31,7 +33,7 @@ export function P5Intro() {
         </ul>
       </div>
       <div className={ui.footer}>
-        <MainButton onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p6' })}>Create a Pact</MainButton>
+        <MainButton onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p6' })}>Create a pact</MainButton>
       </div>
     </div>
   )
