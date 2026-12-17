@@ -42,7 +42,7 @@ export function DemoShell() {
         <h2 className={styles.blockTitle}>On the teen’s phone</h2>
         <ol className={styles.steps}>
           <li>Tap the <b>TikTok notification</b>.</li>
-          <li>Review the Pact and stamp it to seal it.</li>
+          <li>Follow the flow to review and seal the Pact.</li>
         </ol>
       </div>
       <div className={styles.block}>
