@@ -27,16 +27,21 @@
 .screenTime { display: flex; flex-direction: column; gap: 24px; }
 .duration { font-size: 24px; font-weight: 600; line-height: 24px; text-align: center; color: var(--text); }
 .suggestion { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 16px; background: #fff; font-size: 14px; font-weight: 600; line-height: 24px; color: var(--text); }
-.learnMore { text-decoration: underline; }
 
 .toggleRow { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; }
-.words { display: flex; flex-direction: column; gap: 10px; padding: 0 12px 12px; background: #fff; }
-.wordForm { display: flex; gap: 8px; }
-.wordInput { flex: 1; height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid #e0e0e0; background: var(--screen-bg); font: inherit; font-size: 14px; color: var(--text); }
-.wordAdd { width: 36px; height: 36px; border-radius: 50%; border: 0; background: var(--text); color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+.toggleLine { display: flex; align-items: center; gap: 12px; }
+.feedText { width: 298px; display: flex; flex-direction: column; }
+.suggestedLight { font-size: 14px; line-height: 24px; color: var(--red); }
+.wordsBlock { display: flex; flex-direction: column; gap: 12px; padding: 12px; background: #fff; }
+.wordField { display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 4px; background: var(--screen-bg); }
+.wordInput { flex: 1; height: 42px; border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--text); padding: 0; }
+.wordInput::placeholder { color: #999; }
+.wordInput:focus-visible { outline: none; }
+.wordField:focus-within { outline: 2px solid var(--link); outline-offset: 1px; }
+.wordAdd { display: flex; width: 24px; height: 24px; align-items: center; justify-content: center; border: 0; padding: 0; background: transparent; cursor: pointer; border-radius: 4px; }
 .chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 0 6px 0 14px; border-radius: 999px; background: var(--chip); font-size: 14px; font-weight: 600; color: var(--text); }
-.chipX { width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; font-size: 18px; line-height: 1; cursor: pointer; color: var(--text-2); }
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 36px; padding: 8px 8px 8px 12px; border-radius: 100px; background: var(--chip); font-size: 14px; font-weight: 500; line-height: 24px; color: var(--text); }
+.chipX { display: flex; width: 20px; height: 20px; align-items: center; justify-content: center; border: 0; padding: 0; border-radius: 50%; background: transparent; cursor: pointer; }
 .rowHelper { font-size: 14px; line-height: 24px; color: var(--text-row); }
 .checkWrap { align-self: stretch; }
 /* Figma: one white block, rounded only at the ends */

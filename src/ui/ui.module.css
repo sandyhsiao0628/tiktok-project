@@ -48,12 +48,14 @@
 .radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--chip); flex-shrink: 0; transition: border-width 150ms; }
 .radioOn { border: 6.5px solid var(--red); }
 
-.note { padding: 10px 16px; border-radius: 8px; background: var(--chip); color: var(--link); font-size: 14px; font-weight: 600; line-height: 20px; }
+.note { padding: 10px 16px; border-radius: 8px; background: var(--chip); color: var(--text-2); font-size: 14px; font-weight: 600; line-height: 20px; }
+.note a, .noteLink { color: var(--link); }
 
 /* Toggle 36 × 21 */
-.toggle { position: relative; width: 36px; height: 21px; border-radius: 999px; border: 0; padding: 0; background: #d6d6d6; cursor: pointer; flex-shrink: 0; transition: background 150ms; }
-.toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,0.2); transition: transform 150ms; }
+.toggle { position: relative; width: 36px; height: 21px; border-radius: 999px; border: 0; padding: 0; background: radial-gradient(52.48% 30.49% at 29.28% 52.22%, #c4c5c5 0%, #c6c7c7 73%, #d5d5d5 86%, #e3e3e3 100%); cursor: pointer; flex-shrink: 0; }
+.toggle::after { content: ''; position: absolute; top: 2px; left: 2px; width: 17px; height: 17px; border-radius: 50%; background: #f3f5f5; transition: transform 150ms, background 150ms; }
 .toggleOn { background: var(--toggle-on); }
+.toggleOn::after { background: #fff; }
 .toggleOn::after { transform: translateX(15px); }
 
 /* Checkbox 20 px */

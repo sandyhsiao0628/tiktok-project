@@ -14,8 +14,7 @@ const SHEET_COPY: Record<RuleKey, { title: string; subtitle: string }> = {
   screenTime: { title: 'Daily screen time', subtitle: 'How much time feels right for Sam?' },
   messages: { title: 'Direct messages', subtitle: 'Who can message Sam?' }, // 6.6: plural
   posts: { title: 'Post visibility', subtitle: 'Who can see Sam’s posts?' },
-  // GUESS: no Figma for the content filters sheet yet.
-  feed: { title: 'Content filters', subtitle: 'What should Sam’s feed filter out?' },
+  feed: { title: 'Content filters', subtitle: 'What content feels right for Sam?' },
 }
 
 export function RuleSheet({ ruleKey }: { ruleKey: RuleKey }) {
@@ -51,7 +50,12 @@ export function RuleSheet({ ruleKey }: { ruleKey: RuleKey }) {
           <Note />
         </>
       )}
-      {ruleKey === 'feed' && <FeedFilters value={draft as FeedRule} onChange={setDraft} />}
+      {ruleKey === 'feed' && (
+        <>
+          <FeedFilters value={draft as FeedRule} onChange={setDraft} />
+          <Note />
+        </>
+      )}
     </Sheet>
   )
 }
@@ -76,7 +80,7 @@ function ScreenTime({ value, onChange }: { value: number; onChange: (v: number) 
 function Note() {
   return (
     <div className={ui.note}>
-      Options vary by age. Safety protections always stay on. <span className={s.learnMore}>Learn more</span>
+      Options vary by age. Safety protections always stay on. <span className={ui.noteLink}>Learn more</span>
     </div>
   )
 }
