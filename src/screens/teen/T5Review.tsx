@@ -2,7 +2,7 @@
 // "Agree & stamp" drops Sam's stamp next to Mom's and seals the pact.
 import { motion } from 'motion/react'
 import { usePact } from '../../state/PactContext'
-import { MESSAGES_SUMMARY, POSTS_SUMMARY_TEEN, feedSummary } from '../../state/copy'
+import { MESSAGES_SUMMARY, POSTS_SUMMARY_TEEN, feedSummary, formatMinutes } from '../../state/copy'
 import { PhoneHeader } from '../../ui/PhoneHeader'
 import { MainButton } from '../../ui/Buttons'
 import { StampImage } from '../../ui/Stamp'
@@ -17,7 +17,7 @@ export function T5Review() {
   const shake = useImpactShake(play)
   const mom = parent.name.trim() || 'Mom'
   const rows = [
-    ['Daily screen time', `${rules.screenTime} min/day`],
+    ['Daily screen time', `${formatMinutes(rules.screenTime)}/day`],
     ['Direct messages', MESSAGES_SUMMARY[rules.messages]],
     ['Post visibility', POSTS_SUMMARY_TEEN[rules.posts]],
     ['Content filters', feedSummary(rules.feed)],

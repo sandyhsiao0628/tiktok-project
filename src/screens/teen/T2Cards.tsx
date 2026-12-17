@@ -1,10 +1,12 @@
 // T2, Sam reviews Mom's four rules as swipeable cards (Figma "Rule-cards", deal state "Frame 90").
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
 import { usePact } from '../../state/PactContext'
-import { RULE_KEYS, type RuleKey } from '../../state/pact'
+import { RULE_KEYS, SUGGESTION_LIMIT, type RuleKey } from '../../state/pact'
 import { MESSAGES_CARD, POSTS_CARD, feedCard, screenTimeCard, type CardCopy } from '../../state/copy'
 import { PhoneHeader } from '../../ui/PhoneHeader'
+import { Scrim } from '../../ui/Sheet'
+import { SuggestSheet } from './SuggestSheet'
 import { MainButton } from '../../ui/Buttons'
 import { FeedArt, MessagesArt, PostsArt, ScreenTimeArt } from './cards/CardArt'
 import ui from '../../ui/ui.module.css'
@@ -18,7 +20,10 @@ const META: Record<RuleKey, { tag: string; color: string; Art: (p: { play: boole
   feed: { tag: 'Your feed', color: '#FF7100', Art: FeedArt },
 }
 
-function Card({ k, copy, dealt, active }: { k: RuleKey; copy: CardCopy; dealt: boolean; active: boolean }) {
+type CardState = 'open' | 'dealt' | 'pending' | 'kept'
+
+function Card({ k, copy, status, active, mom }: { k: RuleKey; copy: CardCopy; status: CardState; active: boolean; mom: string }) {
+  const dealt = status === 'dealt'
   const { tag, color, Art } = META[k]
   return (
     <article className={s.card} aria-roledescription="slide" aria-label={tag} aria-hidden={!active}>
@@ -33,6 +38,18 @@ function Card({ k, copy, dealt, active }: { k: RuleKey; copy: CardCopy; dealt: b
                 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden>
                   <path d="M15.1875 5.06274L7.3125 12.9374L3.375 9.00024" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" stroke="white" />
                 </svg>
+              </motion.span>
+            )}
+            {status === 'pending' && (
+              <motion.span key="pending" className={s.pending} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 22 }}>
+                Sent to {mom}
+              </motion.span>
+            )}
+            {status === 'kept' && (
+              <motion.span key="kept" className={s.pending} initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }} transition={{ type: 'spring', stiffness: 500, damping: 22 }}>
+                {mom} kept this
               </motion.span>
             )}
           </AnimatePresence>
@@ -50,8 +67,13 @@ function Card({ k, copy, dealt, active }: { k: RuleKey; copy: CardCopy; dealt: b
 export function T2Cards() {
   const { state, dispatch } = usePact()
   const reduce = useReducedMotion()
-  const { rules, agreed } = state.pact
+  const { rules, agreed, suggestions, replies, suggestionsUsed } = state.pact
+  const mom = state.pact.parent.name.trim() || 'Mom'
   const [index, setIndex] = useState(0)
+  const [suggesting, setSuggesting] = useState(false)
+  const statusOf = (k: RuleKey): CardState =>
+    agreed[k] ? 'dealt' : k in suggestions ? 'pending' : replies[k] === 'kept' ? 'kept' : 'open'
+  const handled = (k: RuleKey) => agreed[k] || k in suggestions
   const viewport = useRef<HTMLDivElement>(null)
 
   const copy: Record<RuleKey, CardCopy> = {
@@ -68,15 +90,37 @@ export function T2Cards() {
     else if (swipe > 60) go(index - 1)
   }
 
+  // Move on to the next card Sam still has to answer (after this one, then from the start).
+  const advance = (done: RuleKey) => {
+    const open = (k: RuleKey) => k !== done && !handled(k)
+    const next = [...RULE_KEYS.slice(index + 1), ...RULE_KEYS.slice(0, index)].find(open)
+    if (next) setTimeout(() => setIndex(RULE_KEYS.indexOf(next)), reduce ? 0 : 650)
+  }
+
   const onDeal = () => {
     const key = RULE_KEYS[index]
     dispatch({ type: 'agreeToRule', key })
-    // Move on to the next card Sam hasn't agreed to yet.
-    const next = RULE_KEYS.findIndex((k, i) => i > index && !agreed[k] && k !== key)
-    if (next !== -1) setTimeout(() => setIndex(next), reduce ? 0 : 650)
-    // All four agreed: on to Sam's stamp picker once the pill has shown.
-    else if (RULE_KEYS.every((k) => agreed[k] || k === key)) setTimeout(() => dispatch({ type: 'navigate', phone: 'teen', screen: 't4' }), reduce ? 0 : 650)
+    advance(key)
   }
+
+  // All four agreed (by Sam, or by Mom accepting a suggestion): on to the stamp picker once the pill has shown.
+  const allAgreed = RULE_KEYS.every((k) => agreed[k])
+  useEffect(() => {
+    if (!allAgreed) return
+    const t = setTimeout(() => dispatch({ type: 'navigate', phone: 'teen', screen: 't4' }), reduce ? 0 : 650)
+    return () => clearTimeout(t)
+  }, [allAgreed, dispatch, reduce])
+
+  // When Mom keeps a rule, bring that card back so Sam can see her answer.
+  const keptKey = RULE_KEYS.find((k) => replies[k] === 'kept' && !agreed[k])
+  useEffect(() => {
+    if (keptKey) setIndex(RULE_KEYS.indexOf(keptKey))
+  }, [keptKey])
+
+  const current = RULE_KEYS[index]
+  const status = statusOf(current)
+  const left = SUGGESTION_LIMIT - suggestionsUsed
+  const canSuggest = status === 'open' && left > 0
 
   return (
     <div className={s.screen}>
@@ -94,7 +138,7 @@ export function T2Cards() {
             if (!box || !('clientX' in e)) return
             go(e.clientX > box.left + box.width / 2 ? index + 1 : index - 1)
           }}>
-          {RULE_KEYS.map((k, i) => <Card key={k} k={k} copy={copy[k]} dealt={agreed[k]} active={i === index} />)}
+          {RULE_KEYS.map((k, i) => <Card key={k} k={k} copy={copy[k]} status={statusOf(k)} active={i === index} mom={mom} />)}
         </motion.div>
       </div>
       <div className={s.dots} role="tablist" aria-label="Choose a rule">
@@ -106,9 +150,31 @@ export function T2Cards() {
           </button>
         ))}
       </div>
-      <div className={ui.footer}>
-        <MainButton onClick={onDeal}>Deal</MainButton>
+      <div className={`${ui.footer} ${s.actions}`}>
+        {status === 'pending' ? (
+          <div className={s.waiting} role="status">Waiting for {mom}…</div>
+        ) : (
+          <>
+            {status === 'open' && (
+              <button type="button" className={s.suggest} disabled={!canSuggest} onClick={() => setSuggesting(true)}
+                aria-label={left > 0 ? `Suggest a change, ${left} left` : 'No suggestions left'}>
+                {left > 0 ? 'Suggest a change' : 'No suggestions left'}
+                {left > 0 && <span className={s.left} aria-hidden="true">{left}</span>}
+              </button>
+            )}
+            <MainButton disabled={status === 'dealt'} onClick={onDeal}>Deal</MainButton>
+          </>
+        )}
       </div>
+      <AnimatePresence>
+        {suggesting && <Scrim key="scrim" onClose={() => setSuggesting(false)} />}
+      </AnimatePresence>
+      <AnimatePresence>
+        {suggesting && (
+          <SuggestSheet key="suggest" ruleKey={current} onClose={() => setSuggesting(false)}
+            onSent={() => { setSuggesting(false); advance(current) }} />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

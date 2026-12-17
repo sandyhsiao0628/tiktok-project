@@ -1,6 +1,6 @@
 // P13, summary before sending (Figma "Review-pact").
 import { usePact } from '../../state/PactContext'
-import { MESSAGES_SUMMARY, POSTS_SUMMARY_PARENT, feedSummary } from '../../state/copy'
+import { MESSAGES_SUMMARY, POSTS_SUMMARY_PARENT, feedSummary, formatMinutes } from '../../state/copy'
 import { PhoneHeader } from '../../ui/PhoneHeader'
 import { MainButton } from '../../ui/Buttons'
 import { motion } from 'motion/react'
@@ -14,7 +14,7 @@ export function P13Summary() {
   const play = state.stampDrop === 'parent'
   const shake = useImpactShake(play)
   const rows = [
-    ['Daily screen time', `${rules.screenTime} min/day`],
+    ['Daily screen time', `${formatMinutes(rules.screenTime)}/day`],
     ['Direct messages', MESSAGES_SUMMARY[rules.messages]],
     ['Post visibility', POSTS_SUMMARY_PARENT[rules.posts]],
     ['Content filters', feedSummary(rules.feed)],

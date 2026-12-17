@@ -25,3 +25,26 @@
 .dotHit { position: relative; height: 6px; padding: 0; border: 0; background: none; cursor: pointer; display: flex; }
 .dotHit::after { content: ''; position: absolute; inset: -8px -4px; }
 .dot { display: block; height: 6px; border-radius: 3px; }
+
+/* Suggest a change (Sandy, Dec 17) */
+.pending {
+  display: flex; align-items: center; padding: 4.238px 12.714px; border-radius: 105.95px;
+  background: #fff4d6; color: #8a5a00; font-size: 14.833px; font-weight: 500; line-height: 25.428px; white-space: nowrap;
+}
+.actions { display: flex; gap: 8px; }
+.actions > button { flex: 1; }
+.suggest {
+  position: relative; height: 52px; border: 0; border-radius: 999px; background: #e8e8e8; color: var(--text);
+  font: inherit; font-size: 16px; font-weight: 700; line-height: 24px; cursor: pointer;
+}
+.suggest:disabled { color: #a3a3a3; cursor: default; }
+.suggest:not(:disabled):active { filter: brightness(0.95); }
+.left {
+  position: absolute; top: -4px; right: 10px; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
+  background: var(--red); color: #fff; font-size: 12px; font-weight: 700; line-height: 20px;
+}
+.waiting {
+  flex: 1; height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 999px;
+  background: #e8e8e8; color: var(--text-2); font-size: 16px; font-weight: 700;
+}
+.was { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-muted); }

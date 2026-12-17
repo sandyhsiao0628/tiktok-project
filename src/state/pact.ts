@@ -35,7 +35,14 @@ export interface Pact {
   useRecommended: boolean
   parent: Signer
   teen: Signer
+  /** Sam's changes waiting for Mom (Sandy, Dec 17: at most SUGGESTION_LIMIT per Pact). */
+  suggestions: Partial<Rules>
+  suggestionsUsed: number
+  /** Mom's answer to each suggestion. A rule Mom kept can't be suggested again. */
+  replies: Partial<Record<RuleKey, 'accepted' | 'kept'>>
 }
+
+export const SUGGESTION_LIMIT = 2
 
 // Screen ids. P1 to P14 and T1 to T7 match the PRD flow numbering.
 // P6 and P11 are the same overview screen; P7 to P10 are sheets over it (parentSheet).
@@ -76,6 +83,9 @@ export const initialState: AppState = {
     useRecommended: false,
     parent: { name: '', stampId: null, stamped: false },
     teen: { name: '', stampId: null, stamped: false },
+    suggestions: {},
+    suggestionsUsed: 0,
+    replies: {},
   },
   // Sandy (Dec 17): the demo opens on Family Pairing with Sam connected. P1 and P2 stay reachable with the back arrow.
   screens: { parent: 'p3', teen: 'rest' },
@@ -101,6 +111,8 @@ export type Action =
   | { type: 'setSigner'; who: PhoneId; name: string; stampId: number | null }
   | { type: 'sendPact' }
   | { type: 'agreeToRule'; key: RuleKey }
+  | { type: 'suggestChange'; key: RuleKey; value: Rules[RuleKey] }
+  | { type: 'answerSuggestion'; key: RuleKey; accept: boolean }
   | { type: 'stampPact' }
   | { type: 'restart' }
 
@@ -155,6 +167,34 @@ export function reducer(state: AppState, action: Action): AppState {
     case 'agreeToRule':
       if (pact.status !== 'sent') return state
       return { ...state, pact: { ...pact, agreed: { ...pact.agreed, [action.key]: true } } }
+    case 'suggestChange': {
+      const { key } = action
+      const allowed = pact.status === 'sent' && pact.suggestionsUsed < SUGGESTION_LIMIT && !pact.agreed[key]
+        && !(key in pact.suggestions) && !pact.replies[key]
+      if (!allowed || JSON.stringify(action.value) === JSON.stringify(pact.rules[key])) return state
+      return {
+        ...state,
+        pact: { ...pact, suggestions: { ...pact.suggestions, [key]: action.value }, suggestionsUsed: pact.suggestionsUsed + 1 },
+      }
+    }
+    case 'answerSuggestion': {
+      const { key, accept } = action
+      if (pact.status !== 'sent' || !(key in pact.suggestions)) return state
+      const suggestions = { ...pact.suggestions }
+      const value = suggestions[key]!
+      delete suggestions[key]
+      return {
+        ...state,
+        pact: {
+          ...pact,
+          suggestions,
+          replies: { ...pact.replies, [key]: accept ? 'accepted' : 'kept' },
+          // Accepting changes the rule and counts as agreed: it's what Sam asked for.
+          rules: accept ? { ...pact.rules, [key]: value } : pact.rules,
+          agreed: accept ? { ...pact.agreed, [key]: true } : pact.agreed,
+        },
+      }
+    }
     case 'stampPact': {
       const ready = RULE_KEYS.every((k) => pact.agreed[k]) && pact.teen.name.trim() && pact.teen.stampId !== null
       if (pact.status !== 'sent' || !ready) return state
@@ -183,6 +223,7 @@ export function reducer(state: AppState, action: Action): AppState {
 /** Whose turn it is (FR-3). Null when both phones are active. */
 export function activePhone(pact: Pact): PhoneId | null {
   if (pact.status === 'draft') return 'parent'
-  if (pact.status === 'sent') return 'teen'
+  // While Mom has a suggestion to answer, both phones have something to do.
+  if (pact.status === 'sent') return Object.keys(pact.suggestions).length ? null : 'teen'
   return null
 }

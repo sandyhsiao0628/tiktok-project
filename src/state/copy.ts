@@ -1,5 +1,5 @@
 // Copy that depends on the pact's values. PRD section 6.6 wins over Figma.
-import type { MessagesRule, PostsRule } from './pact'
+import type { MessagesRule, PostsRule, RuleKey, Rules, FeedRule } from './pact'
 
 export function formatMinutes(min: number): string {
   if (min < 60) return `${min} min`
@@ -81,4 +81,23 @@ export function feedCard(feed: { restricted: boolean; filterWordsOn: boolean; wo
   if (feed.restricted) return { pre: '', hi: 'Restricted mode', post: ' helps filter out mature content.', body: n ? `Plus ${n} filtered word${n > 1 ? 's' : ''}. You can still explore the topics you enjoy.` : 'You can still explore the topics you enjoy.' }
   if (n) return { pre: '', hi: `${n} filter word${n > 1 ? 's' : ''}`, post: ' keep things out of your feed.', body: 'Everything else stays the same. You can still explore the topics you enjoy.' }
   return { pre: 'Your feed ', hi: 'stays as it is', post: '.', body: 'No extra filters. You can still explore the topics you enjoy.' }
+}
+
+// Sam's "Suggest a change" (Sandy, Dec 17). Options are reworded for Sam.
+export const TEEN_MESSAGE_OPTIONS = MESSAGE_OPTIONS.map((o) => ({ ...o, helper: o.helper && 'People you follow who follow you back' }))
+export const TEEN_POST_OPTIONS = POST_OPTIONS.map((o) => ({
+  ...o,
+  label: { approvedFollowers: 'Followers you approve', friends: 'Friends', onlyTeen: 'Only you', everyone: 'Everyone' }[o.value],
+  helper: o.helper && 'People you follow who follow you back',
+}))
+export const RULE_NAMES: Record<RuleKey, string> = { screenTime: 'Screen time', messages: 'Messages', posts: 'Posts', feed: 'Your feed' }
+
+/** One-line value for Mom's "Sam suggested a change" card. */
+export function ruleValueText<K extends RuleKey>(key: K, value: Rules[K]): string {
+  if (key === 'screenTime') return `${formatMinutes(value as number)} a day`
+  if (key === 'messages') return MESSAGES_SUMMARY[value as MessagesRule]
+  if (key === 'posts') return POSTS_SUMMARY_PARENT[value as PostsRule]
+  const f = value as FeedRule
+  const base = feedSummary(f)
+  return f.teenPicksTopics ? `${base}, Sam picks topics` : base
 }

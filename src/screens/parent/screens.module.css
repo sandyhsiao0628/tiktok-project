@@ -48,3 +48,16 @@
   align-self: stretch; height: 38px; display: flex; align-items: center; justify-content: center;
   border-radius: 999px; background: var(--red-disabled); color: #fff; font-size: 13px; font-weight: 700; line-height: 24px;
 }
+
+/* Sam's suggestion on Mom's Pact card (Sandy, Dec 17) */
+.suggestion { align-self: stretch; display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 14px; background: #f5f5f5; overflow: hidden; }
+.suggestionHead { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; line-height: 16px; color: var(--red); }
+.suggestionDot { width: 6px; height: 6px; border-radius: 50%; background: var(--red); }
+.suggestionRule { margin: 4px 0 0; font-size: 15px; font-weight: 600; line-height: 20px; color: var(--text); }
+.suggestionValues { margin: 0; font-size: 14px; line-height: 20px; color: var(--text); }
+.suggestionValues .was { color: var(--text-muted); text-decoration: line-through; }
+.suggestionActions { display: flex; gap: 8px; margin-top: 8px; }
+.keep, .accept { flex: 1; height: 36px; border: 0; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.keep { background: #e8e8e8; color: var(--text); }
+.accept { background: var(--red); color: #fff; }
+.keep:active, .accept:active { filter: brightness(0.94); }

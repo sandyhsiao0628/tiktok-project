@@ -46,21 +46,21 @@ export function Scrim({ onClose }: { onClose: () => void }) {
   )
 }
 
-export function RadioList<T extends string>({ options, value, suggested, onChange, name }: {
-  options: { value: T; label: string; helper?: string }[]; value: T; suggested: T; onChange: (v: T) => void; name: string
+export function RadioList<T extends string>({ options, value, suggested, onChange, name, suggestedLabel = 'Suggested' }: {
+  options: { value: T; label: string; helper?: string }[]; value: T; suggested: T; onChange: (v: T) => void; name: string; suggestedLabel?: string
 }) {
   return (
     <div className={s.group} role="radiogroup" aria-label={name}>
       {options.map((o, i) => (
-        <RadioItem key={o.value} first={i === 0} {...o} checked={o.value === value} suggested={o.value === suggested}
+        <RadioItem key={o.value} first={i === 0} {...o} checked={o.value === value} suggested={o.value === suggested} tagLabel={suggestedLabel}
           onSelect={() => onChange(o.value)} />
       ))}
     </div>
   )
 }
 
-function RadioItem({ label, helper, checked, suggested, first, onSelect }: {
-  label: string; helper?: string; checked: boolean; suggested: boolean; first: boolean; onSelect: () => void
+function RadioItem({ label, helper, checked, suggested, first, onSelect, tagLabel }: {
+  label: string; helper?: string; checked: boolean; suggested: boolean; first: boolean; onSelect: () => void; tagLabel: string
 }) {
   return (
     <>
@@ -69,7 +69,7 @@ function RadioItem({ label, helper, checked, suggested, first, onSelect }: {
         <span className={s.rowText}>
           <span className={s.rowTitleLine}>
             <span className={s.rowTitle}>{label}</span>
-            {suggested && <span className={s.suggested}>Suggested</span>}
+            {suggested && <span className={s.suggested}>{tagLabel}</span>}
           </span>
           {helper && <span className={s.rowHelper}>{helper}</span>}
         </span>
