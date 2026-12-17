@@ -1,5 +1,5 @@
 // T2, Sam reviews Mom's four rules as swipeable cards (Figma "Rule-cards", deal state "Frame 90").
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion, type PanInfo } from 'motion/react'
 import { usePact } from '../../state/PactContext'
 import { RULE_KEYS, type RuleKey } from '../../state/pact'
@@ -52,6 +52,7 @@ export function T2Cards() {
   const reduce = useReducedMotion()
   const { rules, agreed } = state.pact
   const [index, setIndex] = useState(0)
+  const viewport = useRef<HTMLDivElement>(null)
 
   const copy: Record<RuleKey, CardCopy> = {
     screenTime: screenTimeCard(rules.screenTime),
@@ -79,12 +80,18 @@ export function T2Cards() {
     <div className={s.screen}>
       <PhoneHeader variant="pactTeen" title="Family Pact"
         onBack={() => dispatch({ type: 'navigate', phone: 'teen', screen: 't1' })} />
-      <div className={s.viewport} aria-roledescription="carousel" aria-label="Pact rules"
+      <div ref={viewport} className={s.viewport} aria-roledescription="carousel" aria-label="Pact rules"
         onKeyDown={(e) => { if (e.key === 'ArrowRight') go(index + 1); if (e.key === 'ArrowLeft') go(index - 1) }} tabIndex={0}>
         <motion.div className={s.track} drag="x" dragElastic={0.18} dragMomentum={false}
           dragConstraints={{ left: -STEP * (RULE_KEYS.length - 1), right: 0 }}
           animate={{ x: -index * STEP }} transition={reduce ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 32 }}
-          onDragEnd={onDragEnd}>
+          onDragEnd={onDragEnd}
+          onTap={(e) => {
+            // Tap the right half of the screen for the next card, the left half for the previous one.
+            const box = viewport.current?.getBoundingClientRect()
+            if (!box || !('clientX' in e)) return
+            go(e.clientX > box.left + box.width / 2 ? index + 1 : index - 1)
+          }}>
           {RULE_KEYS.map((k, i) => <Card key={k} k={k} copy={copy[k]} dealt={agreed[k]} active={i === index} />)}
         </motion.div>
       </div>
