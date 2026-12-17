@@ -28,17 +28,17 @@ export function P4Dashboard() {
               <h3 className={s.pactTitle}>Family Pact</h3>
               {status === 'draft' && <span className={s.pactNew}>New</span>}
             </div>
-            <p className={s.pactDesc}>Build healthier habits by setting boundaries together.</p>
+            <p className={s.pactDesc}>
+              {status === 'sent' ? 'Your Pact has been sent. Waiting for review.' : 'Build healthier habits by setting boundaries together.'}
+            </p>
             {status === 'draft' && (
               <button type="button" className={s.pactButton}
                 onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p5' })}>
                 Create a Pact with Sam
               </button>
             )}
-            {/* A5: a status, not a button. GUESS: no Figma for this state yet. */}
-            {status === 'sent' && (
-              <div className={s.pactStatus} role="status"><span className={s.pulse} aria-hidden="true" />Waiting for Sam</div>
-            )}
+            {/* P14 / A5: looks like a disabled button but is a status, so it can't be tapped (FR-27). */}
+            {status === 'sent' && <div className={s.pactWaiting} role="status">Waiting for Sam</div>}
             {/* GUESS: sealed card has no Figma yet; stamps get added with the stamp screens. */}
             {status === 'sealed' && (
               <div className={`${s.pactStatus} ${s.pactSealed}`} role="status">Pact sealed</div>

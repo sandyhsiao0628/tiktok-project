@@ -42,11 +42,9 @@
   border-radius: 999px; background: var(--chip); color: var(--text-2); font-size: 13px; font-weight: 700;
 }
 .pactSealed { color: #0a7a43; background: var(--scene-posts); }
-.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-messages); animation: pulse 1.4s ease-in-out infinite; }
-@keyframes pulse { 50% { opacity: 0.3; } }
 
-/* Screens the Figma exports haven't covered yet */
-.todo { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 62px 16px 24px; gap: 16px; }
-.todoBack { width: 32px; height: 32px; border: 0; background: transparent; font-size: 24px; cursor: pointer; padding: 0; text-align: left; }
-.todoTitle { margin: 0; font-size: 21px; font-weight: 600; }
-.todoNote { margin: 0; padding: 12px; border-radius: 8px; background: var(--chip); font-size: 14px; line-height: 20px; color: var(--text-2); }
+
+.pactWaiting {
+  align-self: stretch; height: 38px; display: flex; align-items: center; justify-content: center;
+  border-radius: 999px; background: var(--red-disabled); color: #fff; font-size: 13px; font-weight: 700; line-height: 24px;
+}

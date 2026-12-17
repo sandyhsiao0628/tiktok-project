@@ -23,5 +23,5 @@ npm run build    # production build in dist/
 
 ## Status
 
-- Parent path: P1 to P11 built (settings entry, Sam's dashboard, intro, overview, four rule sheets).
-- Next: stamp picker, summary and send (P12 to P14), then the teen path (T1 to T7).
+- Parent path: P1 to P14 built (settings entry, Sam’s dashboard, intro, overview, four rule sheets, stamp, summary, send, waiting).
+- Next: the teen path (notification, T1 to T7) and the sealed state.

@@ -21,3 +21,30 @@ export const POST_OPTIONS: { value: PostsRule; label: string; helper: string }[]
   { value: 'approvedFollowers', label: 'Followers Sam approves', helper: 'Sam accepts or declines each request' },
   { value: 'everyone', label: 'Everyone', helper: 'Anyone on TikTok' },
 ]
+
+export const STAMPS = [
+  { id: 1, name: 'Happy' },
+  { id: 2, name: 'Giggly' },
+  { id: 3, name: 'Relaxed' },
+  { id: 4, name: 'Kissy' },
+  { id: 5, name: 'Starstruck' },
+  { id: 6, name: 'Unimpressed' },
+]
+
+// Summary values on Mom's phone (P13). Post wording follows the 6.6 "Summary on Mom's phone" column.
+export const MESSAGES_SUMMARY: Record<MessagesRule, string> = { noOne: 'No one', friends: 'Friends only', everyone: 'Everyone' }
+export const POSTS_SUMMARY_PARENT: Record<PostsRule, string> = {
+  onlyTeen: 'Only Sam', friends: 'Friends only', approvedFollowers: 'Followers Sam approves', everyone: 'Everyone',
+}
+export const POSTS_SUMMARY_TEEN: Record<PostsRule, string> = {
+  onlyTeen: 'Only you', friends: 'Friends only', approvedFollowers: 'Followers you approve', everyone: 'Everyone',
+}
+
+/** GUESS: Figma only shows "Restricted mode"; the other combinations are ours. */
+export function feedSummary(feed: { restricted: boolean; filterWordsOn: boolean; words: string[] }): string {
+  const parts: string[] = []
+  if (feed.restricted) parts.push('Restricted mode')
+  const n = feed.filterWordsOn ? feed.words.length : 0
+  if (n) parts.push(`${n} filter word${n > 1 ? 's' : ''}`)
+  return parts.length ? parts.join(', ') : 'No extra filters'
+}

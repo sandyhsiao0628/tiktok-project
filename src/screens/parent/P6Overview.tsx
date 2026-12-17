@@ -34,7 +34,6 @@ export function P6Overview() {
                 <span className={ui.rowTitle}>{ROWS[k].title}</span>
                 <span className={s.rowHelper}>{ROWS[k].helper}</span>
               </span>
-              {/* GUESS: "Added" tag style; P11 export not received yet. */}
               {pact.added[k] && <span className={s.added}>Added</span>}
               <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
                 <path d="M6.75 3.75L12 9L6.75 14.25" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="#858585" />
