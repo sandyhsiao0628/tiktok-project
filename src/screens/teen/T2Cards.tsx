@@ -148,12 +148,11 @@ export function T2Cards() {
         ))}
       </div>
       <div className={`${ui.footer} ${s.actions}`}>
-        <HoldDeal disabled={status === 'dealt'} onDeal={onDeal} />
+        <HoldDeal disabled={status !== 'open'} onDeal={onDeal} />
         {/* Secondary action as a text link under Deal, like TikTok's "Not now" (Sandy, Dec 17). */}
         {status === 'pending' ? (
-          <button type="button" className={s.link} onClick={() => dispatch({ type: 'undoSuggestion', key: current })}>
-            Unsend suggestion
-          </button>
+          // Sent is final: no unsending (Sandy, Dec 17). The quiet grey label shows why the card is locked.
+          <button type="button" className={s.link} disabled>Suggestion sent</button>
         ) : (
           <button type="button" className={s.link} disabled={!canSuggest} onClick={() => setSuggesting(true)}
             style={status === 'dealt' ? { visibility: 'hidden' } : undefined}
