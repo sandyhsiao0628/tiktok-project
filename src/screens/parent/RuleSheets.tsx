@@ -66,12 +66,8 @@ function ScreenTime({ value, onChange }: { value: number; onChange: (v: number) 
       <div className={s.duration} aria-live="polite">{formatMinutes(value)} / day</div>
       <DurationSlider value={value} onChange={onChange} />
       <div className={s.suggestion}>
-        {/* Outline bulb with round caps, matching the other small inline icons (lock, clock) in this prototype. */}
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true" style={{ color: '#737373', flex: 'none' }}>
-          <path d="M5.75 11.25c0-.9-.42-1.55-1-2.2A4.5 4.5 0 1 1 11.25 9.05c-.58.65-1 1.3-1 2.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          <path d="M6 13.75h4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-          <path d="M5.9 11.25h4.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        </svg>
+        {/* Same bulb as the "Top 5 tips for parents" row on Family Pairing (Sandy, Dec 17), tinted grey. */}
+        <span className={s.bulb} aria-hidden="true" />
         <span>Suggested for 16-year-olds: <strong>{formatMinutes(SUGGESTED.screenTime)}</strong></span>
       </div>
     </div>

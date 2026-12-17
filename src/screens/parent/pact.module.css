@@ -26,6 +26,7 @@
 .duration { font-size: 24px; font-weight: 600; line-height: 24px; text-align: center; color: var(--text); }
 .suggestion { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 16px; border: 1px solid #fff; background: #fff; font-size: 14px; line-height: 24px; color: var(--text-row); }
 .suggestion strong { font-weight: 600; color: var(--text); }
+.bulb { flex: none; width: 18px; height: 18px; background: #737373; -webkit-mask: url(../../assets/figma/icon-bulb.png) center / contain no-repeat; mask: url(../../assets/figma/icon-bulb.png) center / contain no-repeat; }
 
 .toggleRow { display: flex; align-items: center; gap: 12px; padding: 12px; background: #fff; border: 1px solid #fff; }
 .toggleLine { display: flex; align-items: center; gap: 12px; }
