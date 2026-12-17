@@ -1,7 +1,10 @@
 // Generated from Figma frame 132:18696 ("Celecbrate") by a one-off script: layer layout plus
 // the 3.35s looping hug keyframes from Figma motion data. Edit with care.
 import { motion } from 'motion/react'
-import { HouseBody, HouseGlow } from './StampHouse'
+import imgGroup from './svg/31915f13a5d22f81.svg'
+import imgGroup1 from './svg/2090dbf2c16c2772.svg'
+import imgGroup2 from './svg/8fa46747dd036b21.svg'
+import imgGroup3 from './svg/c657746f5dc54b06.svg'
 import imgHouseMascotHug1 from './svg/e7d40556d358fc20.svg'
 import imgVector from './svg/28482e4fb3c0e279.svg'
 import imgVector1 from './svg/ec14a00a6e87c55b.svg'
@@ -11,13 +14,16 @@ import imgVector12 from './svg/4111e74f65605280.svg'
 import imgVector13 from './svg/2221eee1899add3a.svg'
 import imgVector14 from './svg/100b2864654bc3fd.svg'
 import imgVector15 from './svg/55f66545a5194a10.svg'
+import imgVector2 from './svg/dcb22e878209da5b.svg'
+import imgVector3 from './svg/6352b1df33a5b0e9.svg'
 import imgVector4 from './svg/7a74ea7c4e88d3f6.svg'
 import imgVector5 from './svg/f5268f49ef63ddab.svg'
+import imgVector6 from './svg/22830c19e96d5d69.svg'
 import imgVector7 from './svg/b0d9d249b070c1a9.svg'
 import imgVector8 from './svg/bb85d4627aef9f03.svg'
+import imgVector9 from './svg/e710ac373a72d5f4.svg'
 
-// left = Mom's stamp, right = Sam's stamp (both houses recoloured and given that stamp's face).
-export function HugArt({ play, left = 1, right = 4 }: { play: boolean; left?: number; right?: number }) {
+export function HugArt({ play }: { play: boolean }) {
   return (
       <div style={{"position": "absolute", "height": "715px", "left": 0, "overflow": "clip", "top": "159px", "width": "402px"}}>
         <img alt="" style={{"position": "absolute", "display": "block", "inset": 0, "maxWidth": "none", "width": "100%", "height": "100%"}} src={imgHouseMascotHug1} />
@@ -28,10 +34,10 @@ export function HugArt({ play, left = 1, right = 4 }: { play: boolean; left?: nu
           <img alt="" style={{"position": "absolute", "display": "block", "inset": 0, "maxWidth": "none", "width": "100%", "height": "100%"}} src={imgVector1} />
         </div>
         <motion.div style={{"position": "absolute", "top": "62%", "right": "53.12%", "bottom": "34.36%", "left": "18.86%", "transformOrigin": "50% 50%"}} animate={play ? {"opacity": [1, 0.62, 1, 1, 0.77, 1, 1], "scaleX": [1, 0.86, 1.03, 0.94, 0.94, 0.88, 1, 1], "scaleY": [1, 0.76, 1, 0.99, 0.99, 0.83, 1, 1], "x": [0, -3, 9, 31, 29, 31, 29, 17, 0, 0]} : undefined} transition={{"opacity": {"duration": 3.35, "times": [0, 0.1433, 0.2657, 0.6418, 0.7284, 0.8239, 1], "ease": "easeInOut", "repeat": Infinity}, "scaleX": {"duration": 3.35, "times": [0, 0.1433, 0.2657, 0.3134, 0.6418, 0.7313, 0.8239, 1], "ease": "easeInOut", "repeat": Infinity}, "scaleY": {"duration": 3.35, "times": [0, 0.1433, 0.2657, 0.3134, 0.6418, 0.7313, 0.8239, 1], "ease": "easeInOut", "repeat": Infinity}, "x": {"duration": 3.35, "times": [0, 0.0687, 0.1433, 0.2657, 0.3164, 0.4687, 0.6388, 0.7343, 0.8209, 1], "ease": "easeInOut", "repeat": Infinity}}}>
-          <HouseGlow stamp={left} opacity={0.6} />
+          <img alt="" style={{"position": "absolute", "display": "block", "inset": 0, "maxWidth": "none", "width": "100%", "height": "100%"}} src={imgVector2} />
         </motion.div>
         <motion.div style={{"position": "absolute", "top": "62%", "right": "18.86%", "bottom": "34.36%", "left": "53.13%", "transformOrigin": "50% 50%"}} animate={play ? {"opacity": [1, 0.62, 1, 1, 0.77, 1, 1], "scaleX": [1, 0.86, 1.03, 0.94, 0.94, 0.88, 1, 1], "scaleY": [1, 0.76, 1, 0.99, 0.99, 0.83, 1, 1], "x": [0, 3, -9, -31, -29, -31, -29, -17, 0, 0]} : undefined} transition={{"opacity": {"duration": 3.35, "times": [0, 0.1642, 0.2657, 0.6418, 0.7284, 0.8239, 1], "ease": "easeInOut", "repeat": Infinity}, "scaleX": {"duration": 3.35, "times": [0, 0.1642, 0.2657, 0.3134, 0.6418, 0.7313, 0.8239, 1], "ease": "easeInOut", "repeat": Infinity}, "scaleY": {"duration": 3.35, "times": [0, 0.1642, 0.2657, 0.3134, 0.6418, 0.7313, 0.8239, 1], "ease": "easeInOut", "repeat": Infinity}, "x": {"duration": 3.35, "times": [0, 0.0896, 0.1642, 0.2657, 0.3164, 0.4687, 0.6388, 0.7343, 0.8209, 1], "ease": "easeInOut", "repeat": Infinity}}}>
-          <HouseGlow stamp={right} opacity={0.55} />
+          <img alt="" style={{"position": "absolute", "display": "block", "inset": 0, "maxWidth": "none", "width": "100%", "height": "100%"}} src={imgVector3} />
         </motion.div>
         <div style={{"position": "absolute", "height": "158.226959015043px", "top": "42.32%", "right": "48.67%", "bottom": "35.55%", "left": "8.25%", "overflow": "visible", "width": "173.18836151362325px", "containerType": "size"}}>
           <div style={{"display": "flex", "alignItems": "center", "justifyContent": "center", "position": "relative", "width": "100%", "height": "100%"}}>
@@ -57,7 +63,7 @@ export function HugArt({ play, left = 1, right = 4 }: { play: boolean; left?: nu
                   <div style={{"position": "absolute", "display": "flex", "top": "calc(42.5% - 58.24px)", "right": "calc(51.06% - 86.6px)", "bottom": "calc(35.71% - 66.99px)", "left": "calc(10.88% - 6.52px)", "alignItems": "center", "justifyContent": "center", "containerType": "size"}}>
                     <div style={{"flex": "none", "height": "hypot(-11.1503cqw,89.2752cqh)", "width": "hypot(88.8497cqw,10.7248cqh)", "transform": "rotate(7.01deg) skewX(0.01deg)"}}>
                       <div style={{"position": "relative", "width": "100%", "height": "100%"}}>
-                        <HouseBody stamp={left} />
+                        <img alt="" style={{"position": "absolute", "display": "block", "inset": 0, "maxWidth": "none", "width": "100%", "height": "100%"}} src={imgVector6} />
                       </div>
                     </div>
                   </div>
@@ -65,7 +71,7 @@ export function HugArt({ play, left = 1, right = 4 }: { play: boolean; left?: nu
                     <div style={{"flex": "none", "height": "hypot(-4.26053cqw,74.695cqh)", "width": "hypot(95.7395cqw,25.305cqh)", "transform": "rotate(7.01deg) skewX(0.01deg)"}}>
                       <div style={{"position": "relative", "width": "100%", "height": "100%"}}>
                         <div style={{"position": "absolute", "top": "-5.73%", "right": "-2.08%", "bottom": "-5.73%", "left": "-2.08%"}}>
-                          {null}
+                          <img alt="" style={{"display": "block", "maxWidth": "none", "width": "100%", "height": "100%"}} src={imgGroup} />
                         </div>
                       </div>
                     </div>
@@ -73,7 +79,7 @@ export function HugArt({ play, left = 1, right = 4 }: { play: boolean; left?: nu
                   <div style={{"position": "absolute", "display": "flex", "top": "calc(54.61% + 11.36px)", "right": "calc(60.3% - 64px)", "bottom": "calc(43.04% - 24.89px)", "left": "calc(21.57% + 19.65px)", "alignItems": "center", "justifyContent": "center", "containerType": "size"}}>
                     <div style={{"flex": "none", "height": "hypot(-1.34579cqw,47.5023cqh)", "width": "hypot(98.6542cqw,52.4977cqh)", "transform": "rotate(7deg) skewX(0.01deg)"}}>
                       <div style={{"position": "relative", "width": "100%", "height": "100%"}}>
-                        {null}
+                        <img alt="" style={{"position": "absolute", "display": "block", "inset": 0, "maxWidth": "none", "width": "100%", "height": "100%"}} src={imgGroup1} />
                       </div>
                     </div>
                   </div>
@@ -122,7 +128,7 @@ export function HugArt({ play, left = 1, right = 4 }: { play: boolean; left?: nu
                   <div style={{"position": "absolute", "display": "flex", "top": "calc(42.5% - 58.24px)", "right": "calc(10.88% - 22.41px)", "bottom": "calc(35.71% - 66.99px)", "left": "calc(51.06% - 70.71px)", "alignItems": "center", "justifyContent": "center", "containerType": "size"}}>
                     <div style={{"flex": "none", "height": "hypot(11.1503cqw,89.2752cqh)", "width": "hypot(-88.8497cqw,10.7248cqh)", "transform": "scaleX(-1) rotate(-7.01deg) skewX(0.01deg)"}}>
                       <div style={{"position": "relative", "width": "100%", "height": "100%"}}>
-                        <HouseBody stamp={right} mirror />
+                        <img alt="" style={{"position": "absolute", "display": "block", "inset": 0, "maxWidth": "none", "width": "100%", "height": "100%"}} src={imgVector9} />
                       </div>
                     </div>
                   </div>
@@ -130,7 +136,7 @@ export function HugArt({ play, left = 1, right = 4 }: { play: boolean; left?: nu
                     <div style={{"flex": "none", "height": "hypot(4.26053cqw,74.695cqh)", "width": "hypot(-95.7395cqw,25.305cqh)", "transform": "scaleX(-1) rotate(-7.01deg) skewX(0.01deg)"}}>
                       <div style={{"position": "relative", "width": "100%", "height": "100%"}}>
                         <div style={{"position": "absolute", "top": "-5.73%", "right": "-2.08%", "bottom": "-5.73%", "left": "-2.08%"}}>
-                          {null}
+                          <img alt="" style={{"display": "block", "maxWidth": "none", "width": "100%", "height": "100%"}} src={imgGroup2} />
                         </div>
                       </div>
                     </div>
@@ -138,7 +144,7 @@ export function HugArt({ play, left = 1, right = 4 }: { play: boolean; left?: nu
                   <div style={{"position": "absolute", "display": "flex", "top": "calc(54.61% + 11.36px)", "right": "calc(21.57% + 3.75px)", "bottom": "calc(43.04% - 24.89px)", "left": "calc(60.3% - 48.11px)", "alignItems": "center", "justifyContent": "center", "containerType": "size"}}>
                     <div style={{"flex": "none", "height": "hypot(1.34577cqw,47.5019cqh)", "width": "hypot(-98.6542cqw,52.4981cqh)", "transform": "rotate(-7deg) scaleX(-1) skewX(0.01deg)"}}>
                       <div style={{"position": "relative", "width": "100%", "height": "100%"}}>
-                        {null}
+                        <img alt="" style={{"position": "absolute", "display": "block", "inset": 0, "maxWidth": "none", "width": "100%", "height": "100%"}} src={imgGroup3} />
                       </div>
                     </div>
                   </div>
