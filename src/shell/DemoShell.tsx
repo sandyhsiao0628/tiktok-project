@@ -41,9 +41,8 @@ export function DemoShell() {
         <p className={styles.kicker}>Then</p>
         <h2 className={styles.blockTitle}>On the teen’s phone</h2>
         <ol className={styles.steps}>
-          <li>Tap the TikTok notification.</li>
-          <li>Swipe or tap through the 4 rule cards, and tap <b>Deal</b> on each.</li>
-          <li>Pick a stamp, then tap <b>Agree &amp; stamp</b> to seal the Pact.</li>
+          <li>Tap the <b>TikTok notification</b>.</li>
+          <li>Review the Pact and stamp it to seal it.</li>
         </ol>
       </div>
       <div className={styles.block}>
