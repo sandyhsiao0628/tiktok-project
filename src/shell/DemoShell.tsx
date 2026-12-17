@@ -11,7 +11,7 @@ const PROBLEM =
 
 export function DemoShell() {
   const { state, dispatch } = usePact()
-  const { scale, wide } = useFitScale(reservedHeight())
+  const { scale, wide } = useFitScale()
   const turn = activePhone(state.pact)
   const dim = (id: PhoneId) => turn !== null && turn !== id
 
@@ -59,7 +59,3 @@ export function DemoShell() {
   )
 }
 
-function reservedHeight() {
-  // Header height plus phone label and page padding.
-  return window.innerWidth >= 900 ? 150 : 240
-}
