@@ -7,7 +7,7 @@ import { TeenPhone } from '../screens/teen/TeenPhone'
 import styles from './DemoShell.module.css'
 
 const PROBLEM =
-  'Parental controls are set for teens rather than with them, so they feel like surveillance to work around instead of a commitment both sides made and will keep.'
+  'When parental controls are imposed rather than discussed, teens may feel monitored instead of involved, making it harder to build trust and healthy digital habits.'
 
 export function DemoShell() {
   const { state, dispatch } = usePact()
@@ -62,6 +62,7 @@ export function DemoShell() {
       <header className={styles.header}>
         <div className={styles.intro}>
           <h1 className={styles.title}>Family Pact</h1>
+          <p className={styles.subtitle}>Turning parental controls into shared commitments.</p>
           <p className={styles.problem}>{PROBLEM}</p>
         </div>
         <div className={styles.controls}>
