@@ -16,12 +16,12 @@ export function DemoShell() {
   const dim = (id: PhoneId) => turn !== null && turn !== id
 
   const parent = (
-    <Phone key="parent" label="Mom’s phone" scale={scale} dimmed={dim('parent')}>
+    <Phone key="parent" label="Parent’s phone" scale={scale} dimmed={dim('parent')}>
       <ParentPhone />
     </Phone>
   )
   const teen = (
-    <Phone key="teen" label="Sam’s phone" scale={scale} dimmed={dim('teen')}>
+    <Phone key="teen" label="Teen’s phone" scale={scale} dimmed={dim('teen')}>
       <TeenPhone />
     </Phone>
   )
