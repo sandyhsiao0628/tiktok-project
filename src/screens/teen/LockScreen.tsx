@@ -29,7 +29,7 @@ function AppIcon() {
 }
 
 export function LockScreen() {
-  const { state } = usePact()
+  const { state, dispatch } = usePact()
   const reduce = useReducedMotion()
   const invited = state.pact.status !== 'draft'
   const who = state.pact.parent.name.trim() || 'Mom'
@@ -39,7 +39,7 @@ export function LockScreen() {
       <div className={s.status}><span /><StatusIcons /></div>
       <svg className={s.padlock} width="14" height="19" viewBox="0 0 14 19" aria-hidden><path d="M3 8V5a4 4 0 0 1 8 0v3" stroke="#fff" strokeWidth="2" fill="none"/><rect x="0" y="8" width="14" height="11" rx="2.5" fill="#fff"/></svg>
       <div className={s.date}>Thursday, December 17</div>
-      <div className={s.clock}>9:38</div>
+      <div className={s.clock}>3:38</div>
 
       <div className={s.stack}>
         <AnimatePresence>
@@ -50,9 +50,10 @@ export function LockScreen() {
               aria-label={`TikTok notification: ${who} invited you to make a Pact.`}
               initial={reduce ? { opacity: 0 } : { opacity: 0, y: 60, scale: 0.92 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0 }}
+              exit={{ opacity: 0, transition: { duration: 0.15 } }}
               transition={reduce ? { duration: 0.3, delay: 0.6 } : { type: 'spring', stiffness: 320, damping: 26, delay: 0.6 }}
               whileTap={{ scale: 0.97 }}
+              onClick={() => dispatch({ type: 'navigate', phone: 'teen', screen: 't1' })}
             >
               <AppIcon />
               <span className={s.notifText}>

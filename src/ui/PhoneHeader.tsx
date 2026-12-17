@@ -1,16 +1,17 @@
 import welcomeImg from '../assets/figma/header-welcome.png'
 import pactImg from '../assets/figma/header-pact.png'
+import teenImg from '../assets/figma/header-teen.png'
 import s from './ui.module.css'
 
 /**
  * Top of the pact screens. Figma uses a header screenshot whose title ("Filter keywords")
  * is covered by a box, so we do the same and draw our own title.
  */
-export function PhoneHeader({ variant, title, onBack }: { variant: 'welcome' | 'pact'; title?: string; onBack: () => void }) {
-  const welcome = variant === 'welcome'
+export function PhoneHeader({ variant, title, onBack }: { variant: 'welcome' | 'welcomeTeen' | 'pact'; title?: string; onBack: () => void }) {
+  const welcome = variant !== 'pact'
   return (
     <div className={s.header} style={{ background: welcome ? '#fff' : 'var(--screen-bg)' }}>
-      <img src={welcome ? welcomeImg : pactImg} alt="" style={{ left: welcome ? 0 : -1 }} />
+      <img src={variant === 'welcomeTeen' ? teenImg : welcome ? welcomeImg : pactImg} alt="" style={{ left: welcome ? 0 : -1 }} />
       <div className={s.headerCover}
         style={welcome ? { left: 136, top: 67, width: 130, background: '#fff' } : { left: 74, top: 70, width: 270, background: 'var(--screen-bg)' }} />
       {title && <h3 className={s.headerTitle}>{title}</h3>}
