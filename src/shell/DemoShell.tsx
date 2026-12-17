@@ -27,22 +27,29 @@ export function DemoShell() {
     </Phone>
   )
 
+  const restart = (
+    <button className={styles.restart} onClick={() => dispatch({ type: 'restart' })}>
+      Restart demo
+    </button>
+  )
+
   const guide = (
     <aside className={styles.guide} aria-label="How to use this demo">
       <GuidePanel state={state} />
+      {restart}
     </aside>
   )
 
   return (
     <div className={styles.page}>
       <div className={styles.content}>
-      <header className={styles.header}>
-        <div className={styles.intro}>
-          <h1 className={styles.title}>Family Pact</h1>
-          <p className={styles.subtitle}>Turning parental controls into shared commitments.</p>
+        {/* Feature-release hero, centred (Sandy's reference, Dec 17). */}
+        <header className={styles.header}>
+          <p className={styles.eyebrow}>New in Family Pairing</p>
+          <h1 className={styles.title}>
+            Turning parental controls into shared commitments with <span className={styles.brand}>Family Pact</span>
+          </h1>
           <p className={styles.problem}>{PROBLEM}</p>
-        </div>
-        <div className={styles.controls}>
           {!wide && (
             <div className={styles.switch} role="tablist" aria-label="Show phone">
               {(['parent', 'teen'] as const).map((v) => (
@@ -58,15 +65,11 @@ export function DemoShell() {
               ))}
             </div>
           )}
-          <button className={styles.restart} onClick={() => dispatch({ type: 'restart' })}>
-            Restart demo
-          </button>
-        </div>
-      </header>
-      <main className={styles.stage}>
-        <div className={styles.phones}>{wide ? [parent, teen] : state.narrowView === 'parent' ? parent : teen}</div>
-        {guide}
-      </main>
+        </header>
+        <main className={styles.stage}>
+          <div className={styles.phones}>{wide ? [parent, teen] : state.narrowView === 'parent' ? parent : teen}</div>
+          {guide}
+        </main>
       </div>
     </div>
   )

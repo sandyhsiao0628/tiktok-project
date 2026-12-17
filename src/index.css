@@ -23,7 +23,7 @@
   --scene-feed: #ffecdb;
 
   --font: 'TikTok Sans Variable', 'TikTok Sans', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, sans-serif;
-  --page-bg: #ececef;
+  --page-bg: #ffffff;
 
   font-family: var(--font);
   color: var(--text);
