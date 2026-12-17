@@ -89,6 +89,7 @@ export type Action =
   | { type: 'openSheet'; key: RuleKey | null }
   | { type: 'saveRule'; key: RuleKey; value: Rules[RuleKey] }
   | { type: 'useSuggestions'; on: boolean }
+  | { type: 'startPact' }
   | { type: 'setSigner'; who: PhoneId; name: string; stampId: number | null }
   | { type: 'sendPact' }
   | { type: 'agreeToRule'; key: RuleKey }
@@ -113,7 +114,10 @@ export function reducer(state: AppState, action: Action): AppState {
     }
     case 'useSuggestions': {
       if (pact.status !== 'draft') return state
-      if (!action.on) return { ...state, pact: { ...pact, useRecommended: false } }
+      // Unticking means nothing is set yet: back to defaults, no Added tags.
+      if (!action.on) {
+        return { ...state, pact: { ...pact, useRecommended: false, rules: structuredClone(SUGGESTED), added: none() } }
+      }
       // FR-9: fills all four rules and marks them Added.
       return {
         ...state,
@@ -148,6 +152,15 @@ export function reducer(state: AppState, action: Action): AppState {
       if (pact.status !== 'sent' || !ready) return state
       return { ...state, pact: { ...pact, status: 'sealed', teen: { ...pact.teen, stamped: true } } }
     }
+    case 'startPact':
+      // "Create a Pact with Sam" always starts a fresh draft, so repeat runs don't keep old values.
+      if (pact.status !== 'draft') return state
+      return {
+        ...state,
+        pact: structuredClone(initialState.pact),
+        parentSheet: null,
+        screens: { ...state.screens, parent: 'p5' },
+      }
     case 'restart':
       return structuredClone(initialState)
   }

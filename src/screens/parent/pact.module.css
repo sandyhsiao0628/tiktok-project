@@ -31,7 +31,7 @@
 .suggestedLight { font-size: 14px; line-height: 24px; color: var(--red); }
 .wordsBlock { display: flex; flex-direction: column; gap: 12px; padding: 12px; background: #fff; }
 .wordField { display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: 4px; background: var(--screen-bg); }
-.wordInput { flex: 1; height: 42px; border: 0; background: transparent; font: inherit; font-size: 14px; color: var(--text); padding: 0; }
+.wordInput { flex: 1; height: 42px; border: 0; background: transparent; font: inherit; font-size: 16px; color: var(--text); padding: 0; }
 .wordInput::placeholder { color: #999; }
 .wordInput:focus-visible { outline: none; }
 .wordField:focus-within { outline: 2px solid var(--link); outline-offset: 1px; }

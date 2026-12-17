@@ -33,7 +33,7 @@ export function P4Dashboard() {
             </p>
             {status === 'draft' && (
               <button type="button" className={s.pactButton}
-                onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p5' })}>
+                onClick={() => dispatch({ type: 'startPact' })}>
                 Create a Pact with Sam
               </button>
             )}
