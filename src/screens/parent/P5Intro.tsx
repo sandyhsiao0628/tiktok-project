@@ -33,7 +33,7 @@ export function P5Intro() {
         </ul>
       </div>
       <div className={ui.footer}>
-        <MainButton onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p6' })}>Create a pact</MainButton>
+        <MainButton onClick={() => dispatch({ type: 'navigate', phone: 'parent', screen: 'p6' })}>Start</MainButton>
       </div>
     </div>
   )
