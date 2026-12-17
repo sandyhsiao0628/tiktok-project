@@ -30,8 +30,11 @@ export function P12Stamp() {
         <div className={s.head}>
           <h3 className={s.title}>Make it yours</h3>
           <p className={s.sub}>Pick a stamp that feels like you.</p>
-          <input className={s.name} value={name} maxLength={24} placeholder="What does Sam call you?"
-            aria-label="What does Sam call you?" onChange={(e) => set({ name: e.target.value })} />
+          <label className={s.field}>
+            <input className={s.name} value={name} maxLength={24} placeholder="What does Sam call you?"
+              aria-label="What does Sam call you?" onChange={(e) => set({ name: e.target.value })} />
+            <span className={s.count} aria-hidden="true">{name.length}/24</span>
+          </label>
         </div>
         {/* Selected state isn't in Figma yet. GUESS: red ring and check badge. */}
         <div className={s.grid} role="radiogroup" aria-label="Stamp">

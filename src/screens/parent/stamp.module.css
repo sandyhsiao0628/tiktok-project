@@ -6,11 +6,19 @@
 .sub { margin: 0; width: 314px; font-size: 14px; line-height: 24px; color: var(--text-2); text-align: center; }
 .footer { padding-bottom: 50px; }
 
-.name {
-  align-self: stretch; height: 58px; padding: 17px 12px; border: 0; border-radius: 16px; background: #fff;
-  font: inherit; font-size: 16px; line-height: 24px; color: var(--text); text-align: center;
+/* TikTok-style text field: white fill, 8px corners, hairline border, left-aligned text,
+   red caret and a character count on the right (as on TikTok's Edit name screen). */
+.field {
+  position: relative; align-self: stretch; display: flex; align-items: center; height: 52px;
+  border: 1px solid #e3e3e4; border-radius: 8px; background: #fff; transition: border-color 150ms;
 }
-.name::placeholder { color: #999; }
+.field:focus-within { border-color: var(--text); }
+.name {
+  flex: 1; min-width: 0; height: 100%; padding: 0 0 0 16px; border: 0; background: transparent; outline: none;
+  font: inherit; font-size: 16px; line-height: 24px; color: var(--text); caret-color: var(--red);
+}
+.name::placeholder { color: #8a8b91; }
+.count { padding: 0 16px 0 12px; font-size: 13px; color: #8a8b91; font-variant-numeric: tabular-nums; }
 
 .grid { display: grid; grid-template-columns: repeat(3, 88px); gap: 17px; justify-content: center; }
 .stamp { position: relative; width: 88px; height: 88px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; transition: transform 160ms ease, opacity 160ms ease; }
@@ -36,7 +44,6 @@
 .summaryRow dt { flex: 1; font-size: 15px; font-weight: 600; line-height: 22.5px; color: var(--text); }
 .summaryRow dd { margin: 0; font-size: 16px; line-height: 27.6px; color: #888; text-align: right; }
 .private { margin: 0; font-size: 14px; line-height: 27.6px; color: #888; text-align: center; }
-.name:focus-visible { outline: none; box-shadow: 0 0 0 2px rgba(22, 22, 22, 0.15); }
 .stampInner { display: block; }
 /* Teen picker: Mom's stamp can't be picked (GUESS, not in Figma). */
 .stampTaken { opacity: 0.3; filter: grayscale(0.5); cursor: not-allowed; }
