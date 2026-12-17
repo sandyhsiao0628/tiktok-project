@@ -66,9 +66,10 @@ function ScreenTime({ value, onChange }: { value: number; onChange: (v: number) 
       <div className={s.duration} aria-live="polite">{formatMinutes(value)} / day</div>
       <DurationSlider value={value} onChange={onChange} />
       <div className={s.suggestion}>
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-          <path d="M7 12.5C7 10.6 4.5 9.6 4.5 6.5C4.5 5.30653 4.97411 4.16193 5.81802 3.31802C6.66193 2.47411 7.80653 2 9 2C10.1935 2 11.3381 2.47411 12.182 3.31802C13.0259 4.16193 13.5 5.30653 13.5 6.5C13.5 9.6 11 10.6 11 12.5V14.5C11 15.33 10.33 16 9.5 16H8.5C7.67 16 7 15.33 7 14.5V12.5Z" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" stroke="#737373" />
-          <path d="M7 12.5H11" strokeWidth="1.5" strokeLinecap="round" stroke="#737373" />
+        {/* Solid, rounded glyph in the style of TikTok's TUX icon set. */}
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#737373" fillRule="evenodd" d="M12 2.5a7 7 0 0 0-4.6 12.28c.6.52.97 1.2.97 1.92v.3c0 .55.45 1 1 1h5.26c.55 0 1-.45 1-1v-.3c0-.72.37-1.4.97-1.92A7 7 0 0 0 12 2.5Zm-.1 3.4a.95.95 0 0 1 .1 1.9 1.9 1.9 0 0 0-1.9 1.9.95.95 0 1 1-1.9 0 3.8 3.8 0 0 1 3.7-3.8Z" />
+          <rect x="9.25" y="19.4" width="5.5" height="2.1" rx="1.05" fill="#737373" />
         </svg>
         <span>Suggested for 16-year-olds: <strong>{formatMinutes(SUGGESTED.screenTime)}</strong></span>
       </div>
