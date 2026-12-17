@@ -49,3 +49,36 @@ export function feedSummary(feed: { restricted: boolean; filterWordsOn: boolean;
   if (n) parts.push(`${n} filter word${n > 1 ? 's' : ''}`)
   return parts.length ? parts.join(', ') : 'No extra filters'
 }
+
+// Sam's rule cards (T2). Figma shows one value per card; the other values are GUESSES in the same voice.
+export interface CardCopy { pre: string; hi: string; post: string; body: string }
+
+/** "1 hr", "45 min", "1 hr 30 min", "2 hrs": Figma writes "1 hr a day". */
+export function formatHours(min: number): string {
+  const h = Math.floor(min / 60)
+  const m = min % 60
+  if (!h) return `${m} min`
+  const hs = `${h} ${h > 1 ? 'hrs' : 'hr'}`
+  return m ? `${hs} ${m} min` : hs
+}
+
+export function screenTimeCard(min: number): CardCopy {
+  return { pre: 'You’ll have ', hi: `${formatHours(min)} a day`, post: ' of Tiktok', body: 'When you reach your limit, it’s time to take a break.' }
+}
+export const MESSAGES_CARD: Record<MessagesRule, CardCopy> = {
+  friends: { pre: 'Only', hi: ' friends', post: ' can send you DMs', body: 'These are people you follow who follow you back.' },
+  noOne: { pre: '', hi: 'No one', post: ' can send you DMs for now', body: 'Your inbox stays quiet. You can still message from shared videos.' },
+  everyone: { pre: '', hi: 'Anyone', post: ' can send you DMs', body: 'Messages from people you don’t know go to requests first.' },
+}
+export const POSTS_CARD: Record<PostsRule, CardCopy> = {
+  approvedFollowers: { pre: 'Only ', hi: 'approved followers', post: ' can see your posts.', body: 'You choose who follows you and who sees each post, within your privacy settings.' },
+  friends: { pre: 'Only ', hi: 'friends', post: ' can see your posts.', body: 'These are people you follow who follow you back.' },
+  onlyTeen: { pre: 'Only ', hi: 'you', post: ' can see your posts.', body: 'Your posts stay private until you both decide otherwise.' },
+  everyone: { pre: '', hi: 'Everyone', post: ' can see your posts.', body: 'Anyone on TikTok can find and watch what you post.' },
+}
+export function feedCard(feed: { restricted: boolean; filterWordsOn: boolean; words: string[] }): CardCopy {
+  const n = feed.filterWordsOn ? feed.words.length : 0
+  if (feed.restricted) return { pre: '', hi: 'Restricted mode', post: ' helps filter out mature content.', body: n ? `Plus ${n} filtered word${n > 1 ? 's' : ''}. You can still explore the topics you enjoy.` : 'You can still explore the topics you enjoy.' }
+  if (n) return { pre: '', hi: `${n} filter word${n > 1 ? 's' : ''}`, post: ' keep things out of your feed.', body: 'Everything else stays the same. You can still explore the topics you enjoy.' }
+  return { pre: 'Your feed ', hi: 'stays as it is', post: '.', body: 'No extra filters. You can still explore the topics you enjoy.' }
+}
