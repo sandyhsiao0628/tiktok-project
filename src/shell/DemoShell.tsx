@@ -44,6 +44,7 @@ export function DemoShell() {
 
   return (
     <div className={styles.page}>
+      <div className={styles.content}>
       <header className={styles.header}>
         <div className={styles.intro}>
           <h1 className={styles.title}>Family Pact</h1>
@@ -71,9 +72,10 @@ export function DemoShell() {
         </div>
       </header>
       <main className={styles.stage}>
-        {guide}
         <div className={styles.phones}>{wide ? [parent, teen] : state.narrowView === 'parent' ? parent : teen}</div>
+        {guide}
       </main>
+      </div>
     </div>
   )
 }

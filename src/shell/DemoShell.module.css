@@ -1,5 +1,8 @@
 .page { min-height: 100%; display: flex; flex-direction: column; padding: 40px 80px 24px; gap: 40px; }
-.header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; width: 100%; }
+.content { display: grid; grid-template-columns: max-content; gap: 40px; margin: 0 auto; }
+/* The phones and guide set the content width; the header spans it without widening it,
+   so the title lines up with the parent phone and Restart lines up with the guide. */
+.header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; width: 0; min-width: 100%; }
 .intro { max-width: 640px; }
 .title { margin: 0 0 4px; font-size: 21px; font-weight: 600; }
 .problem { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-2); }
@@ -12,10 +15,10 @@
 .switch { display: flex; background: #dcdce0; border-radius: 999px; padding: 3px; }
 .switch button { border: 0; background: transparent; height: 34px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--text-2); }
 .switch .switchOn { background: #fff; color: var(--text); }
-.stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(200px, 1fr); align-items: start; gap: 40px; }
-.phones { grid-column: 2; grid-row: 1; display: flex; justify-content: center; align-items: flex-start; gap: 48px; }
+.stage { display: flex; align-items: flex-start; gap: 48px; }
+.phones { display: flex; justify-content: center; align-items: flex-start; gap: 48px; }
 .guide {
-  grid-column: 3; grid-row: 1; justify-self: end; max-width: 260px; margin-top: 44px; padding: 20px;
+  width: 260px; flex-shrink: 0; margin-top: 42px; padding: 20px;
   background: #fff; border-radius: 16px; font-size: 13px; line-height: 19px; color: var(--text-2);
 }
 .guideTitle { margin: 0 0 10px; font-size: 14px; font-weight: 600; color: var(--text); }
@@ -26,8 +29,10 @@
 
 /* Not enough room beside the phones: the guide sits above them instead. */
 @media (max-width: 899px) {
-  .stage { display: flex; flex-direction: column; align-items: center; gap: 24px; }
-  .guide { justify-self: auto; max-width: 640px; width: 100%; margin-top: 0; }
+  .content { grid-template-columns: minmax(0, 1fr); width: 100%; }
+  .header { width: auto; }
+  .stage { flex-direction: column-reverse; align-items: center; gap: 24px; }
+  .guide { width: 100%; max-width: 640px; margin-top: 0; }
   .steps { gap: 4px; }
 }
 
