@@ -19,7 +19,7 @@
   border: 1px solid #fff; background: #fff; text-align: left; cursor: pointer;
 }
 .ruleRow:active { background: #fafafa; }
-.added { display: flex; align-items: center; height: 26px; padding: 0 8px; border-radius: 12px; background: var(--screen-bg); font-size: 11px; line-height: 10px; color: var(--text-row); }
+.added { flex: none; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 20px; color: var(--text-muted); }
 
 /* Sheets */
 .screenTime { display: flex; flex-direction: column; gap: 24px; margin-top: 8px; }
