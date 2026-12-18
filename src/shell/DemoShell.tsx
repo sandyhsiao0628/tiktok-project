@@ -4,6 +4,7 @@ import { usePact } from '../state/PactContext'
 import { activePhone, type PhoneId } from '../state/pact'
 import { Phone } from './Phone'
 import { useFitScale } from './useFitScale'
+import { GuidePanel } from './GuidePanel'
 import { TypeOnce } from './TypeOnce'
 import { ParentPhone } from '../screens/parent/ParentPhone'
 import { TeenPhone } from '../screens/teen/TeenPhone'
@@ -39,7 +40,9 @@ export function DemoShell() {
   return (
     <div className={styles.page} data-layout={layout} style={{ '--k': text } as React.CSSProperties}>
       <div className={styles.content}>
-        {/* Trial (Sandy, Dec 17): text column on the left, both phones on the right. */}
+        {/* Split layout (Sandy, Dec 17): text pinned top-left, the live step guide pinned to the
+            bottom of the column so it lines up with the bottom of the phones. */}
+        <div className={styles.side}>
         <header className={styles.header} ref={headerRef}>
           <p className={styles.eyebrow}>Teen/parent experience</p>
           <h1 className={styles.title}>
@@ -63,10 +66,15 @@ export function DemoShell() {
             </div>
           )}
         </header>
+        {layout === 'split' && (
+          <aside className={styles.guide} aria-label="How to use this demo">
+            <GuidePanel state={state} />
+          </aside>
+        )}
+        </div>
         <main className={styles.stage}>
           <div className={styles.phones}>{wide ? [parent, teen] : state.narrowView === 'parent' ? parent : teen}</div>
         </main>
-        {/* Steps card hidden for now (Sandy, Dec 17); GuidePanel.tsx is kept for later. */}
       </div>
     </div>
   )
