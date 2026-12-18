@@ -6,7 +6,11 @@
   background: #fff0f3; color: var(--red); font-size: 12px; font-weight: 600; letter-spacing: 0.01em;
 }
 .title { margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; color: #000; text-wrap: pretty; }
-.brand { color: var(--red); }
+.brand { color: var(--red); position: relative; white-space: nowrap; }
+.typeHidden { opacity: 0; }
+/* Caret floats over the hidden letters, so the line never reflows while typing. */
+.caret { display: inline-block; width: 3px; height: 0.9em; margin-left: 3px; vertical-align: -0.08em; background: var(--red); border-radius: 1px; animation: caretBlink 0.9s steps(1) infinite; position: absolute; }
+@keyframes caretBlink { 50% { opacity: 0; } }
 .problem { margin: 14px 0 0; font-size: 15px; line-height: 22px; color: var(--text-2); text-wrap: pretty; }
 .restart {
   height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #d0d0d4;

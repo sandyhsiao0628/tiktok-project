@@ -2,6 +2,7 @@ import { usePact } from '../state/PactContext'
 import { activePhone, type PhoneId } from '../state/pact'
 import { Phone } from './Phone'
 import { useFitScale } from './useFitScale'
+import { TypeOnce } from './TypeOnce'
 import { ParentPhone } from '../screens/parent/ParentPhone'
 import { TeenPhone } from '../screens/teen/TeenPhone'
 import styles from './DemoShell.module.css'
@@ -39,7 +40,7 @@ export function DemoShell() {
         <header className={styles.header}>
           <p className={styles.eyebrow}>New in Family Pairing</p>
           <h1 className={styles.title}>
-            Turning parental controls into shared commitments with <span className={styles.brand}>Family Pact</span>
+            Turning parental controls into shared commitments with <TypeOnce className={styles.brand} text="Family Pact" />
           </h1>
           <p className={styles.problem}>{PROBLEM}</p>
           <div className={styles.headerRestart}>{restart}</div>
