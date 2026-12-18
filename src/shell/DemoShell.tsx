@@ -10,7 +10,7 @@ import { TeenPhone } from '../screens/teen/TeenPhone'
 import styles from './DemoShell.module.css'
 
 const PROBLEM =
-  'Parents want to keep their teens safe on TikTok, while teens want greater independence, yet Family Pairing is designed primarily around parental oversight rather than shared understanding and agreement on digital boundaries.'
+  'Parents want to keep their teens safe on TikTok, while teens want greater independence, yet Family Pairing primarily supports parental oversight rather than shared understanding and agreement on digital boundaries.'
 
 export function DemoShell() {
   const { state, dispatch } = usePact()
