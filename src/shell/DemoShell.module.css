@@ -1,27 +1,27 @@
 .page { min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 80px 40px; background: #fff; }
-.content { display: flex; align-items: center; justify-content: center; gap: 64px; width: 100%; }
-.header { display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 330px; flex: none; }
+.content { display: flex; align-items: center; justify-content: center; gap: calc(64px * var(--k, 1)); width: 100%; }
+.header { display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: calc(330px * var(--k, 1)); flex: none; }
 .eyebrow {
-  margin: 0 0 12px; height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 999px;
-  background: #fff0f3; color: var(--red); font-size: 12px; font-weight: 600; letter-spacing: 0.01em;
+  margin: 0 0 calc(12px * var(--k, 1)); height: calc(24px * var(--k, 1)); padding: 0 calc(10px * var(--k, 1)); display: inline-flex; align-items: center; border-radius: 999px;
+  background: #fff0f3; color: var(--red); font-size: calc(12px * var(--k, 1)); font-weight: 600; letter-spacing: 0.01em;
 }
-.title { margin: 0; font-size: 26px; line-height: 33px; font-weight: 700; letter-spacing: -0.02em; color: #000; text-wrap: pretty; }
+.title { margin: 0; font-size: calc(26px * var(--k, 1)); line-height: 1.27; font-weight: 700; letter-spacing: -0.02em; color: #000; text-wrap: pretty; }
 .brand { color: var(--red); position: relative; white-space: nowrap; }
 .typeHidden { opacity: 0; }
 /* Caret floats over the hidden letters, so the line never reflows while typing. */
 .caret { display: inline-block; width: 3px; height: 0.9em; margin-left: 3px; vertical-align: -0.08em; background: var(--red); border-radius: 1px; animation: caretBlink 0.9s steps(1) infinite; position: absolute; }
 @keyframes caretBlink { 50% { opacity: 0; } }
-.problem { margin: 12px 0 0; font-size: 14px; line-height: 21px; color: var(--text-2); text-wrap: pretty; }
+.problem { margin: calc(12px * var(--k, 1)) 0 0; font-size: calc(14px * var(--k, 1)); line-height: 1.5; color: var(--text-2); text-wrap: pretty; }
 .restart {
-  height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #d0d0d4;
-  background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--text);
+  height: calc(40px * var(--k, 1)); padding: 0 calc(16px * var(--k, 1)); border-radius: 999px; border: 1px solid #d0d0d4;
+  background: #fff; font-size: calc(14px * var(--k, 1)); font-weight: 600; cursor: pointer; color: var(--text);
 }
 .restart:hover { background: #f7f7f8; }
 .switch { display: flex; background: #ececef; border-radius: 999px; padding: 3px; margin-top: 20px; }
 .switch button { border: 0; background: transparent; height: 34px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--text-2); }
 .switch .switchOn { background: #fff; color: var(--text); }
 .stage { display: flex; justify-content: center; }
-.headerRestart { margin-top: 24px; }
+.headerRestart { margin-top: calc(24px * var(--k, 1)); }
 .phones { display: flex; justify-content: center; align-items: flex-start; gap: 48px; }
 .guide { grid-column: 3; justify-self: start; width: 260px; flex-shrink: 0; margin-top: 42px; display: flex; flex-direction: column; gap: 12px; }
 .block { padding: 14px 20px; background: #f6f6f7; border-radius: 16px; font-size: 13px; line-height: 19px; color: var(--text-2); }
@@ -45,14 +45,17 @@
 .steps, .notes { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
 .steps b, .notes b { font-weight: 600; color: var(--text); }
 
-/* Narrow screens: one phone at a time. */
-@media (max-width: 899px) {
-  .content { flex-direction: column; gap: 20px; }
-  .header { width: auto; align-items: center; text-align: center; }
-  .headerRestart { margin-top: 12px; }
-  .page { padding: 24px 16px 16px; }
-  .content { gap: 24px; }
-  .title { font-size: 28px; line-height: 34px; }
-  .problem { font-size: 14px; line-height: 20px; margin-top: 12px; }
-  .guide { width: 100%; max-width: 640px; margin-top: 0; }
-}
+/* Tablets and small laptops: centred text on top, both phones below. */
+.page[data-layout='stack'] { padding: 48px 32px; }
+.page[data-layout='stack'] .content { flex-direction: column; gap: 32px; }
+.page[data-layout='stack'] .header { width: auto; max-width: 600px; align-items: center; text-align: center; }
+.page[data-layout='stack'] .headerRestart { margin-top: 18px; }
+
+/* Phones: centred text, a Parent/Teen switch and one phone. The page may scroll. */
+.page[data-layout='narrow'] { justify-content: flex-start; padding: 28px 16px 24px; }
+.page[data-layout='narrow'] .content { flex-direction: column; gap: 20px; }
+.page[data-layout='narrow'] .header { width: auto; max-width: 480px; align-items: center; text-align: center; }
+.page[data-layout='narrow'] .title { font-size: 24px; line-height: 30px; }
+.page[data-layout='narrow'] .problem { font-size: 14px; line-height: 20px; }
+.page[data-layout='narrow'] .headerRestart { margin-top: 16px; }
+.page[data-layout='narrow'] .switch { margin-top: 12px; }

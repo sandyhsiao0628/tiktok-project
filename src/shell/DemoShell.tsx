@@ -1,3 +1,4 @@
+import type React from 'react'
 import { usePact } from '../state/PactContext'
 import { activePhone, type PhoneId } from '../state/pact'
 import { Phone } from './Phone'
@@ -12,7 +13,7 @@ const PROBLEM =
 
 export function DemoShell() {
   const { state, dispatch } = usePact()
-  const { scale, wide } = useFitScale()
+  const { scale, wide, layout, text } = useFitScale()
   const turn = activePhone(state.pact)
   const dim = (id: PhoneId) => turn !== null && turn !== id
 
@@ -34,7 +35,7 @@ export function DemoShell() {
   )
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-layout={layout} style={{ '--k': text } as React.CSSProperties}>
       <div className={styles.content}>
         {/* Trial (Sandy, Dec 17): text column on the left, both phones on the right. */}
         <header className={styles.header}>
