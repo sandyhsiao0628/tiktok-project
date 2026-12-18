@@ -1,6 +1,6 @@
 // Live guide beside the phones: shows where the viewer is in the flow and what to tap next,
 // so guidance follows them while they navigate (Sandy, Dec 17). Replaces the static step cards.
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import type { AppState } from '../state/pact'
 import styles from './DemoShell.module.css'
@@ -41,9 +41,19 @@ export function GuidePanel({ state }: { state: AppState }) {
   const { step, hint } = guideFor(state)
   const id = `${state.pact.status}-${state.screens.parent}-${state.screens.teen}`
   const done = step >= STEPS.length
+  // Instructions stay collapsed by default; the viewer opens them only if they need help (Sandy, Dec 17).
+  const [open, setOpen] = useState(false)
   return (
     <div className={styles.block} aria-live="polite">
-      <p className={styles.kicker}>{done ? 'All done' : `Step ${step + 1} of ${STEPS.length}`}</p>
+      <div className={styles.kickerRow}>
+        <p className={styles.kicker}>{done ? 'All done' : `Step ${step + 1} of ${STEPS.length}`}</p>
+        <button type="button" className={styles.hintToggle} aria-expanded={open} onClick={() => setOpen(o => !o)}>
+          {open ? 'Hide instructions' : 'Show instructions'}
+          <svg width="10" height="10" viewBox="0 0 20 20" fill="none" aria-hidden="true" className={open ? styles.chevUp : undefined}>
+            <path d="M5 8l5 5 5-5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
       <ol className={styles.track}>
         {STEPS.map((st, i) => {
           const state = i < step ? 'past' : i === step ? 'now' : 'next'
@@ -58,7 +68,7 @@ export function GuidePanel({ state }: { state: AppState }) {
                 <span className={styles.trackTitle}>{st.title}</span>
                 {state === 'now' && <span className={styles.trackPhone}>{st.phone}</span>}
                 <AnimatePresence initial={false} mode="wait">
-                  {state === 'now' && (
+                  {state === 'now' && open && (
                     <motion.p key={id} className={styles.hint}
                       initial={reduce ? false : { opacity: 0, y: 4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
                       transition={{ duration: 0.2 }}>{hint}</motion.p>
@@ -69,7 +79,7 @@ export function GuidePanel({ state }: { state: AppState }) {
           )
         })}
       </ol>
-      {done && <p className={styles.hint}>{hint}</p>}
+      {done && open && <p className={styles.hint}>{hint}</p>}
     </div>
   )
 }

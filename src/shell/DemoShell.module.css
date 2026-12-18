@@ -70,3 +70,12 @@
   .page[data-layout='split'] .headerRestart { margin-top: 16px; }
   .page[data-layout='split'] .guide .block { padding: 12px 18px; }
 }
+
+/* Step guide: instructions collapsed by default behind a small toggle. */
+.kickerRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 2px; }
+.kickerRow .kicker { margin: 0; }
+.hintToggle { display: inline-flex; align-items: center; gap: 4px; padding: 2px 0; border: 0; background: none; font: inherit; font-size: calc(12px * var(--k, 1)); line-height: 16px; font-weight: 500; color: var(--text-2); cursor: pointer; }
+.hintToggle:hover { color: var(--text); }
+.hintToggle:focus-visible { outline: 2px solid var(--red); outline-offset: 2px; border-radius: 4px; }
+.hintToggle svg { transition: transform 0.2s ease; }
+.hintToggle .chevUp { transform: rotate(180deg); }
