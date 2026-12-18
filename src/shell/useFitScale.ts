@@ -26,7 +26,7 @@ function measure(headerH: number | null) {
   const k = textScale(H)
 
   // Split: 80px top/bottom and 32px side padding (Sandy, Dec 17). The text column and its gap grow with k.
-  const col = 330 * k
+  const col = 350 * k
   const gap = 64 * k
   const split = Math.min(
     (H - 160 - LABEL * k) / FRAME_H,
