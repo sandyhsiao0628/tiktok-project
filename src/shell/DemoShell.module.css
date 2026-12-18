@@ -1,13 +1,13 @@
-.page { min-height: 100%; display: flex; flex-direction: column; padding: 36px 80px 28px; background: #fff; }
-.content { display: flex; flex-direction: column; align-items: center; gap: 28px; width: 100%; }
-.header { display: flex; flex-direction: column; align-items: center; text-align: center; max-width: 920px; }
+.page { min-height: 100%; display: flex; flex-direction: column; justify-content: center; padding: 40px 80px; background: #fff; }
+.content { display: flex; align-items: center; justify-content: center; gap: 80px; width: 100%; }
+.header { display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 380px; flex: none; }
 .eyebrow {
-  margin: 0 0 10px; height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 999px;
+  margin: 0 0 14px; height: 24px; padding: 0 10px; display: inline-flex; align-items: center; border-radius: 999px;
   background: #fff0f3; color: var(--red); font-size: 12px; font-weight: 600; letter-spacing: 0.01em;
 }
-.title { margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em; color: #000; text-wrap: balance; }
+.title { margin: 0; font-size: 32px; line-height: 40px; font-weight: 700; letter-spacing: -0.02em; color: #000; text-wrap: pretty; }
 .brand { color: var(--red); }
-.problem { margin: 8px 0 0; max-width: 620px; font-size: 14px; line-height: 20px; color: var(--text-2); text-wrap: pretty; }
+.problem { margin: 14px 0 0; font-size: 15px; line-height: 22px; color: var(--text-2); text-wrap: pretty; }
 .restart {
   height: 40px; padding: 0 16px; border-radius: 999px; border: 1px solid #d0d0d4;
   background: #fff; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--text);
@@ -16,8 +16,8 @@
 .switch { display: flex; background: #ececef; border-radius: 999px; padding: 3px; margin-top: 20px; }
 .switch button { border: 0; background: transparent; height: 34px; padding: 0 16px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--text-2); }
 .switch .switchOn { background: #fff; color: var(--text); }
-.stage { display: flex; justify-content: center; width: 100%; }
-.footer { display: flex; justify-content: center; }
+.stage { display: flex; justify-content: center; }
+.headerRestart { margin-top: 28px; }
 .phones { display: flex; justify-content: center; align-items: flex-start; gap: 48px; }
 .guide { grid-column: 3; justify-self: start; width: 260px; flex-shrink: 0; margin-top: 42px; display: flex; flex-direction: column; gap: 12px; }
 .block { padding: 14px 20px; background: #f6f6f7; border-radius: 16px; font-size: 13px; line-height: 19px; color: var(--text-2); }
@@ -43,6 +43,9 @@
 
 /* Narrow screens: one phone at a time. */
 @media (max-width: 899px) {
+  .content { flex-direction: column; gap: 20px; }
+  .header { width: auto; align-items: center; text-align: center; }
+  .headerRestart { margin-top: 12px; }
   .page { padding: 24px 16px 16px; }
   .content { gap: 24px; }
   .title { font-size: 28px; line-height: 34px; }

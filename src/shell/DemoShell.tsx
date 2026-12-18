@@ -35,13 +35,14 @@ export function DemoShell() {
   return (
     <div className={styles.page}>
       <div className={styles.content}>
-        {/* Feature-release hero, centred (Sandy's reference, Dec 17). */}
+        {/* Trial (Sandy, Dec 17): text column on the left, both phones on the right. */}
         <header className={styles.header}>
           <p className={styles.eyebrow}>New in Family Pairing</p>
           <h1 className={styles.title}>
             Turning parental controls into shared commitments with <span className={styles.brand}>Family Pact</span>
           </h1>
           <p className={styles.problem}>{PROBLEM}</p>
+          <div className={styles.headerRestart}>{restart}</div>
           {!wide && (
             <div className={styles.switch} role="tablist" aria-label="Show phone">
               {(['parent', 'teen'] as const).map((v) => (
@@ -62,7 +63,6 @@ export function DemoShell() {
           <div className={styles.phones}>{wide ? [parent, teen] : state.narrowView === 'parent' ? parent : teen}</div>
         </main>
         {/* Steps card hidden for now (Sandy, Dec 17); GuidePanel.tsx is kept for later. */}
-        <footer className={styles.footer}>{restart}</footer>
       </div>
     </div>
   )
