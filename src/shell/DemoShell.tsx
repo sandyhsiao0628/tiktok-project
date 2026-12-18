@@ -38,7 +38,7 @@ export function DemoShell() {
       <div className={styles.content}>
         {/* Trial (Sandy, Dec 17): text column on the left, both phones on the right. */}
         <header className={styles.header}>
-          <p className={styles.eyebrow}>New in Family Pairing</p>
+          <p className={styles.eyebrow}>Teen/parent experience</p>
           <h1 className={styles.title}>
             Turning parental controls into shared commitments with <TypeOnce className={styles.brand} text="Family Pact" />
           </h1>
