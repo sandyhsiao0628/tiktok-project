@@ -45,15 +45,7 @@ export function GuidePanel({ state }: { state: AppState }) {
   const [open, setOpen] = useState(false)
   return (
     <div className={styles.block} aria-live="polite">
-      <div className={styles.kickerRow}>
-        <p className={styles.kicker}>{done ? 'All done' : `Step ${step + 1} of ${STEPS.length}`}</p>
-        <button type="button" className={styles.hintToggle} aria-expanded={open} onClick={() => setOpen(o => !o)}>
-          {open ? 'Hide instructions' : 'Show instructions'}
-          <svg width="10" height="10" viewBox="0 0 20 20" fill="none" aria-hidden="true" className={open ? styles.chevUp : undefined}>
-            <path d="M5 8l5 5 5-5" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </button>
-      </div>
+      <p className={styles.kicker}>{done ? 'All done' : `Step ${step + 1} of ${STEPS.length}`}</p>
       <ol className={styles.track}>
         {STEPS.map((st, i) => {
           const state = i < step ? 'past' : i === step ? 'now' : 'next'
@@ -65,7 +57,17 @@ export function GuidePanel({ state }: { state: AppState }) {
                   : i + 1}
               </span>
               <div className={styles.trackBody}>
-                <span className={styles.trackTitle}>{st.title}</span>
+                {state === 'now'
+                  ? (
+                    <button type="button" className={styles.titleToggle} aria-expanded={open} onClick={() => setOpen(o => !o)}>
+                      <span className={styles.trackTitle}>{st.title}</span>
+                      <svg width="12" height="12" viewBox="0 0 20 20" fill="none" aria-hidden="true" className={`${styles.caret2} ${open ? styles.chevUp : ''}`}>
+                        <path d="M5 8l5 5 5-5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+                      </svg>
+                      <span className={styles.srOnly}>{open ? 'Hide instructions' : 'Show instructions'}</span>
+                    </button>
+                  )
+                  : <span className={styles.trackTitle}>{st.title}</span>}
                 {state === 'now' && <span className={styles.trackPhone}>{st.phone}</span>}
                 <AnimatePresence initial={false} mode="wait">
                   {state === 'now' && open && (
@@ -79,7 +81,7 @@ export function GuidePanel({ state }: { state: AppState }) {
           )
         })}
       </ol>
-      {done && open && <p className={styles.hint}>{hint}</p>}
+      {done && <p className={styles.hint}>{hint}</p>}
     </div>
   )
 }
