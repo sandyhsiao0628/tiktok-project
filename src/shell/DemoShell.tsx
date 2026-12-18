@@ -8,7 +8,7 @@ import { TeenPhone } from '../screens/teen/TeenPhone'
 import styles from './DemoShell.module.css'
 
 const PROBLEM =
-  'When parental controls are imposed rather than discussed, teens may feel monitored instead of involved, making it harder to build trust and healthy digital habits.'
+  'Parents want to keep their teens safe online, while teens want greater independence, yet traditional parental controls leave little room for families to understand and agree on digital boundaries together.'
 
 export function DemoShell() {
   const { state, dispatch } = usePact()
