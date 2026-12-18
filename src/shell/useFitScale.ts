@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState, type RefObject } from 'react'
 import { PHONE_H, PHONE_W } from './Phone'
 
 /**
@@ -20,42 +20,55 @@ function textScale(H: number) {
   return Math.min(1.45, Math.max(1, H / 900))
 }
 
-function measure() {
+function measure(headerH: number | null) {
   const W = window.innerWidth
   const H = window.innerHeight
   const k = textScale(H)
 
-  // Split: 80px top/bottom and 40px side padding (Sandy, Dec 17). The text column and its gap grow with k.
+  // Split: 64px top/bottom and 32px side padding (80/40 less 20%, Sandy, Dec 17). The text column and its gap grow with k.
   const col = 330 * k
   const gap = 64 * k
   const split = Math.min(
-    (H - 160 - LABEL * k) / FRAME_H,
-    (W - 80 - col - gap - PHONE_GAP) / 2 / FRAME_W,
+    (H - 128 - LABEL * k) / FRAME_H,
+    (W - 64 - col - gap - PHONE_GAP) / 2 / FRAME_W,
   )
-  // Stack: about 250px of centred text above the phones, 48px top/bottom padding.
-  const stack = Math.min((H - 96 - 250 - 32 - LABEL) / FRAME_H, (W - 64 - PHONE_GAP) / 2 / FRAME_W)
+  // Stack: the centred text (measured once rendered) above the phones, 38px top/bottom padding.
+  const stackHeader = headerH ?? 250
+  const stack = Math.min((H - 76 - stackHeader - 28 - LABEL) / FRAME_H, (W - 52 - PHONE_GAP) / 2 / FRAME_W)
 
   let layout: Layout
   let scale: number
-  if (W >= 1000 && split >= 0.55) [layout, scale] = ['split', split]
-  else if (W >= 700 && stack >= 0.45) [layout, scale] = ['stack', stack]
-  else if (W >= 1000) [layout, scale] = ['split', split]
+  if (W >= 860 && split >= 0.45) [layout, scale] = ['split', split]
+  else if (W >= 600 && stack >= 0.34) [layout, scale] = ['stack', stack]
+  else if (W >= 860) [layout, scale] = ['split', split]
   else {
-    // One phone: as wide as the screen allows, and never taller than the screen, so it is
-    // fully visible once scrolled to.
+    // One phone below the text, sized so the whole page fits the screen without scrolling.
+    // Only when that would make the phone too small to use (under 0.3) does the page scroll.
     layout = 'narrow'
-    scale = Math.min((W - 32) / FRAME_W, (H - 24 - LABEL) / FRAME_H)
+    const fit = (H - 40 - (headerH ?? 300) - 16 - LABEL) / FRAME_H
+    scale = Math.min((W - 32) / FRAME_W, Math.max(0.3, fit))
   }
-  return { layout, text: layout === 'split' ? k : 1, wide: layout !== 'narrow', scale: Math.max(0.34, Math.min(MAX_SCALE, scale)) }
+  return { layout, text: layout === 'split' ? k : 1, wide: layout !== 'narrow', scale: Math.max(0.3, Math.min(MAX_SCALE, scale)) }
 }
 
 /** Scale and layout so the phones fit the window, whatever its size. */
-export function useFitScale() {
-  const [fit, setFit] = useState(measure)
+export function useFitScale(headerRef: RefObject<HTMLElement | null>) {
+  const [fit, setFit] = useState(() => measure(null))
+  const header = () => headerRef.current?.offsetHeight ?? null
+  // Re-measure once the header has rendered, whenever the window resizes, and whenever the
+  // header's own height changes (its text wraps differently per layout).
+  useLayoutEffect(() => {
+    setFit(measure(header()))
+  }, [fit.layout])
   useEffect(() => {
-    const onResize = () => setFit(measure())
-    window.addEventListener('resize', onResize)
-    return () => window.removeEventListener('resize', onResize)
+    const update = () => setFit(measure(header()))
+    window.addEventListener('resize', update)
+    const ro = headerRef.current ? new ResizeObserver(update) : null
+    if (ro && headerRef.current) ro.observe(headerRef.current)
+    return () => {
+      window.removeEventListener('resize', update)
+      ro?.disconnect()
+    }
   }, [])
   return fit
 }
