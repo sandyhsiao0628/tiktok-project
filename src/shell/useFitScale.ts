@@ -25,16 +25,16 @@ function measure(headerH: number | null) {
   const H = window.innerHeight
   const k = textScale(H)
 
-  // Split: 64px top/bottom and 32px side padding (80/40 less 20%, Sandy, Dec 17). The text column and its gap grow with k.
+  // Split: 80px top/bottom and 32px side padding (Sandy, Dec 17). The text column and its gap grow with k.
   const col = 330 * k
   const gap = 64 * k
   const split = Math.min(
-    (H - 128 - LABEL * k) / FRAME_H,
+    (H - 160 - LABEL * k) / FRAME_H,
     (W - 64 - col - gap - PHONE_GAP) / 2 / FRAME_W,
   )
-  // Stack: the centred text (measured once rendered) above the phones, 38px top/bottom padding.
+  // Stack: the centred text (measured once rendered) above the phones, 50px top/bottom padding.
   const stackHeader = headerH ?? 250
-  const stack = Math.min((H - 76 - stackHeader - 28 - LABEL) / FRAME_H, (W - 52 - PHONE_GAP) / 2 / FRAME_W)
+  const stack = Math.min((H - 100 - stackHeader - 28 - LABEL) / FRAME_H, (W - 52 - PHONE_GAP) / 2 / FRAME_W)
 
   let layout: Layout
   let scale: number
